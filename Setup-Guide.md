@@ -45,9 +45,8 @@ cd autoconf
 input your LLVM_SRC_ROOT and LLVM_OBJ_ROOT following the command line
 ```
 
-8) Make and set up
+8) Configure and make
 ```
-. ./setup.sh
 ./configure && make 
 ```
 
