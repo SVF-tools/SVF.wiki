@@ -1,4 +1,4 @@
 | About SVF       | Setup  Guide         | User Guide  | Developer Guide  |
 | ------------- |:-------------:| -----:|-----:|
 | ![About](https://github.com/unsw-corg/SVF/blob/gh-pages/images/help.png?raw=true)| ![Setup](https://github.com/unsw-corg/SVF/blob/gh-pages/images/tools.png?raw=true)  | ![User](https://github.com/unsw-corg/SVF/blob/gh-pages/images/users.png?raw=true)  |  ![Developer](https://github.com/unsw-corg/SVF/blob/gh-pages/images/database.png?raw=true) 
-| Introducing SVF -- why we design it and what it does      | A step by step set up guide to run SVF | Command-line options and general workflow of SVF | How to extend SVF and write analyses and client applications|
+| Introducing SVF -- what it does and why we design it      | A step by step set up guide to run SVF | Command-line options and general workflow of SVF | How to extend SVF and write analyses and client applications|
