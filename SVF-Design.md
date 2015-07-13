@@ -3,7 +3,7 @@ The framework of SVF is built on top of [LLVM](http://llvm.org) compiler. As sho
 ![framework](https://github.com/unsw-corg/SVF/blob/gh-pages/images/framework.png?raw=true)
 
 ## Pointer Analysis
-Our design separates a pointer analysis implementation into three loosely coupled components i.e. **graph, rule, and solver** as shown in Figure 1. **graph** is a higher-level abstraction extracted from LLVM IR, indicating _where_ the pointer analysis algorithm should be performed; **rule** defines _how_ to derive each constraint on the graph; **solver** determines in _what_ processing order those constraints are resolved. SVF provides clean and reusable interfaces for users to write their own pointer analysis implementation by combining the three components in a flexible way.
+Our design separates a pointer analysis implementation into three loosely coupled components i.e. **graph, rule, and solver** as shown in the figure. **graph** is a higher-level abstraction extracted from LLVM IR, indicating _where_ the pointer analysis algorithm should be performed; **rule** defines _how_ to derive each constraint on the graph; **solver** determines in _what_ processing order those constraints are resolved. SVF provides clean and reusable interfaces for users to write their own pointer analysis implementation by combining the three components in a flexible way.
 
 
 ##Value-Flow Construction
