@@ -28,12 +28,11 @@ wpa -ander example.bc
 wpa -fspta example.bc
 ```
 
-##Run Saber (memory leak detector)
-
-saber -leak example.bc
-
 
 #Analysis Outputs
+## Dump Graphs
+We dump various graphs used in our analysis in [dot format](http://www.graphviz.org/doc/info/lang.html). You can use any graph visualization tools to view them (e.g., [zgrviewer](http://zvtm.sourceforge.net/zgrviewer.html))
+
 Dump Callgraph
 ```
 wpa -ander -dump-callgraph example.bc 
@@ -66,14 +65,6 @@ wpa -fspta -dump-svfg example.bc
 Dump Memory SSA 
 ```
 wpa -fspta -mssa example.bc 
-```
-
-Print points-to results
-```
-wpa -ander -print-pts example.bc
-```
-```
-wpa -fspta -print-pts example.bc
 ```
 
 ##Print statistics 
@@ -370,3 +361,12 @@ IndEdgeSolved       0
 #######################################################
 
 ````````````
+
+
+##Print points-to results
+```
+wpa -ander -print-pts example.bc
+```
+```
+wpa -fspta -print-pts example.bc
+```
