@@ -50,3 +50,17 @@ input your LLVM_SRC_ROOT and LLVM_OBJ_ROOT following the command line
 . ./setup.sh
 ./configure && make 
 ```
+
+9) Compile a single file C program to LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html).
+To compile a complicated real-world project you may wish to use [LLVM gold plugin](http://llvm.org/docs/GoldPlugin.html). See this guide to install it.
+```
+clang -c -emit-llvm -g example.c -o example.bc
+```
+```
+clang -c -emit-llvm -g example1.c -o example1.bc
+clang -c -emit-llvm -g example2.c -o example2.bc
+llvm-link example1.bc example2.bc
+```
+
+10) Analyze a llvm bit-code using SVF
+
