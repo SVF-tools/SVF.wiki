@@ -31,7 +31,7 @@ wpa -fspta example.bc
 
 #Analysis Outputs
 ## Dump Graphs
-We dump various graphs used in our analysis in [dot format](http://www.graphviz.org/doc/info/lang.html). You can use any graph visualization tools to view them (e.g., [zgrviewer](http://zvtm.sourceforge.net/zgrviewer.html))
+You can dump various graphs used in the analysis in [dot format](http://www.graphviz.org/doc/info/lang.html). You can use any graph visualization tools to view them (e.g., [zgrviewer](http://zvtm.sourceforge.net/zgrviewer.html))
 
 Dump Callgraph
 ```
