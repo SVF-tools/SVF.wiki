@@ -55,10 +55,14 @@ A edge between two nodes denotes the constraints. Green edge represents a memory
 
 
 ###ConstraintGraph
+```
+wpa -nander -dump-pag -dump-consG swap.opt
+```
 Constraint Graph is used for Andersen's flow-insensitive analysis. The the following rules shows an naive way of resolving constraints for inclusion-based pointer analysis:
 
 ![andersen](https://github.com/unsw-corg/SVF/blob/gh-pages/images/andersen.png)
 
+The copy edges (solid black arrows) are incrementally added on the constraint graph until fixed point is reached
 The final constraint graph after resolving Andersen's analysis is:
 
 ![consG](https://github.com/unsw-corg/SVF/blob/gh-pages/images/consG.png)
@@ -66,7 +70,7 @@ The final constraint graph after resolving Andersen's analysis is:
 
 ###Andersen's Points-to Result
 ```
-wpa -ander -print-pts swap.opt
+wpa -nander -print-pts swap.opt
 
 NodeID 4 		PointsTo: { 5 }
 
@@ -96,6 +100,83 @@ NodeID 21 		PointsTo: { 22 }
 
 
 NodeID 23 		PointsTo: { 24 }
+```
+
+### Andersen's Analysis Statistics
+```
+wpa -ander -stat swap.opt
+
+****Andersen Pointer Analysis Statistics****
+################ (program : )###############
+TotalPointers       18
+TotalObjects        8
+TotalFieldObjects   6
+MaxStructSize       0
+TotalEdges          30
+FunctionObjs        2
+GlobalObjs          0
+HeapObjs            0
+StackObjs           4
+FIObjNum            0
+FSObjNum            6
+VarStructObj        0
+VarArrayObj         0
+ConstStructObj      0
+ConstArrayObj       0
+NonPtrObj           4
+AddrsNum            6
+LoadsNum            2
+StoresNum           4
+CopysNum            1
+GepsNum             0
+CallsNum            2
+ReturnsNum          0
+IndCallSites        0
+LocalVarInRecur     0
+BitCastNumber       0
+BBWith2Succ         0
+BBWith3Succ         0
+-------------------------------------------------------
+CollapseTime        0
+TotalTime           0.001
+SCCDetectTime       0.001
+SCCMergeTime        0
+LoadStoreTime       0
+CopyGepTime         0
+UpdateCGTime        0
+AvgPtsSetSize       0.533333
+AvgTopLvlPtsSize    1.2
+CGNodeNum           27
+PointsToConstPtr    0
+PointsToBlkPtr      0
+TotalPointers       18
+TotalObjects        14
+TotalEdges          11
+AddrsNum            4
+LoadsNum            2
+StoresNum           4
+CopysNum            5
+GepsNum             0
+AddrProcessed       6
+LoadProcessed       2
+StoreProcessed      4
+CopyProcessed       8
+GepProcessed        0
+Pointers            18
+DYFieldPtrs         0
+MemObjects          8
+DYFieldObjs         6
+MaxPtsSetSize       2
+Iterations          2
+IndCallSites        0
+IndEdgeSolved       0
+NumOfSCCDetect      2
+TotalCycleNum       1
+TotalPWCCycleNum    0
+NodesInCycles       4
+MaxNodesInSCC       4
+NullPointer         0
+#######################################################
 ```
 
 ###Flow-Sensitive Points-to Result
@@ -130,4 +211,184 @@ NodeID 21 		PointsTo: { 22 }
 
 
 NodeID 23 		PointsTo: { 24 }
+```
+
+###Flow-Sensitive Analysis Statistics
+```
+wpa -fspta -stat swap.opt
+
+****Flow-Sensitive Pointer Analysis Statistics****
+################ (program : )###############
+TotalPointers       18
+TotalObjects        8
+TotalFieldObjects   6
+MaxStructSize       0
+TotalEdges          30
+FunctionObjs        2
+GlobalObjs          0
+HeapObjs            0
+StackObjs           4
+FIObjNum            0
+FSObjNum            6
+VarStructObj        0
+VarArrayObj         0
+ConstStructObj      0
+ConstArrayObj       0
+NonPtrObj           4
+AddrsNum            6
+LoadsNum            2
+StoresNum           4
+CopysNum            1
+GepsNum             0
+CallsNum            2
+ReturnsNum          0
+IndCallSites        0
+LocalVarInRecur     0
+BitCastNumber       0
+BBWith2Succ         0
+BBWith3Succ         0
+-------------------------------------------------------
+SolveTime           0
+SCCTime             0
+ProcessTime         0
+PropagationTime     0
+DirectPropaTime     0
+IndirectPropaTime   0
+UpdateTime          0
+AddrTime            0
+CopyGepTime         0
+LoadTime            0
+StoreTime           0
+UpdateCGTime        0
+AvgPtsSize          1
+AvgTopLvlPtsSize    1
+AvgAddrTakenVarPts  1
+AvgINPtsSize        1
+AvgOUTPtsSize       1
+AverageSCCSize      0
+TotalTime           0
+PointsToConstPtr    0
+PointsToBlkPtr      0
+StrongUpdates       4
+SNodesHaveIN        6
+SNodesHaveOUT       4
+FI_SNodesHaveIN     0
+FI_SNodesHaveOUT    0
+FO_SNodesHaveIN     0
+FO_SNodesHaveOUT    0
+AI_SNodesHaveIN     0
+AI_SNodesHaveOUT    0
+AO_SNodesHaveIN     2
+AO_SNodesHaveOUT    0
+LD_SNodesHaveIN     2
+LD_SNodesHaveOUT    0
+ST_SNodesHaveIN     2
+ST_SNodesHaveOUT    4
+PHI_SNodesHaveIN    0
+PHI_SNodesHaveOUT   0
+VarHaveIN           6
+VarHaveOUT          4
+VarHaveIN_FI        0
+VarHaveOUT_FI       0
+VarHaveIN_FO        0
+VarHaveOUT_FO       0
+VarHaveIN_AI        0
+VarHaveOUT_AI       0
+VarHaveIN_AO        2
+VarHaveOUT_AO       0
+VarHaveIN_LD        2
+VarHaveOUT_LD       0
+VarHaveIN_ST        2
+VarHaveOUT_ST       4
+VarHaveIN_PHI       0
+VarHaveOUT_PHI      0
+MaxPtsSize          1
+MaxTopLvlPtsSize    1
+MaxINPtsSize        1
+MaxOUTPtsSize       1
+NumOfAddrTakenVar   4
+MaxAddrTakenVarPts  1
+ProcessedAddr       6
+ProcessedCopy       2
+ProcessedGep        0
+ProcessedLoad       4
+ProcessedStore      8
+ProcessedPhi        4
+ProcessedAParam     0
+ProcessedFRet       0
+ProcessedMSSANode   4
+NumOfNodesInSCC     0
+MaxSCCSize          1
+NumOfSCC            0
+TotalPointers       18
+TotalObjects        14
+StoresNum           4
+CopysNum            1
+Pointers            18
+DYFieldPtrs         0
+MemObjects          8
+DYFieldObjs         6
+Iterations          1
+IndEdgeSolved       0
+NullPointer         0
+#######################################################
+```
+
+##Memory SSA
+```
+wpa -fspta -dump-mssa swap.opt
+
+==========FUNCTION: swap==========
+2V_1 = ENCHI(MR_2V_0) 	pts{22 }
+4V_1 = ENCHI(MR_4V_0) 	pts{24 }
+entry
+
+LDMU(MR_2V_1) 	pts{22 }
+  %0 = load i8** %p, align 8
+
+LDMU(MR_4V_1) 	pts{24 }
+  %1 = load i8** %q, align 8
+  store i8* %1, i8** %p, align 8
+2V_2 = STCHI(MR_2V_1) 	pts{22 }
+
+  store i8* %0, i8** %q, align 8
+4V_2 = STCHI(MR_4V_1) 	pts{24 }
+
+  ret void
+RETMU(MR_2V_2) 	pts{22 }
+RETMU(MR_4V_2) 	pts{24 }
+
+==========FUNCTION: main==========
+2V_1 = ENCHI(MR_2V_0) 	pts{22 }
+4V_1 = ENCHI(MR_4V_0) 	pts{24 }
+entry
+  %a1 = alloca i8, align 1
+  %b1 = alloca i8, align 1
+  %a = alloca i8*, align 8
+  %b = alloca i8*, align 8
+  store i8* %a1, i8** %a, align 8
+2V_2 = STCHI(MR_2V_1) 	pts{22 }
+
+  store i8* %b1, i8** %b, align 8
+4V_2 = STCHI(MR_4V_1) 	pts{24 }
+
+CALMU(MR_2V_2) 	pts{22 }
+CALMU(MR_4V_2) 	pts{24 }
+  call void @swap(i8** %a, i8** %b) CallSite:   call void @swap(i8** %a, i8** %b)
+2V_3 = CALCHI(MR_2V_2) 	pts{22 }
+4V_3 = CALCHI(MR_4V_2) 	pts{24 }
+
+  ret i32 0
+RETMU(MR_2V_3) 	pts{22 }
+```
+
+
+##Value-Flow Graph
+```
+wpa -fspta -dump-svfg swap.opt
+
+![svfg](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg.png)
+
+
+![svfg_opt](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg_opt.png)
 ```
