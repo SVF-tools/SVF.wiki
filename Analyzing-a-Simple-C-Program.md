@@ -386,9 +386,8 @@ RETMU(MR_2V_3) 	pts{22 }
 ##Value-Flow Graph
 ```
 wpa -fspta -dump-svfg swap.opt
-
+```
 ![svfg](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg.png)
 
 
 ![svfg_opt](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg_opt.png)
-```
