@@ -12,18 +12,17 @@ Every abstract memory object (**MemObj**) is parsed at a memory allocation site 
 SVF transforms LLVM instructions into a graph representation **PAG**. Each node (**PAGNode**) on it represents a pointer, and each edge (**PAGEdge**) represents a constraint between two pointers.
 
 #### PAGNode
-There are two main kinds of PAGNode: **ValPN** represents a pointer, **ObjPN** represent an abstract object. **GepObjPN**, which is subclass of ObjPN, represent a field of an aggregate object. **GepValPN**, which is subclass of ValPN, represent an introduced dummy node for field sensitivity when handling external library calls (e.g., memcpy), where pointers (LLVM Values) point to the fields of an struct are not explicitly at the instruction.
+There are two main kinds of PAGNode: **ValPN** represents a pointer, **ObjPN** represent an abstract object. **GepObjPN**, which is subclass of ObjPN, represent a field of an aggregate object. **GepValPN**, which is subclass of ValPN, represent an introduced dummy node for field sensitivity when handling external library calls (e.g., memcpy, where pointers (LLVM Values) point to the fields of an struct does not explicitly appear at the instruction). **RetNode** represents the unique return of a procedure, **VarargNode** denotes a variadic argument of a procedure.
 
-We classify each node into nine kinds:
-* ValNode &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    //  a pointer
-* ObjNode &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    //  a object
-* GepValNode &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //  a pointer points to a field
-* GepObjNode &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //  a field of an object
-* FIObjNode
-* RetNode  []
-* VarargNode
-* DummyValNode
-* DummyObjNode
+####PAGEdge
+We classify PAGEdge into the following categories:
+* AddrPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a memory allocation site (ValPN <-- ObjPN)
+* CopyPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a PHINode, CastInst or SelectInst (ValPN <-- ValPN)
+* StorePE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a StoreInst (ValPN <-- ValPN)
+* LoadPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a LoadInst (ValPN <-- ValPN)
+* GepPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a GetElementPtrInst (ValPN <-- ValPN)
+* CallPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // parameter passing from an actual parameter in a caller to a formal parameter in a callee (ValPN <-- ValPN)
+* RetPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // from a RetNode in a callee to a return value at a call site in a caller (ValPN <-- ValPN)
 
 PAG is built using **PAGBuilder** by handling the following LLVM instructions and expressions:
 * AllocaInst
@@ -41,8 +40,7 @@ PAG is built using **PAGBuilder** by handling the following LLVM instructions an
 * ConstantExpr
 * GlobalValue
 
-We didn't handle some instructions in LLVM, but they can all be translated into the basic edge types in PAG.
-
+All other instructions in LLVM are not handled, but they can also be translated into the basic edge types in PAG.
 
 
 
