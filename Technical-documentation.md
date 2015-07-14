@@ -21,8 +21,8 @@ We classify PAGEdge into the following categories:
 * StorePE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a StoreInst (ValPN <-- ValPN)
 * LoadPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a LoadInst (ValPN <-- ValPN)
 * GepPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a GetElementPtrInst (ValPN <-- ValPN)
-* CallPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // parameter passing from an actual parameter in a caller to a formal parameter in a callee (ValPN <-- ValPN)
-* RetPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // from a RetNode in a callee to a return value at a call site in a caller (ValPN <-- ValPN)
+* CallPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // from an actual parameter to a formal parameter (ValPN <-- ValPN)
+* RetPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // from a RetNode to a return value at a call site (ValPN <-- ValPN)
 
 PAG is built using **PAGBuilder** by handling the following LLVM instructions and expressions:
 * AllocaInst
@@ -40,7 +40,7 @@ PAG is built using **PAGBuilder** by handling the following LLVM instructions an
 * ConstantExpr
 * GlobalValue
 
-All other instructions in LLVM are not handled, but they can also be translated into the basic edge types in PAG.
+All the other instructions in LLVM are not handled, but they can also be translated into the basic edge types in PAG.
 
 
 
