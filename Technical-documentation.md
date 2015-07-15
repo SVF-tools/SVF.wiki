@@ -78,7 +78,7 @@ Given a program with annotated μ/χ functions after SSA conversion, SVFG is con
 ####3.2.1 SVFGNode
 A SVFG Node is one of the following:
 
-(1) A statement
+(1) A statement (A [PAGEdge](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#122-pagedge))
 
 (2) A memory region definition
 
