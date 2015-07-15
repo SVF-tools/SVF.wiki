@@ -61,7 +61,7 @@ For example, an Andersen’s analysis can be easily written by choosing a proper
 
 ##3. Value-Flow Construction
 
-An inter-procedural sparse value-flow graph (SVFG) for a program is a multi-edged directed graph that captures the def-use chains of both top-level pointers and address-taken objects. 
+An inter-procedural sparse value-flow graph (**SVFG**) for a program is a multi-edged directed graph that captures the def-use chains of both top-level pointers and address-taken objects. 
 
 ![svfgframework](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg-framework.png)
 
@@ -76,23 +76,49 @@ Address-taken variables are accessed indirectly at loads and stores. Their def-u
 Given a program with annotated μ/χ functions after SSA conversion, SVFG is constructed by connecting the def-uses for each converted SSA variable. 
 
 ####3.2.1 SVFGNode
+
 A SVFG Node is one of the following:
 
+![SVFGNode](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfgnode-cha.png)
+
 (1) A statement (A [PAGEdge](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#122-pagedge))
+* AddrPE
+* CopyPE
+* GepPE
+* LoadPE
+* StorePE
 
 (2) A memory region definition
+* FormalIN &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // EntryCHI
+* FormalOut &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // RetMU
+* ActualIn  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // CallMU 
+* ActualOut  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // CallCHI 
+* MSSAPHI  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // MSSAPHI 
 
 (3) A parameter
+* FormalParm &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //Formal Parameter
+* ActualParm &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //Actual Parameter
+* FormalRet &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // Procedure Return Variable
+* ActualRet &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //CallSite Return Variable
 
-![SVFGNode](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfgnode-cha.png)
 
 ####3.2.2 SVFGEdge
 A SVFG Edge represents value-flow dependence from a variable's definition to its use
 The value-flow is one of the following:
+
+![SVFGEdge](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfgedge-cha.png)
 
 (1) Direct value-flow for top-level pointers
 
 (2) Indirect value-flow for address-taken objects
 
 
-![SVFGEdge](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfgedge-cha.png)
+####3.2.3 SVFG Optimization
+Some of the SVFG nodes can be optimized away to make the graph more compact.
+
+The following nodes can be removed:
+ActualParm
+ActualIn
+FormalRet
+FormalOut
+
