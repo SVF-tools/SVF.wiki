@@ -1,7 +1,7 @@
 ##An Example
 We use an example to go through each component of SVF (1) [Memory Model](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#memorymodel) including [PAG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#program-assignment-graph-pag), [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#constraint-graph) (2) [pointer analysis](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pointer-analysis) including both flow-insensitive and flow-sensitive analysis and (3) Memory SSA (Value-Flow) Construction 
 
-###C Code
+###1. C Code
 ```
 void swap(char **p, char **q){
   char* t = *p; 
@@ -16,7 +16,7 @@ int main(){
 }
 ```
 
-###LLVM IR after _mem2Reg_ option is applied
+###2. LLVM IR after _mem2Reg_ option is applied
 ```
 clang -c -emit-llvm swap.c -o swap.bc
 opt -mem2reg swap.bc -o swap.opt
@@ -43,7 +43,7 @@ entry:
 }
 ```
 
-###PAG
+###3. PAG
 ```
 wpa -nander -dump-pag swap.opt
 ```
@@ -54,7 +54,7 @@ As shown in the above figure, A node in PAG denotes either a pointer or an abstr
 A edge between two nodes denotes the constraints. Green edge represents a memory allocation ([AddrPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)); Blue edge represents a store ([StorePE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)); Red edge represents load ([LoadPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)); Dotted black edge represent parameter passing ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge))   
 
 
-###ConstraintGraph
+###4. ConstraintGraph
 ```
 wpa -nander -dump-pag -dump-consG swap.opt
 ```
@@ -68,7 +68,7 @@ The final constraint graph after resolving Andersen's analysis is:
 ![consG](https://github.com/unsw-corg/SVF/blob/gh-pages/images/consG.png)
 
 
-###Andersen's Points-to Result
+###5. Andersen's Points-to Result
 ```
 wpa -nander -print-pts swap.opt
 
@@ -102,7 +102,7 @@ NodeID 21 		PointsTo: { 22 }
 NodeID 23 		PointsTo: { 24 }
 ```
 
-### Andersen's Analysis Statistics
+###6. Andersen's Analysis Statistics
 ```
 wpa -ander -stat swap.opt
 
@@ -179,7 +179,7 @@ NullPointer         0
 #######################################################
 ```
 
-###Flow-Sensitive Points-to Result
+###7. Flow-Sensitive Points-to Result
 ```
 wpa -fspta -print-pts swap.opt
 
@@ -213,7 +213,7 @@ NodeID 21 		PointsTo: { 22 }
 NodeID 23 		PointsTo: { 24 }
 ```
 
-###Flow-Sensitive Analysis Statistics
+###8. Flow-Sensitive Analysis Statistics
 ```
 wpa -fspta -stat swap.opt
 
@@ -334,7 +334,7 @@ NullPointer         0
 #######################################################
 ```
 
-##Memory SSA
+##9. Memory SSA
 The [memory SSA](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#31-memory-ssa) representation of the program is built by annotating MU/CHI functions on top of LLVM IR.
 
 ```
@@ -385,13 +385,30 @@ RETMU(MR_2V_3) 	pts{22 }
 ```
 
 
-##Value-Flow Graph
+##10. Value-Flow Graph
 An inter-procedural sparse value-flow graph ([SVFG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#32-sparse-value-flow-graph-svfg)) for a program is a multi-edged directed graph that captures the def-use chains of both top-level pointers and address-taken objects.
+
+A SVFG Node is can be 
+
+(1) a statement ([PAGEdge](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#122-pagedge)), 
+
+(2) a parameter or 
+
+(3) a memory region (a set of abstract objects)
+
+
+The green rectangle refers to an address PAG edge (AddrPE), the red rectangle refers to a load PAG edge (LoadPE), the blue rectangle refers to a store PAG edge (StorePE).
+
+The yellow rectangle represent a parameter (e.g., SVFG NodeID 14, which is a actual parameter corresponds to "a" PAG NodeID 21) or a memory region at the entry/exit of a function, a callsite or a load/store (e.g., SVFG NodeID 27 represent the memory object PAG NodeID 24 that is indirectly read inside the callee function "swap" via the callsite ID 1).
+
 
 ```
 wpa -fspta -dump-svfg swap.opt
 ```
 ![svfg](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg.png)
+
+
+The SVFG can become more compact by reducing eliminating unnecessary nodes such as ActualParm, AcutalIn and FormalRet, FormalOut using SVFG Optimizer.
 
 
 ![svfg_opt](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg_opt.png)
