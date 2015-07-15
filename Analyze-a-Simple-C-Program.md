@@ -58,7 +58,7 @@ A edge between two nodes denotes the constraints. Green edge represents a memory
 ```
 wpa -nander -dump-pag -dump-consG swap.opt
 ```
-Constraint Graph is used for Andersen's flow-insensitive analysis. The the following rules shows an naive way of resolving constraints for inclusion-based pointer analysis:
+[Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used for Andersen's flow-insensitive analysis. The the following rules shows an naive way of resolving constraints for inclusion-based pointer analysis:
 
 ![andersen](https://github.com/unsw-corg/SVF/blob/gh-pages/images/andersen.png)
 
@@ -335,6 +335,8 @@ NullPointer         0
 ```
 
 ##Memory SSA
+The [memory SSA](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#31-memory-ssa) representation of the program is built by annotating MU/CHI functions on top of LLVM IR.
+
 ```
 wpa -fspta -dump-mssa swap.opt
 
@@ -384,6 +386,8 @@ RETMU(MR_2V_3) 	pts{22 }
 
 
 ##Value-Flow Graph
+An inter-procedural sparse value-flow graph ([SVFG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#32-sparse-value-flow-graph-svfg)) for a program is a multi-edged directed graph that captures the def-use chains of both top-level pointers and address-taken objects.
+
 ```
 wpa -fspta -dump-svfg swap.opt
 ```
