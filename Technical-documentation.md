@@ -61,8 +61,38 @@ For example, an Andersen’s analysis can be easily written by choosing a proper
 
 ##3. Value-Flow Construction
 
-An inter-procedural sparse value-flow graph (VFG) for a program is a multi-edged directed graph that captures the def-use chains of both top-level pointers and address-taken objects. 
+An inter-procedural sparse value-flow graph (SVFG) for a program is a multi-edged directed graph that captures the def-use chains of both top-level pointers and address-taken objects. 
+
+![svfgframework](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg-framework.png)
 
 ###3.1 Memory SSA
 The def-use chains for top-level variables are readily available in LLVM IR.
-Address-taken variables are accessed indirectly at loads and stores. Their def-use chains are built in several steps. First, a pointer analysis is performed to generate points-to information for top-level pointers. Second, a load _p = ∗q_ is annotated with a function _μ(o)_ for each variable _o_ that may be pointed to by _q_ to represent a potential use of _o_ at the load. Similarly, a store _∗p = q_ is annotated with _o = χ(o)_ for each variable _o_ that may be pointed to by p to represent a potential def and use of o at the store. A callsite _cs_ is also annotated with _μ(o)_ and _o = χ(o)_ for each variable _o_ to capture inter-procedural uses and defs of _o_. Likewise, _o = χ(o)_ _(μ(o))_ is annotated at the entry (exit) of a procedure _f_ to mimic the parameter (return) passing for the non-local variable _o_. Third, all the address-taken variables are converted to SSA form, with each _μ(o)_ being treated as a use of _o_ and each _o=χ(o)_ as both a def and use of _o_.
+Address-taken variables are accessed indirectly at loads and stores. Their def-use chains are built in several steps. First, a pointer analysis is performed to generate points-to information for top-level pointers. Second, a load _p = ∗q_ is annotated with a function _μ(o)_ (**LoadMU**) for each variable _o_ that may be pointed to by _q_ to represent a potential use of _o_ at the load. Similarly, a store _∗p = q_ is annotated with _o = χ(o)_ (**StoreCHI**) for each variable _o_ that may be pointed to by p to represent a potential def and use of o at the store. A callsite _cs_ is also annotated with _μ(o)_ (**CallMU**) and _o = χ(o)_ (**CallCHI**) for each variable _o_ to capture inter-procedural uses and defs of _o_. Likewise, _o = χ(o)_ (**EntryCHI**) and _μ(o)_ (**RetMU**) is annotated at the entry and exit of a procedure _f_ to mimic the parameter (return) passing for the non-local variable _o_. Memory SSA PHI _o = mssaPhi(o)_ (**MSSAPHI**) is inserted at the control flow joint point to merge multiple definitions of object _o_. Third, all the address-taken variables are converted to SSA form, with each _μ(o)_ being treated as a use of _o_ and each _o = χ(o)_ as both a def and use of _o_.
+
+![mssa-cha](https://github.com/unsw-corg/SVF/blob/gh-pages/images/mssa-cha.png)
+
+###3.2 Sparse Value-Flow Graph (SVFG)
+
+Given a program with annotated μ/χ functions after SSA conversion, SVFG is constructed by connecting the def-uses for each converted SSA variable. 
+
+####3.2.1 SVFGNode
+A SVFG Node is one of the following:
+
+(1) A statement
+
+(2) A memory region definition
+
+(3) A parameter
+
+![SVFGNode](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfgnode-cha.png)
+
+####3.2.2 SVFGEdge
+A SVFG Edge represents value-flow dependence from a variable's definition to its use
+The value-flow is one of the following:
+
+(1) Direct value-flow for top-level pointers
+
+(2) Indirect value-flow for address-taken objects
+
+
+![SVFGEdge](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfgedge-cha.png)
