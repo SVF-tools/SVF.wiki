@@ -408,7 +408,7 @@ wpa -fspta -dump-svfg swap.opt
 ![svfg](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg.png)
 
 
-The SVFG can become more compact by reducing eliminating unnecessary nodes such as ActualParm, AcutalIn and FormalRet, FormalOut using SVFG Optimizer.
+The SVFG can become more compact by reducing eliminating unnecessary nodes such as ActualParm, AcutalIn and FormalRet, FormalOut using [SVFG Optimizer](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#323-svfg-optimization).
 
 
 ![svfg_opt](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg_opt.png)
