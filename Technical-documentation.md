@@ -11,12 +11,12 @@ Every abstract memory object (**MemObj**) is parsed at a memory allocation site 
 ###1.2 Program Assignment Graph (PAG)
 SVF transforms LLVM instructions into a graph representation **PAG**. Each node (**PAGNode**) on it represents a pointer, and each edge (**PAGEdge**) represents a constraint between two pointers.
 
-#### PAGNode
+####1.2.1 PAGNode
 ![PAGNode](https://github.com/unsw-corg/SVF/blob/gh-pages/images/pagnode.png)
 
 There are two main kinds of PAGNode: **ValPN** represents a pointer, **ObjPN** represent an abstract object. **GepObjPN**, which is subclass of ObjPN, represent a field of an aggregate object. **GepValPN**, which is subclass of ValPN, represent an introduced dummy node for field sensitivity when handling external library calls (e.g., memcpy, where pointers (LLVM Values) point to the fields of an struct does not explicitly appear at the instruction). **RetNode** represents the unique return of a procedure, **VarargNode** denotes a variadic argument of a procedure.
 
-####PAGEdge
+####1.2.2 PAGEdge
 ![PAGEdge](https://github.com/unsw-corg/SVF/blob/gh-pages/images/pagedge.png)
 
 We classify PAGEdge into the following categories:
@@ -28,7 +28,7 @@ We classify PAGEdge into the following categories:
 * CallPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // from an actual to a formal parameter (ValPN <-- ValPN)
 * RetPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // from a RetNode to a return value at a call site (ValPN <-- ValPN)
 
-####PAGBuilder
+####1.2.3 PAGBuilder
 PAG is built using **PAGBuilder** by handling the following LLVM instructions and expressions:
 * AllocaInst
 * PHINode
@@ -54,7 +54,7 @@ Constraint Graph (**ConstraintGraph**) is a copy of PAG for inclusion-based poin
 ##2. Pointer Analysis
 ![PointerAnalysis](https://github.com/unsw-corg/SVF/blob/gh-pages/images/pt.png)
 
-**PointerAnalysis** is the root class for all implementations. To implement different pointer analysis algorithms, a user can choose different implementations based on different points-to data structures. For example Flow-sensitive and flow-insensitive pointer analysis can choose **BVDataPTAImpl** as base class, which uses bit vector as its core data structure to map a pointer to its points-to set. For Context- and path-sensitive analysis which requires a context or path condition as a qualifier before each pointer, **CondPTAImpl** can be a good choice for their implementations. CondPTAImpl maps a condition variable to its points-to set.
+**PointerAnalysis** is the root class for all implementations. To implement different pointer analysis algorithms, a user can choose different implementations based on different points-to data structures (**PTData**). For example Flow-sensitive and flow-insensitive pointer analysis can choose **BVDataPTAImpl** as base class, which uses bit vector as its core data structure to map a pointer to its points-to set. For Context- and path-sensitive analysis which requires a context or path condition as a qualifier before each pointer, **CondPTAImpl** can be a good choice for their implementations. CondPTAImpl maps a condition variable to its points-to set.
 
 Every pointer analysis implementation operates on a graph representation with a solver for resolving constraints.
 For example, an Andersen’s analysis can be easily written by choosing a proper solver for deriving transitive closure rules on an inclusion-based constraint graph (ConsG). Similarly, a flow-sensitive analysis can be implemented by following flow-sensitive strong/weak updates rules with a points-to propagation solver on the sparse value-flow graph (VFG).
