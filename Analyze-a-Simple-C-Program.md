@@ -1,5 +1,5 @@
 ##An Example
-We use an example to go through each component of SVF (1) [Memory Model](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#memorymodel) including [PAG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#program-assignment-graph-pag), [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#constraint-graph) (2) [pointer analysis](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pointer-analysis) including both flow-insensitive and flow-sensitive analysis and (3) [Value-Flow Construction](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#3-value-flow-construction) 
+We use an example to go through each component of SVF (1) [Memory Model](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#memorymodel) including [PAG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#program-assignment-graph-pag), [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#constraint-graph) (2) [pointer analysis](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pointer-analysis) including both flow-insensitive and flow-sensitive analyses and (3) [Value-Flow Construction](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#3-value-flow-construction) 
 
 ###1. C Code
 ```
@@ -16,7 +16,7 @@ int main(){
 }
 ```
 
-###2. LLVM IR after _mem2Reg_ option is applied
+###2. LLVM IR after the _mem2Reg_ option is turned on
 ```
 clang -c -emit-llvm swap.c -o swap.bc
 opt -mem2reg swap.bc -o swap.opt
@@ -49,9 +49,9 @@ wpa -nander -dump-pag swap.opt
 ```
 ![PAG](https://github.com/unsw-corg/SVF/blob/gh-pages/images/PAG.png)
 
-As shown in the above figure, A node in PAG denotes either a pointer or an abstract memory object. A circle node represents a pointer ([ValPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)) while a octagon node represents an abstract memory object ([ObjPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)).
+As shown in the above figure, A node in PAG denotes either a pointer or an abstract memory object. A node shown as a cicle represents a pointer ([ValPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)) while a node shown as an octagon represents an abstract memory object ([ObjPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)).
 
-A edge between two nodes denotes the constraints. Green edge represents a memory allocation ([AddrPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)); Blue edge represents a store ([StorePE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)); Red edge represents load ([LoadPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)); Dotted black edge represent parameter passing ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge))   
+An edge between two nodes denotes a constraint. A green edge represents a memory allocation ([AddrPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)); A blue edge represents a store ([StorePE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)); A red edge represents a load ([LoadPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)); A dotted black edge represents parameter passing ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge))   
 
 
 ###4. ConstraintGraph
