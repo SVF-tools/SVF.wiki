@@ -3,14 +3,14 @@
 
 1) Download [LLVM-3.5.0](http://llvm.org/releases/3.5.0/llvm-3.5.0.src.tar.xz), [clang-3.5.0](http://llvm.org/releases/3.5.0/cfe-3.5.0.src.tar.xz)
 
-2) Unzip LLVM and Clang source
+2) Unzip the LLVM and Clang source files
 ```
 tar xf llvm-3.5.0.tar.xz
 tar xf cfe-3.5.0.tar.xz
 $mv cfe-3.5.0.src llvm-3.5.0.src/tools/clang
 ```
 
-3) create target build folder and make
+3) Create your target build folder and make
 ```
 mkdir llvm-3.5.0.obj
 cd llvm-3.5.0.obj
@@ -28,7 +28,7 @@ export PATH=$LLVM_OBJ/Release+Asserts/bin:$PATH
 
 > Build SVF
 
-5) Download SVF source code.
+5) Download the SVF source code.
 
 6) Clean the previous build configuration files
 ```
