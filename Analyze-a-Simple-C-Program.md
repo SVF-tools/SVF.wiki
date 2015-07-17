@@ -58,17 +58,17 @@ An edge between two nodes denotes a constraint. A green edge represents a memory
 ```
 wpa -nander -dump-pag -dump-consG swap.opt
 ```
-[Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used for Andersen's flow-insensitive analysis. The the following rules shows an naive way of resolving constraints for inclusion-based pointer analysis:
+A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used in Andersen's flow-insensitive analysis. The following rules are used in resolving the constraints in the program for inclusion-based pointer analysis:
 
 ![andersen](https://github.com/unsw-corg/SVF/blob/gh-pages/images/andersen.png)
 
-The copy edges (solid black arrows) are incrementally added on the constraint graph until fixed point is reached
-The final constraint graph after resolving Andersen's analysis is:
+The copy edges (solid black arrows) are added incrementally to the constraint graph until a fixed point has been reached.
+The final constraint graph is:
 
 ![consG](https://github.com/unsw-corg/SVF/blob/gh-pages/images/consG.png)
 
 
-###5. Andersen's Points-to Result
+###5. Andersen's Points-to Results
 ```
 wpa -nander -print-pts swap.opt
 
@@ -386,9 +386,9 @@ RETMU(MR_2V_3) 	pts{22 }
 
 
 ##10. Value-Flow Graph
-An inter-procedural sparse value-flow graph ([SVFG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#32-sparse-value-flow-graph-svfg)) for a program is a multi-edged directed graph that captures the def-use chains of both top-level pointers and address-taken objects.
+An inter-procedural sparse value-flow graph ([SVFG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#32-sparse-value-flow-graph-svfg)) for a program is a directed graph that captures the def-use chains of both top-level pointers and address-taken objects.
 
-A SVFG Node is can be 
+A SVFG Node can be 
 
 (1) a statement ([PAGEdge](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#122-pagedge)), 
 
@@ -397,9 +397,9 @@ A SVFG Node is can be
 (3) a memory region (a set of abstract objects)
 
 
-The green rectangle refers to an address PAG edge (AddrPE), the red rectangle refers to a load PAG edge (LoadPE), the blue rectangle refers to a store PAG edge (StorePE).
+A green rectangle refers to an address PAG edge (AddrPE). A red rectangle refers to a load PAG edge (LoadPE). A blue rectangle refers to a store PAG edge (StorePE).
 
-The yellow rectangle represent a parameter (e.g., SVFG NodeID 14, which is a actual parameter corresponds to "a" PAG NodeID 21) or a memory region at the entry/exit of a function, a callsite or a load/store (e.g., SVFG NodeID 27 represent the memory object PAG NodeID 24 that is indirectly read inside the callee function "swap" via the callsite ID 1).
+A yellow rectangle represents a parameter (e.g., SVFG NodeID 14, which is an actual parameter corresponding to "a" PAG NodeID 21) or a memory region at the entry/exit of a function, a callsite or a load/store (e.g., SVFG NodeID 27 represent the memory object PAG NodeID 24 that is indirectly read inside the callee function "swap" via the callsite ID 1).
 
 
 ```
@@ -408,7 +408,7 @@ wpa -fspta -dump-svfg swap.opt
 ![svfg](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg.png)
 
 
-The SVFG can become more compact by reducing eliminating unnecessary nodes such as ActualParm, AcutalIn and FormalRet, FormalOut using [SVFG Optimizer](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#323-svfg-optimization).
+A SVFG can be made more compact by eliminating unnecessary nodes such as ActualParm, AcutalIn and FormalRet, FormalOut using [SVFG Optimizer](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#323-svfg-optimization).
 
 
 ![svfg_opt](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg_opt.png)
