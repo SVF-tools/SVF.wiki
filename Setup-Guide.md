@@ -1,5 +1,5 @@
 ### Getting Started
-> Build LLVM and Clang version (if you already did this, just skip it and jump to step 5)
+> Build LLVM and Clang (if you have already done both, just skip it and jump to step 5)
 
 1) Download [LLVM-3.5.0](http://llvm.org/releases/3.5.0/llvm-3.5.0.src.tar.xz), [clang-3.5.0](http://llvm.org/releases/3.5.0/cfe-3.5.0.src.tar.xz)
 
