@@ -1,5 +1,5 @@
 ##An Example
-We use an example to go through each component of SVF (1) [Memory Model](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#memorymodel) including [PAG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#program-assignment-graph-pag), [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#constraint-graph) (2) [pointer analysis](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pointer-analysis) including both flow-insensitive and flow-sensitive analyses and (3) [Value-Flow Construction](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#3-value-flow-construction) 
+We use an example to go through each component of SVF (1) [Memory Model](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#memorymodel) including [PAG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#program-assignment-graph-pag) and [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#constraint-graph) (2) [pointer analysis](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pointer-analysis) including both flow-insensitive and flow-sensitive analyses and (3) [Value-Flow Construction](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#3-value-flow-construction) 
 
 ###1. C Code
 ```
