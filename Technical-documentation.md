@@ -48,7 +48,7 @@ PAG is built using **PAGBuilder** by handling the following LLVM instructions an
 All the other instructions in LLVM are not handled, but they can also be translated into the basic edge types in PAG.
 
 ###1.3 Constraint Graph
-Constraint Graph (**ConstraintGraph**) is a copy of PAG for inclusion-based pointer analysis. PAG serves as the basic graph for all analyses in SVF, so its edge is fixed, however edges of ConstraintGraph can be changed during constraint resolution.
+Constraint Graph (**ConstraintGraph**) is a copy of PAG for inclusion-based pointer analysis. PAG serves as the basic graph to represent the whole program in all analyses of SVF and its edge is fixed, however edges of ConstraintGraph can be changed during constraint resolution.
 
 
 ##2. Pointer Analysis
@@ -61,8 +61,6 @@ For example, an Andersen’s analysis can be easily written by choosing a proper
 
 ##3. Value-Flow Construction
 
-An inter-procedural sparse value-flow graph (**SVFG**) for a program is a multi-edged directed graph that captures the def-use chains of both top-level pointers and address-taken objects. 
-
 ![svfgframework](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg-framework.png)
 
 ###3.1 Memory SSA
@@ -74,6 +72,8 @@ Address-taken variables are accessed indirectly at loads and stores. Their def-u
 ###3.2 Sparse Value-Flow Graph (SVFG)
 
 Given a program with annotated μ/χ functions after SSA conversion, SVFG is constructed by connecting the def-uses for each converted SSA variable. 
+
+An inter-procedural sparse value-flow graph (**SVFG**) for a program is a multi-edged directed graph that captures the def-use chains of both top-level pointers and address-taken objects. 
 
 ####3.2.1 SVFGNode
 
