@@ -47,16 +47,16 @@ input your LLVM_SRC_ROOT and LLVM_OBJ_ROOT following the command line
 
 8) Configure and make
 
-Build release version
+Build the release version
 ```
 ./configure && make 
 ```
-Build debug version (make sure you have also installed debug version of LLVM)
+Build the debug version (make sure you have also installed the debug version of LLVM)
 ```
 ./configure && make ENABLE_OPTIMIZED=0
 ```
 
-9) Compile a single file C program to LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html).
+9) Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html).
 To compile a complicated real-world project you may wish to use [LLVM gold plugin](http://llvm.org/docs/GoldPlugin.html). See [this](https://github.com/unsw-corg/SVF/wiki/Install-LLVM-Gold-Plugin-on-Ubuntu) guide to install it.
 ```
 clang -c -emit-llvm -g example.c -o example.bc
