@@ -58,12 +58,11 @@ An edge between two nodes denotes a constraint. A green edge represents a memory
 ```
 wpa -nander -dump-pag -dump-consG swap.opt
 ```
-A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used in Andersen's flow-insensitive analysis. The following rules are used in resolving the constraints in the program for inclusion-based pointer analysis:
+A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used in Andersen's flow-insensitive analysis. The following rules are used in resolving the constraints in the program during the inclusion-based pointer analysis:
 
 ![andersen](https://github.com/unsw-corg/SVF/blob/gh-pages/images/andersen.png)
 
-The copy edges (solid black arrows) are added incrementally to the constraint graph until a fixed point has been reached.
-The final constraint graph is:
+New copy edges (solid black arrows) can be added incrementally to the constraint graph until a fixed point has been reached. The final constraint graph is:
 
 ![consG](https://github.com/unsw-corg/SVF/blob/gh-pages/images/consG.png)
 
