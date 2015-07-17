@@ -2,13 +2,13 @@
 
 ##Set Up Environment 
 
-Set up SVF environment variables
+Set up the SVF environment variables
 ```
 cd $SVF_HOME
 . ./setup
 ```
 
-Set up debug version SVF (make sure you have built the [debug version of SVF](https://github.com/unsw-corg/SVF/wiki/Setup-Guide#getting-started))
+Set up the debug version SVF (make sure you have built the [debug version of SVF](https://github.com/unsw-corg/SVF/wiki/Setup-Guide#getting-started))
 ```
 cd $SVF_HOME
 . ./setup debug
@@ -57,12 +57,12 @@ wpa -ander -dump-consG example.bc
 wpa -fspta -dump-consG example.bc 
 ```
 
-Dump Value-Flow Graph 
+Dump a Value-Flow Graph 
 ```
 wpa -fspta -dump-svfg example.bc 
 ```
 
-Dump Memory SSA 
+Dump the Memory SSA Representation
 ```
 wpa -fspta -mssa example.bc 
 ```
@@ -161,7 +161,7 @@ MaxNodesInSCC       47
 ````````````
 
 
-A statistic output after analyzing 181.mcf from CPU2000 using Flow-sensitive analysis
+A statistic output after analyzing 181.mcf from CPU2000 using the Flow-sensitive analysis
 
 ````````````
 ****Memory SSA Statistics****
