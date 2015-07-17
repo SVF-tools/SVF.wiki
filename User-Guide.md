@@ -1,6 +1,6 @@
 # Quick Start
 
-##Set up environment 
+##Set Up Environment 
 
 Set up SVF environment variables
 ```
@@ -18,12 +18,12 @@ After the build process, the executables are generated in $SVF_HOME/Release+Asse
 
 wpa  --- whole program analysis engine
 
-##Run Andersen’s pointer analysis 
+##Run Andersen’s Pointer Analysis 
 ```
 wpa -ander example.bc
 ```
 
-##Run flow-sensitive pointer analysis
+##Run Flow-Sensitive Pointer Analysis
 ```
 wpa -fspta example.bc
 ```
@@ -363,7 +363,7 @@ IndEdgeSolved       0
 ````````````
 
 
-##Print points-to results
+##Print Points-to Results
 ```
 wpa -ander -print-pts example.bc
 ```
