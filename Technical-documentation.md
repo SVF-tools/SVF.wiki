@@ -57,7 +57,7 @@ A Constraint Graph (**ConstraintGraph**) is a copy of PAG for an inclusion-based
 **PointerAnalysis** is the root class for all implementations. To implement different pointer analysis algorithms, a user can choose different implementations based on different points-to data structures (**PTData**). For example, flow-sensitive and flow-insensitive pointer analyses can choose **BVDataPTAImpl** as the base class, which uses bit vectors as its core data structure to map a pointer to its bit vector based points-to set. A context- and path-sensitive analysis requires a context or path condition as a qualifier before each pointer. **CondPTAImpl** can be a good choice for their implementations. CondPTAImpl maps a condition variable to its points-to set.
 
 Every pointer analysis implementation operates on a graph representation with a solver for resolving constraints.
-For example, Andersen’s analysis can be written easily by choosing an appropriat solver for deriving transitive closure rules on an inclusion-based constraint graph (ConsG). Similarly, a flow-sensitive analysis can be implemented by following flow-sensitive strong/weak update rules with a points-to propagation solver on a sparse value-flow graph (VFG).
+For example, Andersen’s analysis can be written easily by choosing an appropriate solver for deriving transitive closure rules on an inclusion-based constraint graph (ConsG). Similarly, a flow-sensitive analysis can be implemented by following flow-sensitive strong/weak update rules with a points-to propagation solver on a sparse value-flow graph (VFG).
 
 ##3. Value-Flow Construction
 
