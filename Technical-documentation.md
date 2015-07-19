@@ -14,7 +14,7 @@ SVF transforms LLVM instructions into a graph representation, **PAG**. Each node
 ####1.2.1 PAGNode
 ![PAGNode](https://github.com/unsw-corg/SVF/blob/gh-pages/images/pagnode.png)
 
-There are two main kinds of PAGNode: **ValPN** represents a pointer and **ObjPN** represents an abstract object. **GepObjPN**, which is a subclass of ObjPN, represents a field of an aggregate object. **GepValPN**, which is subclass of ValPN, represents an introduced dummy node for field sensitivity when handling external library calls (e.g., memcpy, where pointers (LLVM Values) that point to the fields of an struct do not explicitly appear at a instruction). **RetNode** represents the unique return of a procedure. **VarargNode** denotes a variadic argument of a procedure.
+There are two main kinds of PAGNode: **ValPN** represents a pointer and **ObjPN** represents an abstract object. **GepObjPN**, which is a subclass of ObjPN, represents a field of an aggregate object. **GepValPN**, which is a subclass of ValPN, represents an introduced dummy node for field sensitivity when handling external library calls (e.g., memcpy, where pointers (LLVM Values) that point to the fields of an struct do not explicitly appear at a instruction). **RetNode** represents the unique return of a procedure. **VarargNode** denotes a variadic argument of a procedure.
 
 ####1.2.2 PAGEdge
 ![PAGEdge](https://github.com/unsw-corg/SVF/blob/gh-pages/images/pagedge.png)
