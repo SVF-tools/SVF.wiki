@@ -51,7 +51,7 @@ wpa -nander -dump-pag swap.opt
 
 As shown in the above figure, A node in PAG denotes either a pointer or an abstract memory object. A node shown as a circle represents a pointer ([ValPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)) while a node shown as an octagon represents an abstract memory object ([ObjPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)).
 
-An edge between two nodes denotes a constraint. A green edge represents a memory allocation ([AddrPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)). A blue edge represents a store ([StorePE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)). A red edge represents a load ([LoadPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)). A dotted black edge represents parameter passing ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge))   
+An edge between two nodes represents a constraint: a green edge for a memory allocation ([AddrPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), a blue edge for a store ([StorePE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), a red edge for a load ([LoadPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), and a dotted black edge for parameter passing ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge))   
 
 
 ###4. ConstraintGraph
