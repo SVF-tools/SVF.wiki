@@ -24,9 +24,9 @@ We classify PAGEdge into the following categories:
 * CopyPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a PHINode, CastInst or SelectInst (ValPN <-- ValPN)
 * StorePE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a StoreInst (ValPN <-- ValPN)
 * LoadPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a LoadInst (ValPN <-- ValPN)
-* GepPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   // at a GetElementPtrInst (ValPN <-- ValPN)
-* CallPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // from an actual to a formal parameter (ValPN <-- ValPN)
-* RetPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   // from a RetNode to a return value at a call site (ValPN <-- ValPN)
+* GepPE &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   // at a GetElementPtrInst (ValPN <-- ValPN)
+* CallPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // from an actual to a formal parameter (ValPN <-- ValPN)
+* RetPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   // from a RetNode to a return value at a call site (ValPN <-- ValPN)
 
 ####1.2.3 PAGBuilder
 PAG is built using **PAGBuilder** by handling the following LLVM instructions and expressions:
@@ -89,17 +89,17 @@ A SVFG Node is one of the following:
 * StorePE
 
 (2) A memory region definition
-* FormalIN &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // EntryCHI
+* FormalIN &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // EntryCHI
 * FormalOut &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // RetMU
-* ActualIn  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // CallMU 
+* ActualIn  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // CallMU 
 * ActualOut  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // CallCHI 
-* MSSAPHI  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // MSSAPHI 
+* MSSAPHI  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // MSSAPHI 
 
 (3) A parameter
 * FormalParm &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //Formal Parameter
 * ActualParm &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //Actual Parameter
-* FormalRet &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // Procedure Return Variable
-* ActualRet &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //CallSite Return Variable
+* FormalRet &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // Procedure Return Variable
+* ActualRet &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //CallSite Return Variable
 
 
 ####3.2.2 SVFGEdge
