@@ -23,10 +23,10 @@ We classify PAGEdge into the following categories:
 * AddrPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a memory allocation site (ValPN <-- ObjPN)
 * CopyPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a PHINode, CastInst or SelectInst (ValPN <-- ValPN)
 * StorePE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a StoreInst (ValPN <-- ValPN)
-* LoadPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a LoadInst (ValPN <-- ValPN)
-* GepPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a GetElementPtrInst (ValPN <-- ValPN)
-* CallPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // from an actual to a formal parameter (ValPN <-- ValPN)
-* RetPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // from a RetNode to a return value at a call site (ValPN <-- ValPN)
+* LoadPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a LoadInst (ValPN <-- ValPN)
+* GepPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   // at a GetElementPtrInst (ValPN <-- ValPN)
+* CallPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // from an actual to a formal parameter (ValPN <-- ValPN)
+* RetPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   // from a RetNode to a return value at a call site (ValPN <-- ValPN)
 
 ####1.2.3 PAGBuilder
 PAG is built using **PAGBuilder** by handling the following LLVM instructions and expressions:
