@@ -6,7 +6,7 @@ We adopt the convention of LLVM by separating all symbols into two kinds: **ValS
 Some objects are labelled specially. For example, symbols that may not be determined statically are labeled with **BlackHole** e.g., [UndefValue](http://llvm.org/docs/doxygen/html/classllvm_1_1UndefValue.html) in LLVM. Constant objects are labeled with **ConstantObj**.
 
 ###1.1 Abstract Memory Objects
-Every abstract memory object (**MemObj**), which is a global, stack, or heap object, is parsed at a memory allocation site. Each object has its own type information recorded in **ObjTypeInfo**. An object with a struct type (**StInfo**) is modelled with all its field information (**FieldInfo**) including the offset and type for each field. Nested structs are flattened. An array of structs are modelled with its stride information.
+Every abstract memory object (**MemObj**), which is a global, stack, or heap object, is parsed at a memory allocation site. Each object has its own type information recorded in **ObjTypeInfo**. An object with a struct type (**StInfo**) is modelled with all its field information (**FieldInfo**) including the offset and type for each field. Nested structs are flattened. An array of structs is modelled with its stride information.
 
 ###1.2 Program Assignment Graph (PAG)
 SVF transforms LLVM instructions into a graph representation **PAG**. Each node (**PAGNode**) represents a pointer, and each edge (**PAGEdge**) represents a constraint between two pointers.
