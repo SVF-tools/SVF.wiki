@@ -49,7 +49,7 @@ wpa -ander -dump-pag example.bc
 wpa -fspta -dump-pag example.bc 
 ```
 
-Dump a Constraint Graph
+Dump Constraint Graph
 ```
 wpa -ander -dump-consG example.bc 
 ```
@@ -57,12 +57,12 @@ wpa -ander -dump-consG example.bc
 wpa -fspta -dump-consG example.bc 
 ```
 
-Dump a Value-Flow Graph 
+Dump Value-Flow Graph 
 ```
 wpa -fspta -dump-svfg example.bc 
 ```
 
-Dump the Memory SSA Representation
+Dump Memory SSA
 ```
 wpa -fspta -mssa example.bc 
 ```
