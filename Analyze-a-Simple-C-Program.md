@@ -334,7 +334,7 @@ NullPointer         0
 ```
 
 ##9. Memory SSA
-The [memory SSA](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#31-memory-ssa) representation of the program is built by annotating MU/CHI functions on top of LLVM IR.
+The [memory SSA](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#31-memory-ssa) representation of a program is built by adding MU and CHI functions to the LLVM IR of the program.
 
 ```
 wpa -fspta -dump-mssa swap.opt
