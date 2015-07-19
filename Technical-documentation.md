@@ -48,7 +48,7 @@ PAG is built using **PAGBuilder** by handling the following LLVM instructions an
 All the other instructions in LLVM are not handled, but they can also be translated into the basic edge types in PAG.
 
 ###1.3 Constraint Graph
-A Constraint Graph (**ConstraintGraph**) is a copy of PAG for inclusion-based pointer analysis. PAG serves as a basic graph to represent the whole program in all analyses of SVF and its edges are fixed. However, the edges of ConstraintGraph can be changed during constraint resolution.
+A Constraint Graph (**ConstraintGraph**) is a copy of PAG for an inclusion-based pointer analysis. PAG serves as a basic graph to represent the whole program in all analyses of SVF and its edges are fixed. However, the edges of ConstraintGraph can be changed during constraint resolution.
 
 
 ##2. Pointer Analysis
