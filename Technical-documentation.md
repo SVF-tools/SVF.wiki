@@ -1,6 +1,6 @@
 This documentation describes the detailed internal working of SVF including Memory Modeling, Pointer Analysis, and Value-Flow Construction based on its [design](https://github.com/unsw-corg/SVF/wiki/SVF-Design#svf-design).
 
-##1. MemoryModel
+##1. Memory Model
 SVF parses the LLVM bit code and creates its internal symbol table information for pointer analysis.
 We adopt the convention of LLVM by separating all symbols into two kinds: **ValSym** represents a register [LLVM Value](http://llvm.org/docs/doxygen/html/classllvm_1_1Value.html), which is a top-level pointer; and **ObjSym** represents an abstract memory object, which is an address-taken variable of a pointer.
 Some objects are labelled specially. For example, symbols that may not be determined statically are labeled with **BlackHole** e.g., [UndefValue](http://llvm.org/docs/doxygen/html/classllvm_1_1UndefValue.html) in LLVM. Constant objects are labeled with **ConstantObj**.
