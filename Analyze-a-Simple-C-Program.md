@@ -58,7 +58,7 @@ An edge between two nodes represents a constraint: a green edge for a memory all
 ```
 wpa -nander -dump-pag -dump-consG swap.opt
 ```
-A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used in Andersen's flow-insensitive analysis. The following rules are used in resolving the constraints in the program during the inclusion-based pointer analysis:
+A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used when Andersen's flow-insensitive analysis is performned. The following rules are used in resolving the constraints in the program during such an inclusion-based pointer analysis:
 
 ![andersen](https://github.com/unsw-corg/SVF/blob/gh-pages/images/andersen.png)
 
