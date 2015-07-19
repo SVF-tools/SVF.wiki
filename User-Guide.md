@@ -8,7 +8,7 @@ cd $SVF_HOME
 . ./setup
 ```
 
-Set up environment variables for debug version executables of SVF (make sure you have built the [debug version of SVF](https://github.com/unsw-corg/SVF/wiki/Setup-Guide#getting-started))
+Set up the environment variables for the debug version executables of SVF (make sure you have built the [debug version of SVF](https://github.com/unsw-corg/SVF/wiki/Setup-Guide#getting-started))
 ```
 cd $SVF_HOME
 . ./setup debug
