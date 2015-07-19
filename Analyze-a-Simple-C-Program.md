@@ -62,7 +62,7 @@ A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentati
 
 ![andersen](https://github.com/unsw-corg/SVF/blob/gh-pages/images/andersen.png)
 
-New copy edges (solid black arrows) can be added incrementally to the constraint graph until a fixed point has been reached. The final constraint graph is:
+During the analysis, new copy edges (solid black arrows) will be often added incrementally to the constraint graph until a fixed point has been reached. The final constraint graph is:
 
 ![consG](https://github.com/unsw-corg/SVF/blob/gh-pages/images/consG.png)
 
