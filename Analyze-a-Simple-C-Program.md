@@ -49,7 +49,7 @@ wpa -nander -dump-pag swap.opt
 ```
 ![PAG](https://github.com/unsw-corg/SVF/blob/gh-pages/images/PAG.png)
 
-As shown in the above figure, A node in PAG denotes either a pointer or an abstract memory object. A node shown as a cicle represents a pointer ([ValPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)) while a node shown as an octagon represents an abstract memory object ([ObjPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)).
+As shown in the above figure, A node in PAG denotes either a pointer or an abstract memory object. A node shown as a circle represents a pointer ([ValPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)) while a node shown as an octagon represents an abstract memory object ([ObjPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)).
 
 An edge between two nodes denotes a constraint. A green edge represents a memory allocation ([AddrPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)). A blue edge represents a store ([StorePE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)). A red edge represents a load ([LoadPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)). A dotted black edge represents parameter passing ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge))   
 
