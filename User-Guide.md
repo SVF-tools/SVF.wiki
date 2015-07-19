@@ -75,7 +75,7 @@ wpa -ander -stat example.bc
 wpa -fspta -stat example.bc
 ```
 
-A statistic output after analyzing 181.mcf from CPU2000 using Andersen's analysis
+Output after analyzing 181.mcf from CPU2000 using Andersen's analysis:
 
 ````````````
 ****CallGraph SCC Stat****
@@ -161,7 +161,7 @@ MaxNodesInSCC       47
 ````````````
 
 
-A statistic output after analyzing 181.mcf from CPU2000 using the Flow-sensitive analysis
+Output after analyzing 181.mcf from CPU2000 using the Flow-sensitive analysis:
 
 ````````````
 ****Memory SSA Statistics****
