@@ -71,7 +71,7 @@ Address-taken variables are accessed indirectly at loads and stores. Their def-u
 
 ###3.2 Sparse Value-Flow Graph (SVFG)
 
-Given a program with annotated μ and χ functions after SSA conversion, a SVFG is constructed by connecting the def-uses for each SSA variable. 
+Given a program with annotated with μ and χ functions after SSA conversion, a SVFG is constructed by connecting the def-uses for each SSA variable. 
 
 An inter-procedural sparse value-flow graph (**SVFG**) for a program is a directed graph that captures the def-use chains of both top-level pointers and address-taken objects. 
 
