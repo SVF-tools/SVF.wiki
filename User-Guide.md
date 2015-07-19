@@ -2,7 +2,7 @@
 
 ##Set Up Environment 
 
-Set up the SVF environment variables
+Set up the SVF environment variables to point to the release version executables
 ```
 cd $SVF_HOME
 . ./setup
