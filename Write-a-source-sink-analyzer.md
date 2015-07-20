@@ -1,5 +1,7 @@
 Writing a source-sink analyzer becomes fairly easy on top of our interprocedure sparse value-flow graph (you may wish to refer to detailed code implementation in [LeakCheck.cpp](http://www.cse.unsw.edu.au/~corg/svf/doxygen/_leak_checker_8cpp_source.html) and [ProgSlice.cpp](http://www.cse.unsw.edu.au/~corg/svf/doxygen/_prog_slice_8cpp_source.html) as an example).
 
+To compute boolean value-flow guards, we uses uses [CUDD-2.5.0 package](http://vlsi.colorado.edu/~fabio/CUDD/) (Binary Decision Diagrams (BDDs)) to encode path conditions.
+
 1) First, we need to build SVFG using andersen's pointer analysis
 ```
 PointerAnalysis* ander = AndersenWaveDiff::createAndersenWaveDiff(module);
@@ -17,3 +19,4 @@ for(SVFGNode::const_iterator it = node->OutEdgeBegin(), eit = node->OutEdgeEnd()
 * _ComputeInterCallVFGGuard_
 * _ComputeInterRetVFGGuard_
 * _ComputeIntraVFGGuard_
+
