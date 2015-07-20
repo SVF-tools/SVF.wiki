@@ -1,4 +1,4 @@
-Remember you need a graph, a solver, and analysis rules to implement a pointer analysis. We use a simple flow and field insensitive inclusion based analysis as an example. You can simply implement it in just 100 lines of core code (you can also refer to Andersen.cpp for more detailed implementations).
+Remember that we need a graph, a solver, and analysis rules to implement a pointer analysis. Let take a look at a simple flow and field insensitive inclusion based pointer analysis. You can simply implement it in just 100 lines of core code (you can also refer to Andersen.cpp for more detailed implementations).
 
 1) Build Constraint Graph using PAG
 
