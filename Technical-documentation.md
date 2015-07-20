@@ -1,4 +1,4 @@
-This documentation describes the detailed internal working of SVF including Memory Modeling, Pointer Analysis, and Value-Flow Construction based on its [design](https://github.com/unsw-corg/SVF/wiki/SVF-Design#svf-design).
+This documentation describes the detailed internal working of SVF including Memory Modeling, Pointer Analysis, and Value-Flow Construction based on its [design](https://github.com/unsw-corg/SVF/wiki/SVF-Design#svf-design). You may also wish to refer to [this doxygen manual](http://www.cse.unsw.edu.au/~corg/svf/doxygen/) for more detailed implementations.
 
 ##1. Memory Model
 SVF parses the LLVM bit code and creates its internal symbol table information for pointer analysis.
