@@ -1,6 +1,6 @@
 Remember that we need a graph, a solver and a set of analysis rules to implement a pointer analysis. Let us take a look at a simple flow- and field-insensitive inclusion-based pointer analysis implementation. You can simply write it in just around 100 lines of core code (you may also wish to refer to [Andersen.cpp](http://www.cse.unsw.edu.au/~corg/svf/doxygen/_andersen_8cpp_source.html) for more detailed implementations).
 
-1) Build a constraint graph from PAG
+1) Build a constraint graph from PAG:
 
 ```
 PointerAnalysis::initialize(module);
@@ -8,7 +8,7 @@ consCG = new ConstraintGraph(pag);
 ```
 
 
-2) Write a naive constraint solver (for more complex solvers, e.g., wave propagation, please refer to [AndersenWave.cpp](http://www.cse.unsw.edu.au/~corg/svf/doxygen/_andersen_wave_8cpp_source.html) and [AndersenWaveDiff.cpp](http://www.cse.unsw.edu.au/~corg/svf/doxygen/_andersen_wave_diff_8cpp_source.html))
+2) Write a naive constraint solver (for more complex solvers, e.g., wave propagation, please refer to [AndersenWave.cpp](http://www.cse.unsw.edu.au/~corg/svf/doxygen/_andersen_wave_8cpp_source.html) and [AndersenWaveDiff.cpp](http://www.cse.unsw.edu.au/~corg/svf/doxygen/_andersen_wave_diff_8cpp_source.html)):
 ```
 while (!isWorklistEmpty()) {
 
@@ -44,7 +44,7 @@ while (!isWorklistEmpty()) {
 }
 ```
 
-3) Write rules for handling different constraints
+3) Write rules for handling different constraints:
 ```
 
 /*!
