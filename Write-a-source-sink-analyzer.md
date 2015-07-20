@@ -1,4 +1,4 @@
-Writing a source-sink analyzer become fairly easy on top of our interprocedure sparse value-flow graph (you may wish to refer to LeakCheck.cpp to see the detail code implementations).
+Writing a source-sink analyzer becomes fairly easy on top of our interprocedure sparse value-flow graph (you may wish to refer to detailed code implementation in LeakCheck.cpp as an example).
 
 1) First, we need to build SVFG using andersen's pointer analysis
 ```
