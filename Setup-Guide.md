@@ -32,7 +32,7 @@ export PATH=$LLVM_OBJ/Release+Asserts/bin:$PATH
 
 6) Clean the previous build configuration files
 ```
-make clean && rm -rf Makefile.common && rm -rf configure
+rm -rf Makefile.common && rm -rf configure
 ```
 
 7) Change configure to point to your LLVM Path
