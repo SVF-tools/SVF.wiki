@@ -1,9 +1,10 @@
 If you do not have a Mac or Linux OS or if you just want to try SVF without going through the installation steps in your local machine. You can try SVF on VirtualBox with our VM image.
 
 ## 1. Download SVF image and Virtualbox
-Please download our image [SVF.ova](http://www.cse.unsw.edu.au/~corg/svf/SVF.ova). And download a (VirtualBox)[https://www.virtualbox.org/wiki/Downloads] with version 4.1.12 or newer to run the image.
+Please download our image [SVF.ova](http://www.cse.unsw.edu.au/~corg/svf/SVF.ova). And download a [VirtualBox](https://www.virtualbox.org/wiki/Downloads) with version 4.1.12 or newer to run the image.
 
 ## 2. Import the image into Virtualbox
+An account is created with both its name and password "pta" under Ubuntu 12.04. The source code and compiled binaries are placed under "/home/pta/svf" folder. We recommend you to allocate 16GB memory or more to the virtual machine
 
 ![vm1](https://github.com/unsw-corg/SVF/blob/gh-pages/images/vm1.png)
 
