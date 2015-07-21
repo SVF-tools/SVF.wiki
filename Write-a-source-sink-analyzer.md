@@ -15,7 +15,7 @@ Simple code to iterate from a SVFGNode on SVFG
 for(SVFGNode::const_iterator it = node->OutEdgeBegin(), eit = node->OutEdgeEnd(); it!=eit; ++it) {
 }
 ```
-3) Finally, we perform an all-path reachable analysis using _AllPathReachableSolve_ method (_ProgSlice_ class) which computes value-flow guards via the following three methods iteratively util a fixed point is reached.
+3) Finally, we perform an all-path reachable analysis using _AllPathReachableSolve_ method (_ProgSlice_ class)  to compute value-flow guards via the following three methods iteratively until a fixed point is reached.
 * _ComputeInterCallVFGGuard_
 * _ComputeInterRetVFGGuard_
 * _ComputeIntraVFGGuard_
