@@ -1,0 +1,36 @@
+If you do not have a Mac or Linux OS or if you just want to try DLint without going through the installation steps in your local machine. You can try SVF on VirtualBox with our image
+
+## 1. Download SVF image and Virtualbox
+Please download our image [SVF.ova](http://www.cse.unsw.edu.au/~corg/svf/SVF.ova). A VirtualBox with version 4.1.12 or newer is required to run the image.
+
+## 2. Import the image into Virtualbox
+
+![vm1](https://github.com/unsw-corg/SVF/blob/gh-pages/images/vm1.png)
+
+## 3. Setup SVF in the virtual machine
+```
+cd ~/svf
+. ./setup
+```
+
+![vm2](https://github.com/unsw-corg/SVF/blob/gh-pages/images/vm2.png)
+
+## 4. Run CPU2000 test cases using pointer analysis
+```
+cd ~/svf/tests/cpu2000/
+./run_andersen.sh
+./run_flowsensitive.sh
+```
+
+![vm3](https://github.com/unsw-corg/SVF/blob/gh-pages/images/vm3.png)
+![vm4](https://github.com/unsw-corg/SVF/blob/gh-pages/images/vm4.png)
+
+
+## 5. Run memory leak test cases using source-sink analyzer SABER
+```
+cd ~/svf/tests
+./runtest.h
+```
+
+![vm5](https://github.com/unsw-corg/SVF/blob/gh-pages/images/vm5.png)
+
