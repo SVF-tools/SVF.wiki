@@ -28,7 +28,7 @@ export PATH=$LLVM_OBJ/Release+Asserts/bin:$PATH
 
 > Build SVF
 
-5) Download the SVF source code.
+5) Download the SVF source code
 
 6) Clean the previous build configuration files
 ```
