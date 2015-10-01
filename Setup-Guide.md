@@ -18,7 +18,7 @@ $mv cfe-3.5.0.src llvm-3.5.0.src/tools/clang
 ```
 mkdir llvm-3.5.0.obj
 cd llvm-3.5.0.obj
-../llvm-3.5,0.src/configure --enable-assertions
+../llvm-3.5.0.src/configure --enable-assertions
 make -j8  (or make -j8 ENABLE_OPTIMIZED=0 for debug version)
 ```
 
