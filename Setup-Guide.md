@@ -5,27 +5,27 @@ Alternatively, we have also prepared a [virtual machine image](https://github.co
 
 > Build LLVM and Clang (if you have already done both, just skip it and jump to step 5)
 
-1) Download [LLVM-3.5.0](http://llvm.org/releases/3.5.0/llvm-3.5.0.src.tar.xz), [clang-3.5.0](http://llvm.org/releases/3.5.0/cfe-3.5.0.src.tar.xz)
+1) Download [LLVM-3.7.0](http://llvm.org/releases/3.7.0/llvm-3.7.0.src.tar.xz), [clang-3.7.0](http://llvm.org/releases/3.7.0/cfe-3.7.0.src.tar.xz)
 
 2) Unzip the LLVM and Clang source files
 ```
-tar xf llvm-3.5.0.tar.xz
-tar xf cfe-3.5.0.tar.xz
-$mv cfe-3.5.0.src llvm-3.5.0.src/tools/clang
+tar xf llvm-3.7.0.tar.xz
+tar xf cfe-3.7.0.tar.xz
+$mv cfe-3.7.0.src llvm-3.7.0.src/tools/clang
 ```
 
 3) Create your target build folder and make
 ```
-mkdir llvm-3.5.0.obj
-cd llvm-3.5.0.obj
-../llvm-3.5.0.src/configure --enable-assertions
+mkdir llvm-3.7.0.obj
+cd llvm-3.7.0.obj
+../llvm-3.7.0.src/configure --enable-assertions
 make -j8  (or make -j8 ENABLE_OPTIMIZED=0 for debug version)
 ```
 
 4) Add paths for LLVM and Clang
 ```
-export LLVM_SRC=your_path_to_llvm-3.5.0.src
-export LLVM_OBJ=your_path_to_llvm-3.5.0.obj
+export LLVM_SRC=your_path_to_llvm-3.7.0.src
+export LLVM_OBJ=your_path_to_llvm-3.7.0.obj
 export PATH=$LLVM_OBJ/Release+Asserts/bin:$PATH
 ```
 
