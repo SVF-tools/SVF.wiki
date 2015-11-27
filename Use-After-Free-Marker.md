@@ -2,7 +2,7 @@ To confirm or fix a bug reported by detectors, one needs to first examine it. Th
 
 
 To display the bugs found by detectors, UAF-Marker requires a file named UAF.txt as input. The format of UAF.txt is as follows.
-	Use:				# tag
+Use:				# tag
 	1719				# line number of the use point
 	main.c				# file of the use point
 	/wget-1.16/src			# directory of the use point
