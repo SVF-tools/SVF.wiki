@@ -2,16 +2,16 @@ To confirm or fix a bug reported by detectors, one needs to first examine it. Th
 
 
 To display the bugs found by detectors, UAF-Marker requires a file named UAF.txt as input. The format of UAF.txt is as follows.
-Use:				# tag
-	1719				# line number of the use point
-	main.c				# file of the use point
-	/wget-1.16/src			# directory of the use point
-	CALL=url_error;;RET_TO=main;;	# call string of the use point
-	0 				# argument position of the use point (if the use is a call)
-	Free:				# tag
-	962				# line number of the free point
-	url.c				# file of the free point
-	wget-1.16/src	 		#directory of the free point
+    Use:				# tag
+    1719				# line number of the use point
+    main.c				# file of the use point
+    /wget-1.16/src			# directory of the use point
+    CALL=url_error;;RET_TO=main;;	# call string of the use point
+    0 				# argument position of the use point (if the use is a call)
+    Free:				# tag
+    962				# line number of the free point
+    url.c				# file of the free point
+    wget-1.16/src	 		#directory of the free point
 Each use-after-free coresponds to 10 lines in UAF.txt. The first 6 lines are the inforamtion about the use point, while the following 4 lines are the information about the associated free point.
 
 Below is the usage of UAF-Marker.
