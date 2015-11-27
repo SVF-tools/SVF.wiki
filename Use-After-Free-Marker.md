@@ -1,10 +1,12 @@
-> To confirm or fix a bug reported by detectors, one needs to first examine it. This process is usually difficult in large projects because a bug may involve multiple lines of code scattered in different files. To make this process easier, we implemented a tool called UAF-Marker for bug-detectors based on SVF. UAF-Marker, which is a simple Eclipse plugin, targets at use-after-free bugs. Specifically, it takes Eclipse as a code viewer and uses markers and colors to highlight the potential buggy code lines so that the user can clearly see the bugs.
+To confirm or fix a bug reported by detectors, one needs to first examine it. This process is usually difficult in large projects because a bug may involve multiple lines of code scattered in different files. To make this process easier, we implemented a tool called UAF-Marker for bug-detectors based on SVF. UAF-Marker, which is a simple Eclipse plugin, targets at use-after-free bugs. Specifically, it takes Eclipse as a code viewer and uses markers and colors to highlight the potential buggy code lines so that the user can clearly see the bugs.
 
 
 To display the bugs found by detectors, UAF-Marker requires a file named UAF.txt as input.
 The format of UAF.txt is as follows.
     Use:				# tag
+
     1719				# line number of the use point
+
     main.c				# file of the use point
     /wget-1.16/src			# directory of the use point
     CALL=url_error;;RET_TO=main;;	# call string of the use point
