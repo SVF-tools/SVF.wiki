@@ -381,6 +381,7 @@ CALMU(MR_4V_2) 	pts{24 }
 
   ret i32 0
 RETMU(MR_2V_3) 	pts{22 }
+RETMU(MR_4V_3) 	pts{24 }
 ```
 
 
