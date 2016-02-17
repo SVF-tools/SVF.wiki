@@ -11,7 +11,7 @@ Alternatively, we have also prepared a [virtual machine image](https://github.co
 ```
 tar xf llvm-3.7.0.tar.xz
 tar xf cfe-3.7.0.tar.xz
-$mv cfe-3.7.0.src llvm-3.7.0.src/tools/clang
+mv cfe-3.7.0.src llvm-3.7.0.src/tools/clang
 ```
 
 3) Create your target build folder and make
