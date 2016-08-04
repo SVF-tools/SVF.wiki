@@ -40,7 +40,7 @@ cd SVF
 mkdir build
 ```
 
-7) build SVF using cmake 
+7) Build SVF using cmake 
 ```
 cmake ../
 make -j4
