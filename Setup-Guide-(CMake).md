@@ -1,4 +1,6 @@
 
+> Build LLVM and Clang (if you have already done both, just skip it and jump to step 5)
+
 1) Download [LLVM-3.8.0](http://llvm.org/releases/3.8.0/llvm-3.8.0.src.tar.xz), [clang-3.8.0](http://llvm.org/releases/3.8.0/cfe-3.8.0.src.tar.xz)
 
 2) Unzip the LLVM and Clang source files
