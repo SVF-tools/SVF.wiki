@@ -1,0 +1,58 @@
+
+1) Download [LLVM-3.8.0](http://llvm.org/releases/3.8.0/llvm-3.8.0.src.tar.xz), [clang-3.8.0](http://llvm.org/releases/3.8.0/cfe-3.8.0.src.tar.xz)
+
+2) Unzip the LLVM and Clang source files
+```
+tar xf llvm-3.8.0.tar.xz
+tar xf cfe-3.8.0.tar.xz
+mv cfe-3.8.0.src llvm-3.8.0.src/tools/clang
+```
+
+3) Create your target build folder and make
+```
+mkdir llvm-3.8.0.obj
+cd llvm-3.8.0.obj
+cmake ../llvm-3.8.0.src (or "cmake -D CMAKE_BUILD_TYPE:STRING=Debug ../llvm-3.8.0.src" for debug version)
+make -j8  
+```
+
+4) Add paths for LLVM and Clang
+```
+export LLVM_SRC=your_path_to_llvm-3.8.0.src
+export LLVM_OBJ=your_path_to_llvm-3.8.0.obj
+export LLVM_DIR=your_path_to_llvm-3.8.0.obj
+export PATH=$LLVM_OBJ/Release+Asserts/bin:$PATH
+```
+
+
+> Build SVF
+
+5) Download the SVF source code
+```
+git clone https://github.com/unsw-corg/SVF.git SVF
+```
+
+6) Create a build fold under $SVFHOME directory
+```
+cd SVF
+mkdir build
+```
+
+7) build SVF using cmake 
+```
+cmake ../
+make -j4
+```
+
+7) Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html).
+To compile a complicated real-world project you may wish to use [LLVM gold plugin](http://llvm.org/docs/GoldPlugin.html). See [this](https://github.com/unsw-corg/SVF/wiki/Install-LLVM-Gold-Plugin-on-Ubuntu) guide to install it.
+```
+clang -c -emit-llvm -g example.c -o example.bc
+```
+```
+clang -c -emit-llvm -g example1.c -o example1.bc
+clang -c -emit-llvm -g example2.c -o example2.bc
+llvm-link example1.bc example2.bc
+```
+
+8) [Analyze a llvm bit-code file using SVF](https://github.com/unsw-corg/SVF/wiki/User-Guide)
