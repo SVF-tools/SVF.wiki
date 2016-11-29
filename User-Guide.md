@@ -17,7 +17,7 @@ cd $SVF_HOME
 
 After the build process, the executables are generated in $SVF_HOME/Release+Asserts ($SVF_HOME/Debug+Asserts)
 
-wpa  --- whole program analysis engine
+#Run whole program analysis engine (wpa)
 
 ##Run Andersen’s Pointer Analysis 
 ```
