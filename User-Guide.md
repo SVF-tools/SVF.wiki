@@ -1,7 +1,7 @@
 # Quick Start
 
 ##Set Up Environment 
-**This setup is only for AutoConf Build. Please ignore it if you use cmake build. All the executables can be found at "$SVFHOME/build/bin".**
+**_This setup is only for AutoConf Build. Please ignore it if you use cmake build. All the executables can be found at "$SVFHOME/build/bin"._**
 
 Set up the SVF environment variables to point to the release version executables
 ```
