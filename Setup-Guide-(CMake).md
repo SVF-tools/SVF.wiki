@@ -23,7 +23,7 @@ make -j8
 export LLVM_SRC=your_path_to_llvm-3.8.0.src
 export LLVM_OBJ=your_path_to_llvm-3.8.0.obj
 export LLVM_DIR=your_path_to_llvm-3.8.0.obj
-export PATH=$LLVM_OBJ/Release+Asserts/bin:$PATH
+export PATH=$LLVM_OBJ/bin:$PATH
 ```
 
 
@@ -46,7 +46,12 @@ cmake ../
 make -j4
 ```
 
-7) Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html).
+8) Add paths for SVF
+```
+export PATH=$SVFHOME/build/bin:$PATH
+```
+
+9) Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html).
 To compile a complicated real-world project you may wish to use [LLVM gold plugin](http://llvm.org/docs/GoldPlugin.html). See [this](https://github.com/unsw-corg/SVF/wiki/Install-LLVM-Gold-Plugin-on-Ubuntu) guide to install it.
 ```
 clang -c -emit-llvm -g example.c -o example.bc
