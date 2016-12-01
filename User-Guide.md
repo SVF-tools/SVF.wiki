@@ -1,7 +1,7 @@
 # Quick Start
 
 ##Set Up Environment 
-**_This setup is only for AutoConf build. Please ignore it if you use cmake build. All the executables can be found at "$SVFHOME/build/bin"._**
+**_This setup is only for [autoconf build](https://github.com/unsw-corg/SVF/wiki/Setup-Guide-(Autoconf)). Please ignore it if you use cmake build. All the executables can be found at "$SVFHOME/build/bin"._**
 
 Set up the SVF environment variables to point to the release version executables
 ```
