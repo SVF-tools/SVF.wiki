@@ -29,38 +29,38 @@ cd build
 make
 ```
 
-4) Download LLVM source code (we use LLVM-3.3 here, but it should work for other versions of LLVM)
+4) Download LLVM source code (we use LLVM-3.8.0 here, but it should work for other versions of LLVM)
 ```
 cd ~
 mkdir llvm
 cd llvm
-wget http://llvm.org/releases/3.3.0/llvm-3.3.0.src.tar.gz
-tar -xzvf llvm-3.3.src.tar.gz
-rm llvm-3.3.src.tar.gz
+wget http://llvm.org/releases/3.8.0/llvm-3.8.0.src.tar.gz
+tar -xzvf llvm-3.8.0.src.tar.gz
+rm llvm-3.8.0.src.tar.gz
 ```
 5) Download Clang source code
 ```
-cd llvm-3.3.src/tools/
-wget http://llvm.org/releases/3.3/cfe-3.3.src.tar.gz
-tar -xzvf cfe-3.3.src.tar.gz
-mv cfe-3.3.src clang
-rm cfe-3.3.src.tar.gz
+cd llvm-3.8.0.src/tools/
+wget http://llvm.org/releases/3.8.0/cfe-3.8.0.src.tar.gz
+tar -xzvf cfe-3.8.0.src.tar.gz
+mv cfe-3.8.0.src clang
+rm cfe-3.8.0.src.tar.gz
 ```
 
 6) Download compiler-rt source code
 ```
 cd ../projects/
-wget http://llvm.org/releases/3.3/compiler-rt-3.3.src.tar.gz
-tar -zxvf compiler-rt-3.3.src.tar.gz
-mv compiler-rt-3.3.src compiler-rt
-rm compiler-rt-3.3.src.tar.gz
+wget http://llvm.org/releases/3.8.0/compiler-rt-3.8.0.src.tar.gz
+tar -zxvf compiler-rt-3.8.0.src.tar.gz
+mv compiler-rt-3.8.0.src compiler-rt
+rm compiler-rt-3.8.0.src.tar.gz
 ```
 
 7) Modify gold-plugin.cpp to make clang generate bitcode
 ```
-cd ~/llvm/llvm-3.3.src/tools/gold
+cd ~/llvm/llvm-3.8.0.src/tools/gold
 gedit gold-plugin.cpp
-add a new line between line 119 and 120: "generate_bc_file = BC_ALSO;"
+add a new line between line 188 and 189: "TheOutputType = OT_SAVE_TEMPS;"
 ```
 
 8) Build llvm with gold-plugin
@@ -68,7 +68,7 @@ add a new line between line 119 and 120: "generate_bc_file = BC_ALSO;"
 cd ~/llvm
 mkdir build
 cd build
-../llvm-3.3.src/configure --with-binutils-include="PATH_TO_binutils_SRC/include"
+../llvm-3.8.0.src/configure --with-binutils-include="PATH_TO_binutils_SRC/include"
 make -j4
 ```
 
