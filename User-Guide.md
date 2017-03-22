@@ -51,16 +51,10 @@ Dump PAG (program assignment graph)
 ```
 wpa -ander -dump-pag example.bc 
 ```
-```
-wpa -fspta -dump-pag example.bc 
-```
 
 Dump Constraint Graph
 ```
 wpa -ander -dump-consG example.bc 
-```
-```
-wpa -fspta -dump-consG example.bc 
 ```
 
 Dump Value-Flow Graph 
