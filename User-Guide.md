@@ -24,6 +24,11 @@ After the build process, the executables are generated in $SVF_HOME/Release+Asse
 wpa -ander example.bc
 ```
 
+##Run Andersen’s Pointer Analysis and generate whole-program value-flow graph
+```
+wpa -ander -svfg example.bc
+```
+
 ##Run Flow-Sensitive Pointer Analysis
 ```
 wpa -fspta example.bc
@@ -60,12 +65,12 @@ wpa -fspta -dump-consG example.bc
 
 Dump Value-Flow Graph 
 ```
-wpa -fspta -dump-svfg example.bc 
+wpa -ander -svfg -dump-svfg example.bc 
 ```
 
 Dump Memory SSA
 ```
-wpa -fspta -mssa example.bc 
+wpa -ander -svfg -mssa example.bc 
 ```
 
 ##Print statistics 
