@@ -1,7 +1,7 @@
-##An Example
+## An Example
 We use an example to go through each component of SVF: (1) [Memory Model](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#memorymodel) including [PAG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#program-assignment-graph-pag) and [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#constraint-graph), (2) [Pointer Analysis](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pointer-analysis) including both flow-insensitive and flow-sensitive analyses, and (3) [Value-Flow Construction](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#3-value-flow-construction). 
 
-###1. C Code
+### 1. C Code
 ```
 void swap(char **p, char **q){
   char* t = *p; 
@@ -16,7 +16,7 @@ int main(){
 }
 ```
 
-###2. LLVM IR after the _mem2Reg_ option is turned on
+### 2. LLVM IR after the _mem2Reg_ option is turned on
 ```
 clang -c -emit-llvm swap.c -o swap.bc
 opt -mem2reg swap.bc -o swap.opt
@@ -43,7 +43,7 @@ entry:
 }
 ```
 
-###3. PAG
+### 3. PAG
 ```
 wpa -nander -dump-pag swap.opt
 ```
@@ -54,7 +54,7 @@ As shown in the above figure, A node in PAG denotes either a pointer or an abstr
 An edge between two nodes represents a constraint: a green edge for a memory allocation ([AddrPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), a blue edge for a store ([StorePE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), a red edge for a load ([LoadPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), and a dotted black edge for parameter passing ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)).   
 
 
-###4. ConstraintGraph
+### 4. ConstraintGraph
 ```
 wpa -nander -dump-pag -dump-consG swap.opt
 ```
@@ -67,7 +67,7 @@ During the analysis, new copy edges (solid black arrows) will be often added inc
 ![consG](https://github.com/unsw-corg/SVF/blob/gh-pages/images/consG.png)
 
 
-###5. Andersen's Points-to Results
+### 5. Andersen's Points-to Results
 ```
 wpa -nander -print-pts swap.opt
 
@@ -101,7 +101,7 @@ NodeID 21 		PointsTo: { 22 }
 NodeID 23 		PointsTo: { 24 }
 ```
 
-###6. Andersen's Analysis Statistics
+### 6. Andersen's Analysis Statistics
 ```
 wpa -ander -stat swap.opt
 
@@ -178,7 +178,7 @@ NullPointer         0
 #######################################################
 ```
 
-###7. Flow-Sensitive Points-to Result
+### 7. Flow-Sensitive Points-to Result
 ```
 wpa -fspta -print-pts swap.opt
 
@@ -212,7 +212,7 @@ NodeID 21 		PointsTo: { 22 }
 NodeID 23 		PointsTo: { 24 }
 ```
 
-###8. Flow-Sensitive Analysis Statistics
+### 8. Flow-Sensitive Analysis Statistics
 ```
 wpa -fspta -stat swap.opt
 
@@ -333,11 +333,11 @@ NullPointer         0
 #######################################################
 ```
 
-##9. Memory SSA
+## 9. Memory SSA
 The [memory SSA](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#31-memory-ssa) representation of a program is built by adding MU and CHI functions to the LLVM IR of the program.
 
 ```
-wpa -fspta -dump-mssa swap.opt
+wpa -ander -svfg -dump-mssa swap.opt
 
 ==========FUNCTION: swap==========
 2V_1 = ENCHI(MR_2V_0) 	pts{22 }
@@ -385,7 +385,7 @@ RETMU(MR_4V_3) 	pts{24 }
 ```
 
 
-##10. Value-Flow Graph
+## 10. Value-Flow Graph
 An inter-procedural sparse value-flow graph ([SVFG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#32-sparse-value-flow-graph-svfg)) for a program is a directed graph that captures the def-use chains of both top-level pointers and address-taken objects.
 
 A SVFG Node can be 
@@ -404,7 +404,7 @@ For example, SVFG NodeID 27 represents the memory object PAG NodeID 24 that is i
 
 
 ```
-wpa -fspta -dump-svfg swap.opt
+wpa -ander -svfg -dump-svfg swap.opt
 ```
 ![svfg](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg.png)
 
