@@ -1,6 +1,6 @@
 # Quick Start
 
-##Set Up Environment 
+## Set Up Environment 
 **_This setup is only for [autoconf build](https://github.com/unsw-corg/SVF/wiki/Setup-Guide-(Autoconf)). Please ignore it if you use cmake build (the executables can be found at "$SVFHOME/build/bin".)_**
 
 Set up the SVF environment variables to point to the release version executables
@@ -17,25 +17,25 @@ cd $SVF_HOME
 
 After the build process, the executables are generated in $SVF_HOME/Release+Asserts ($SVF_HOME/Debug+Asserts)
 
-#Run whole program analysis engine (wpa)
+# Run whole program analysis engine (wpa)
 
-##Run Andersen’s Pointer Analysis 
+## Run Andersen’s Pointer Analysis 
 ```
 wpa -ander example.bc
 ```
 
-##Run Andersen’s Pointer Analysis and generate whole-program value-flow graph
+## Run Andersen’s Pointer Analysis and generate whole-program value-flow graph
 ```
 wpa -ander -svfg example.bc
 ```
 
-##Run Flow-Sensitive Pointer Analysis
+## Run Flow-Sensitive Pointer Analysis
 ```
 wpa -fspta example.bc
 ```
 
 
-#Analysis Outputs
+# Analysis Outputs
 ## Dump Graphs
 You can dump various graphs used in the analysis in the [dot format](http://www.graphviz.org/doc/info/lang.html). You can use any graph visualization tools (e.g., [zgrviewer](http://zvtm.sourceforge.net/zgrviewer.html)) to view these graphs.
 
@@ -67,7 +67,7 @@ Dump Memory SSA
 wpa -ander -svfg -mssa example.bc 
 ```
 
-##Print statistics 
+## Print statistics 
 ```
 wpa -ander -stat example.bc
 ```
