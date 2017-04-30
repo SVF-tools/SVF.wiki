@@ -23,7 +23,7 @@ make -j8
 export LLVM_SRC=your_path_to_llvm-3.8.0.src
 export LLVM_OBJ=your_path_to_llvm-3.8.0.obj
 export LLVM_DIR=your_path_to_llvm-3.8.0.obj
-export PATH=$LLVM_OBJ/bin:$PATH
+export PATH=$LLVM_DIR/bin:$PATH
 ```
 
 
