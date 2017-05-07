@@ -42,6 +42,14 @@ cmake ../
 make -j4
 ```
 
+Debug build
+```
+cd SVF
+mkdir Debug-build
+cmake -D CMAKE_BUILD_TYPE:STRING=Debug ../
+make -j4
+```
+
 7) Add paths for SVF
 ```
 export PATH=$SVFHOME/Release-build/bin:$PATH
