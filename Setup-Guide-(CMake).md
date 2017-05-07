@@ -37,7 +37,7 @@ git clone https://github.com/unsw-corg/SVF.git SVF
 6) Create a build fold under $SVFHOME directory
 ```
 cd SVF
-mkdir build
+mkdir Release-build
 ```
 
 7) Build SVF using cmake 
@@ -48,7 +48,7 @@ make -j4
 
 8) Add paths for SVF
 ```
-export PATH=$SVFHOME/build/bin:$PATH
+export PATH=$SVFHOME/Release-build/bin:$PATH
 ```
 
 9) Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html).
