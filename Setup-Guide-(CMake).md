@@ -34,24 +34,20 @@ export PATH=$LLVM_DIR/bin:$PATH
 git clone https://github.com/unsw-corg/SVF.git SVF
 ```
 
-6) Create a build fold under $SVFHOME directory
+6) Build SVF using cmake (Alternatively [build.sh](https://github.com/unsw-corg/SVF/blob/master/build.sh) is used to build release or debug version of SVF)
 ```
 cd SVF
 mkdir Release-build
-```
-
-7) Build SVF using cmake 
-```
 cmake ../
 make -j4
 ```
 
-8) Add paths for SVF
+7) Add paths for SVF
 ```
 export PATH=$SVFHOME/Release-build/bin:$PATH
 ```
 
-9) Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html).
+8) Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html).
 To compile a complicated real-world project you may wish to use [LLVM gold plugin](http://llvm.org/docs/GoldPlugin.html). See [this](https://github.com/unsw-corg/SVF/wiki/Install-LLVM-Gold-Plugin-on-Ubuntu) guide to install it.
 ```
 clang -c -emit-llvm -g example.c -o example.bc
