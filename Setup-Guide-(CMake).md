@@ -1,13 +1,13 @@
 
 > Build LLVM and Clang (if you have already done both, just skip it and jump to step 5)
 
-1) Download [LLVM-3.8.0](http://llvm.org/releases/3.8.0/llvm-3.8.0.src.tar.xz), [clang-3.8.0](http://llvm.org/releases/3.8.0/cfe-3.8.0.src.tar.xz)
+1) Download [LLVM-4.0.0](http://llvm.org/releases/4.0.0/llvm-4.0.0.src.tar.xz), [clang-4.0.0](http://llvm.org/releases/4.0.0/cfe-4.0.0.src.tar.xz)
 
 2) Unzip the LLVM and Clang source files
 ```
-tar xf llvm-3.8.0.tar.xz
-tar xf cfe-3.8.0.tar.xz
-mv cfe-3.8.0.src llvm-3.8.0.src/tools/clang
+tar xf llvm-4.0.0.tar.xz
+tar xf cfe-4.0.0.tar.xz
+mv cfe-4.0.0.src llvm-4.0.0.src/tools/clang
 ```
 
 3) Create your target build folder and make
