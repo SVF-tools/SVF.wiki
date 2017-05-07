@@ -1,15 +1,13 @@
 # Quick Start
 
 ## Set Up Environment 
-**_This setup is only for [autoconf build](https://github.com/unsw-corg/SVF/wiki/Setup-Guide-(Autoconf)). Please ignore it if you use cmake build (the executables can be found at "$SVFHOME/build/bin".)_**
-
-Set up the SVF environment variables to point to the release version executables
+Set up the SVF environment variables to point to the release version executables of SVF
 ```
 cd $SVF_HOME
 . ./setup
 ```
 
-Set up the environment variables for the debug version executables of SVF (make sure you have built the [debug version of SVF](https://github.com/unsw-corg/SVF/wiki/Setup-Guide#getting-started))
+Set up the environment variables for the debug version executables of SVF (make sure you have built the [debug version of SVF](https://github.com/unsw-corg/SVF/wiki/Setup-Guide-(CMake)))
 ```
 cd $SVF_HOME
 . ./setup debug
