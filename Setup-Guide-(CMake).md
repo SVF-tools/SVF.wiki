@@ -42,7 +42,7 @@ cmake ../
 make -j4
 ```
 
-Debug build
+   Debug build
 ```
 cd SVF
 mkdir Debug-build
