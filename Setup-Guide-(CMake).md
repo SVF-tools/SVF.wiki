@@ -34,7 +34,7 @@ export PATH=$LLVM_DIR/bin:$PATH
 git clone https://github.com/unsw-corg/SVF.git SVF
 ```
 
-6) Build SVF using cmake (Alternatively [build.sh](https://github.com/unsw-corg/SVF/blob/master/build.sh) is used to build release or debug version of SVF)
+6) Build SVF using cmake (Alternatively, you can also use [build.sh](https://github.com/unsw-corg/SVF/blob/master/build.sh) to build release or debug version of SVF)
 ```
 cd SVF
 mkdir Release-build
