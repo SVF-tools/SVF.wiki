@@ -66,4 +66,4 @@ clang -c -emit-llvm -g example2.c -o example2.bc
 llvm-link example1.bc example2.bc
 ```
 
-8) [Analyze a llvm bit-code file using SVF](https://github.com/unsw-corg/SVF/wiki/User-Guide)
+9) [Analyze a llvm bit-code file using SVF](https://github.com/unsw-corg/SVF/wiki/User-Guide)
