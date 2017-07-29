@@ -62,7 +62,7 @@ wpa -ander -svfg -dump-svfg example.bc
 
 Dump Memory SSA
 ```
-wpa -ander -svfg -mssa example.bc 
+wpa -ander -svfg -dump-mssa example.bc 
 ```
 
 ## Print statistics 
