@@ -7,8 +7,11 @@ $ export PATH="$PATH:/path/to/depot_tools"
 2 Get the code
 ==============
 $ mkdir ~/chromium
+
 $ cd ~/chromium
+
 $ fetch --nohooks chromium
+
 $ cd src
 
 3 Install additional build dependencies
@@ -22,10 +25,13 @@ $ gclient runhooks
 5 Setting up the build (use gyp instead of gn)
 ==============================================
 $ cd ~/chromium
+
 $ echo { 'GYP_DEFINES': 'clang=1 fastbuild=1 component=shared_library clang_use_chrome_plugins=0 make_clang_dir=home_to_llvm' } > chromium.gyp_env
 
 run the following command:
+
 $ cd src
+
 $ build/gyp_chromium
 
 Edit file "out/Release/build.ninja" to add options for "lto"
