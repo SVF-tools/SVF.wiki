@@ -1,6 +1,7 @@
 1 Install depot_tools
 =====================
 $ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+
 $ export PATH="$PATH:/path/to/depot_tools"
 
 2 Get the code
