@@ -4,8 +4,8 @@ $ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 
 $ export PATH="$PATH:/path/to/depot_tools"
 
-2 Get the code
-==============
+2 Get the source code of Chrome
+===============================
 $ mkdir ~/chromium
 
 $ cd ~/chromium
@@ -22,13 +22,11 @@ $ build/install-build-deps.sh
 ===============
 $ gclient runhooks
 
-5 Setting up the build (use gyp instead of gn)
-==============================================
+5 Set up the build (use gyp instead of gn)
+==========================================
 $ cd ~/chromium
 
 $ echo { 'GYP_DEFINES': 'clang=1 fastbuild=1 component=shared_library clang_use_chrome_plugins=0 make_clang_dir=home_to_llvm' } > chromium.gyp_env
-
-run the following command:
 
 $ cd src
 
