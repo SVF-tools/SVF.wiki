@@ -26,7 +26,7 @@ $ gclient runhooks
 ==========================================
 $ cd ~/chromium
 
-$ echo { 'GYP_DEFINES': 'clang=1 fastbuild=1 component=shared_library clang_use_chrome_plugins=0 make_clang_dir=home_to_llvm' } > chromium.gyp_env
+$ echo { 'GYP_DEFINES': 'clang=1 fastbuild=1 component=shared_library clang_use_chrome_plugins=0 make_clang_dir=HOME_TO_LLVM_INSTALL' } > chromium.gyp_env
 
 $ cd src
 
