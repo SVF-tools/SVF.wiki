@@ -42,3 +42,10 @@ ninja -C out/Default chrome
 Browser benchmarks
 ==================
 dromaeo http://dromaeo.com/
+jetstream http://browserbench.org/JetStream/
+kraken http://krakenbenchmark.mozilla.org/
+litebrite https://testdrive-archive.azurewebsites.net/Performance/LiteBrite/
+octane https://developers.google.com/octane/
+peacekeeper http://peacekeeper.futuremark.com/
+sunspider https://webkit.org/perf/sunspider/sunspider.html
+wirple-bmark https://www.wirple.com/bmark/
