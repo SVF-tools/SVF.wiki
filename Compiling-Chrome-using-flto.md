@@ -38,3 +38,7 @@ Edit file "out/Release/build.ninja" to add options for "lto"
 6 Build Chromium
 ================
 ninja -C out/Default chrome
+
+Browser benchmarks
+==================
+dromaeo http://dromaeo.com/
