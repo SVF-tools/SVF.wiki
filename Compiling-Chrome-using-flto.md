@@ -22,22 +22,49 @@ $ build/install-build-deps.sh
 ===============
 $ gclient runhooks
 
-5 Set up the build (use gyp instead of gn)
-==========================================
-$ cd ~/chromium
+5 Setting up the build (use gn)
+===============================
 
-$ echo { 'GYP_DEFINES': 'clang=1 fastbuild=1 component=shared_library clang_use_chrome_plugins=0 make_clang_dir=HOME_TO_LLVM_INSTALL' } > chromium.gyp_env
+5.1 Annotate a few compiler options in config files
+===================================================
+(clang-4.0.0 does not accept these options)
 
-$ cd src
+"-Wno-unused-lambda-capture" and "-Wno-enum-compare-switch" in file build/config/compiler/BUILD.gn
 
-$ build/gyp_chromium
+ldflags += [ "-nostdlib++" ] in file build/config/posix/BUILD.gn
 
-Edit file "out/Release/build.ninja" to add options for "lto"
+5.2 Create a build directory
+============================
+$ gn args out/Default
+
+This will bring up an editor (vi/vim). Enter the following options:
+
+is_debug = false
+
+is_component_build = true
+
+symbol_level = 0
+
+enable_nacl = false
+
+clang_base_path = "HOME_TO_LLVM_BUILD"
+
+clang_use_chrome_plugins = false
+
+clang_version = "LOCAL_CLANG_VERSION"
+
+Then save and quit the editor (:wq). "Default" can be replaced by any
+other name.
+
+5.3 Add lto option (Optional)
+=============================
+Edit file "out/Default/toolchain.ninja" to add options for "lto"
 (add -flto before "cflags" and "ldflags")
 
 6 Build Chromium
 ================
-ninja -C out/Release chrome
+ninja -j 8 -C out/Default chrome
+
 
 Browser benchmarks
 ==================
