@@ -65,6 +65,7 @@ Edit file "out/Default/toolchain.ninja" to add options for "lto"
 ```
 6 Build Chromium
 ================
+Please change to correponding ninja version at first line in "out/Default/build.ninja", e.g., "ninja_required_version = 1.5.1"
 ```
 $ ninja -j 8 -C out/Default chrome
 ```
