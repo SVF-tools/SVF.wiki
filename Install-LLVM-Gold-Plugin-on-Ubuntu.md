@@ -44,7 +44,6 @@ add a new line between line 235 and 236: "TheOutputType = OT_SAVE_TEMPS;"
 
 6) Create your target build folder and make
 ```
-cd ~
 mkdir llvm-4.0.0.obj
 cd llvm-4.0.0.obj
 cmake ../llvm-4.0.0.src -DLLVM_BINUTILS_INCDIR="PATH_TO_binutils_SRC/include" 
@@ -79,13 +78,13 @@ sudo cp ~/build/gold/ld-new ./ld
 cd /usr/lib
 sudo mkdir bfd-plugins
 cd bfd-plugins
-sudo cp ~/llvm/build/Release+Asserts/lib/LLVMgold.so ./
-sudo cp ~/llvm/build/Release+Asserts/lib/libLTO.so ./
+sudo cp ~/llvm-4.0.0.obj/Release+Asserts/lib/LLVMgold.so ./
+sudo cp ~/llvm-4.0.0.obj/Release+Asserts/lib/libLTO.so ./
 ```
 
 10) export environment variables
 ```
-export CC="~/llvm/build/Release+Asserts/bin/clang -flto -g"
-export CXX="~/llvm/build/Release+Asserts/bin/clang++ -flto -g"
+export CC="~/llvm-4.0.0.obj/Release+Asserts/bin/clang -flto -g"
+export CXX="~/llvm-4.0.0.obj/Release+Asserts/bin/clang++ -flto -g"
 export RANLIB=/bin/true
 ```
