@@ -29,9 +29,7 @@ cd build
 make
 ```
 
-4) Download [LLVM-4.0.0](http://llvm.org/releases/4.0.0/llvm-4.0.0.src.tar.xz), [clang-4.0.0](http://llvm.org/releases/4.0.0/cfe-4.0.0.src.tar.xz)
-
-Unzip the LLVM and Clang source files
+4) Download [LLVM-4.0.0](http://llvm.org/releases/4.0.0/llvm-4.0.0.src.tar.xz), [clang-4.0.0](http://llvm.org/releases/4.0.0/cfe-4.0.0.src.tar.xz). Unzip the LLVM and Clang source files
 ```
 tar xf llvm-4.0.0.tar.xz
 tar xf cfe-4.0.0.tar.xz
@@ -40,9 +38,8 @@ mv cfe-4.0.0.src llvm-4.0.0.src/tools/clang
 
 5) Modify gold-plugin.cpp to make clang generate bitcode
 ```
-cd llvm-4.0.0.src/tools/gold
-gedit gold-plugin.cpp
-add a new line between line 188 and 189: "TheOutputType = OT_SAVE_TEMPS;"
+vi llvm-4.0.0.src/tools/gold/gold-plugin.cpp
+add a new line between line 235 and 236: "TheOutputType = OT_SAVE_TEMPS;"
 ```
 
 6) Create your target build folder and make
