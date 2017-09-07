@@ -1,4 +1,4 @@
-##Install Gold Plugin on Ubuntu
+## Install Gold Plugin on Ubuntu
 LLVM Gold Plugin is a link-time optimizer can generate whole program bit code file for interprocedural program analysis. Its official site can be found [here](http://llvm.org/docs/GoldPlugin.html).
 
 The following installation guide has been tested on Ubuntu 14.04, but it should work on most Linux-based systems.
@@ -29,50 +29,34 @@ cd build
 make
 ```
 
-4) Download LLVM source code (we use LLVM-3.8.0 here, but it should work for other versions of LLVM)
+4) Download [LLVM-4.0.0](http://llvm.org/releases/4.0.0/llvm-4.0.0.src.tar.xz), [clang-4.0.0](http://llvm.org/releases/4.0.0/cfe-4.0.0.src.tar.xz)
+
+Unzip the LLVM and Clang source files
 ```
-cd ~
-mkdir llvm
-cd llvm
-wget http://llvm.org/releases/3.8.0/llvm-3.8.0.src.tar.gz
-tar -xzvf llvm-3.8.0.src.tar.gz
-rm llvm-3.8.0.src.tar.gz
-```
-5) Download Clang source code
-```
-cd llvm-3.8.0.src/tools/
-wget http://llvm.org/releases/3.8.0/cfe-3.8.0.src.tar.gz
-tar -xzvf cfe-3.8.0.src.tar.gz
-mv cfe-3.8.0.src clang
-rm cfe-3.8.0.src.tar.gz
+tar xf llvm-4.0.0.tar.xz
+tar xf cfe-4.0.0.tar.xz
+mv cfe-4.0.0.src llvm-4.0.0.src/tools/clang
 ```
 
-6) Download compiler-rt source code
+5) Modify gold-plugin.cpp to make clang generate bitcode
 ```
-cd ../projects/
-wget http://llvm.org/releases/3.8.0/compiler-rt-3.8.0.src.tar.gz
-tar -zxvf compiler-rt-3.8.0.src.tar.gz
-mv compiler-rt-3.8.0.src compiler-rt
-rm compiler-rt-3.8.0.src.tar.gz
-```
-
-7) Modify gold-plugin.cpp to make clang generate bitcode
-```
-cd ~/llvm/llvm-3.8.0.src/tools/gold
+cd llvm-4.0.0.src/tools/gold
 gedit gold-plugin.cpp
 add a new line between line 188 and 189: "TheOutputType = OT_SAVE_TEMPS;"
 ```
 
-8) Build llvm with gold-plugin
+6) Create your target build folder and make
 ```
-cd ~/llvm
-mkdir build
-cd build
-../llvm-3.8.0.src/configure --with-binutils-include="PATH_TO_binutils_SRC/include"
-make -j4
+cd ~
+mkdir llvm-4.0.0.obj
+cd llvm-4.0.0.obj
+cmake ../llvm-4.0.0.src -DLLVM_BINUTILS_INCDIR="PATH_TO_binutils_SRC/include" 
+(or "cmake -D CMAKE_BUILD_TYPE:STRING=Debug ../llvm-4.0.0.src -DLLVM_BINUTILS_INCDIR="PATH_TO_binutils_SRC/include"" for debug version)
+make -j8  
 ```
 
-9) Backup ar, nm, ld and ranlib
+
+7) Backup ar, nm, ld and ranlib
 ```
 cd ~
 mkdir backup
@@ -83,7 +67,7 @@ cp ld ~/backup/
 cp ranlib ~/backup/
 ```
 
-10) Replace ar, nm, ld and ranlib
+8) Replace ar, nm, ld and ranlib
 ```
 cd /usr/bin/
 sudo cp ~/build/binutils/ar ./
@@ -93,7 +77,7 @@ sudo cp ~/build/binutils/ranlib ./
 sudo cp ~/build/gold/ld-new ./ld
 ```
 
-11) install LLVMgold.so to /usr/lib/bfd-plugins
+9) install LLVMgold.so to /usr/lib/bfd-plugins
 ```
 cd /usr/lib
 sudo mkdir bfd-plugins
@@ -102,7 +86,7 @@ sudo cp ~/llvm/build/Release+Asserts/lib/LLVMgold.so ./
 sudo cp ~/llvm/build/Release+Asserts/lib/libLTO.so ./
 ```
 
-12) export environment variables
+10) export environment variables
 ```
 export CC="~/llvm/build/Release+Asserts/bin/clang -flto -g"
 export CXX="~/llvm/build/Release+Asserts/bin/clang++ -flto -g"
