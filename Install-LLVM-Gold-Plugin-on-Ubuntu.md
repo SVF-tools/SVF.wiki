@@ -43,7 +43,7 @@ vi llvm-4.0.0.src/tools/gold/gold-plugin.cpp
 add a new line between line 235 and 236: "TheOutputType = OT_SAVE_TEMPS;"
 ```
 
-6) Create your target build folder and make
+6) Build LLVM with gold-plugin
 ```
 mkdir llvm-4.0.0.obj
 cd llvm-4.0.0.obj
