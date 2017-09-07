@@ -31,6 +31,7 @@ make
 
 4) Download [LLVM-4.0.0](http://llvm.org/releases/4.0.0/llvm-4.0.0.src.tar.xz), [clang-4.0.0](http://llvm.org/releases/4.0.0/cfe-4.0.0.src.tar.xz). Unzip the LLVM and Clang source files
 ```
+cd ~
 tar xf llvm-4.0.0.tar.xz
 tar xf cfe-4.0.0.tar.xz
 mv cfe-4.0.0.src llvm-4.0.0.src/tools/clang
