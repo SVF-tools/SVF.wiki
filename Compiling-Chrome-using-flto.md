@@ -48,9 +48,9 @@ is_debug = false
 is_component_build = true
 symbol_level = 0
 enable_nacl = false
-clang_base_path = "HOME_TO_LLVM_BUILD"
+clang_base_path = "PATH_TO_LLVM_BUILD"
 clang_use_chrome_plugins = false
-clang_version = "LOCAL_CLANG_VERSION"
+clang_version = "4.0.0"
 ```
 
 Then save and quit the editor (:wq). "Default" can be replaced by any
