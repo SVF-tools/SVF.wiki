@@ -79,13 +79,13 @@ sudo cp ~/build/gold/ld-new ./ld
 cd /usr/lib
 sudo mkdir bfd-plugins
 cd bfd-plugins
-sudo cp ~/llvm-4.0.0.obj/Release+Asserts/lib/LLVMgold.so ./
-sudo cp ~/llvm-4.0.0.obj/Release+Asserts/lib/libLTO.so ./
+sudo cp ~/llvm-4.0.0.obj/lib/LLVMgold.so ./
+sudo cp ~/llvm-4.0.0.obj/lib/libLTO.* ./
 ```
 
 10) export environment variables
 ```
-export CC="~/llvm-4.0.0.obj/Release+Asserts/bin/clang -flto -g"
-export CXX="~/llvm-4.0.0.obj/Release+Asserts/bin/clang++ -flto -g"
+export CC="~/llvm-4.0.0.obj/bin/clang -flto -g"
+export CXX="~/llvm-4.0.0.obj/bin/clang++ -flto -g"
 export RANLIB=/bin/true
 ```
