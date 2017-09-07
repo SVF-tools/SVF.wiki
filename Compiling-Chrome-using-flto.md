@@ -59,9 +59,10 @@ other name.
 5.3 Add lto option (Optional)
 =============================
 Edit file "out/Default/toolchain.ninja" to add options for "lto"
+```
 "${cflags}" ==> "-flto ${cflags}"
 "${ldflags}" ==> "-flto ${ldflags}"
-
+```
 6 Build Chromium
 ================
 ```
