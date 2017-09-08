@@ -1,3 +1,7 @@
+0 Install gold_plugin
+=====================
+Follow [this guide](https://github.com/SVF-tools/SVF/wiki/Install-LLVM-Gold-Plugin-on-Ubuntu)
+
 1 Install depot_tools
 =====================
 ```
