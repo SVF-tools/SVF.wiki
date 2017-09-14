@@ -1,0 +1,40 @@
+1 Install Gold-Plugin
+=====================
+
+1.1 CPU2000
+=====================
+
+1) Put cpu2000-flto.cfg file into folder $CPU2000_HOME/config
+
+2) Analyze CPU2000 to generate bc files
+```
+cd $CPU2000_HOME
+. ./shrc
+runspec  --action=run --config=cpu2000-flto --tune=base --size=test --iterations=1 --noreportable all
+```
+
+3) Collect bc files
+```
+mkdir llvm-4.0.0.opt.bcs
+cd $CPU2000_HOME
+find . -name *.opt.bc -exec cp {} llvm-4.0.0.opt.bcs/ \;
+```
+
+4) Rename *.bc ==> *.orig
+```
+for f in *.opt.bc; do
+mv "$f" "$(basename "$f" .opt.bc).orig"
+done
+```
+
+1.2 CPU2006
+=====================
+
+1) Put cpu2006-flto.cfg file into folder $CPU2006_HOME/config
+
+2) Analyze CPU2006 to generate bc files
+```
+cd $CPU2000_HOME
+. ./shrc
+runspec  --action=run --config=cpu2006-flto --tune=base --size=test --iterations=1 --noreportable all
+```
