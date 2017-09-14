@@ -4,7 +4,7 @@
 1.1 CPU2000
 =====================
 
-1) Put cpu2000-flto.cfg file into folder $CPU2000_HOME/config
+1) Put [cpu2000-flto.cfg](https://github.com/SVF-tools/SVF/blob/master/images/cpu2000-flto.cfg) file into folder $CPU2000_HOME/config
 
 2) Analyze CPU2000 to generate bc files
 ```
@@ -30,7 +30,7 @@ done
 1.2 CPU2006
 =====================
 
-1) Put cpu2006-flto.cfg file into folder $CPU2006_HOME/config
+1) Put [cpu2006-flto.cfg](https://github.com/SVF-tools/SVF/blob/master/images/cpu2006-flto.cfg) file into folder $CPU2006_HOME/config
 
 2) Analyze CPU2006 to generate bc files
 ```
