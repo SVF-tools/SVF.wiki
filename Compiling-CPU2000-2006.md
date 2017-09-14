@@ -15,8 +15,8 @@ runspec  --action=run --config=cpu2000-flto --tune=base --size=test --iterations
 
 3) Collect bc files
 ```
-mkdir llvm-4.0.0.opt.bcs
 cd $CPU2000_HOME
+mkdir llvm-4.0.0.opt.bcs
 find . -name *.opt.bc -exec cp {} llvm-4.0.0.opt.bcs/ \;
 ```
 
