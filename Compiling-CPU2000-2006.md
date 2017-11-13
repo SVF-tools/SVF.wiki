@@ -36,5 +36,6 @@ done
 ```
 cd $CPU2000_HOME
 . ./shrc
+rm -rf benchspec/CPU2006/*/exe/
 runspec  --action=run --config=cpu2006-flto --tune=base --size=test --iterations=1 --noreportable all
 ```
