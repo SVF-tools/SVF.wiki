@@ -10,6 +10,8 @@
 ```
 cd $CPU2000_HOME
 . ./shrc
+rm -rf benchspec/CINT2000/*/exe/
+rm -rf benchspec/CFP2000/*/exe/
 runspec  --action=run --config=cpu2000-flto --tune=base --size=test --iterations=1 --noreportable all
 ```
 
@@ -26,6 +28,13 @@ for f in *.opt.bc; do
 mv "$f" "$(basename "$f" .opt.bc).orig"
 done
 ```
+
+5) Print out command line to run a specific exe for a benchmark
+```
+cd benchspec/CINT2000/252.eon/run/00000001/
+specinvoke -n
+```
+
 
 1.2 CPU2006
 =====================
