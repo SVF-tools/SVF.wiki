@@ -50,6 +50,9 @@ In "build/config/compiler/BUILD.gn", comment the following (clang-4.0.0 does not
 "-Wtautological-overlap-compare"
 "-Werror"
 "-Wall"
+"-Wno-unused-variable"
+"-Wno-missing-field-initializers"
+"-Wno-unused-parameter"
 ```
 In "build/config/posix/BUILD.gn", comment the following
 ```
