@@ -14,7 +14,7 @@ mv cfe-4.0.0.src llvm-4.0.0.src/tools/clang
 ```
 mkdir llvm-4.0.0.obj
 cd llvm-4.0.0.obj
-cmake ../llvm-4.0.0.src (or "cmake -D CMAKE_BUILD_TYPE:STRING=Debug ../llvm-4.0.0.src" for debug version)
+cmake ../llvm-4.0.0.src (or "cmake -D CMAKE_BUILD_TYPE:STRING=Release ../llvm-4.0.0.src" for release version)
 make -j8  
 ```
 
