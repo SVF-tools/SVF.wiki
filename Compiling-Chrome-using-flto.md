@@ -39,6 +39,17 @@ In "build/config/compiler/BUILD.gn", comment the following (clang-4.0.0 does not
 "-Wno-tautological-unsigned-zero-compare" 
 "-Wno-null-pointer-arithmetic"
 "-Wno-tautological-constant-compare"
+"-instcombine-lower-dbg-declare=0"
+"cflags += [ "-no-canonical-prefixes" ]"
+"-fno-omit-frame-pointer"
+"-m64"
+"-g0"
+"cflags = [ "-fvisibility=hidden" ]"
+"-Wheader-hygiene"
+"-Wstring-conversion"
+"-Wtautological-overlap-compare"
+"-Werror"
+"-Wall"
 ```
 In "build/config/posix/BUILD.gn", comment the following
 ```
