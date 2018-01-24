@@ -34,8 +34,11 @@ $ gclient runhooks
 
 In "build/config/compiler/BUILD.gn", comment the following (clang-4.0.0 does not accept these two)
 ```
-"-Wno-unused-lambda-capture" at line 1217
-"-Wno-enum-compare-switch" at line 1223
+"-Wno-unused-lambda-capture" 
+"-Wno-enum-compare-switch" 
+"-Wno-tautological-unsigned-zero-compare" 
+"-Wno-null-pointer-arithmetic"
+"-Wno-tautological-constant-compare"
 ```
 In "build/config/posix/BUILD.gn", comment the following
 ```
