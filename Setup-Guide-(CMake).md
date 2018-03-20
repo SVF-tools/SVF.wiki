@@ -1,28 +1,28 @@
 
 > Build LLVM and Clang (if you have already done both, just skip it and jump to step 5)
 
-1) Download [LLVM-4.0.0](http://llvm.org/releases/4.0.0/llvm-4.0.0.src.tar.xz), [clang-4.0.0](http://llvm.org/releases/4.0.0/cfe-4.0.0.src.tar.xz)
+1) Download [LLVM-6.0.0](http://llvm.org/releases/6.0.0/llvm-6.0.0.src.tar.xz), [clang-6.0.0](http://llvm.org/releases/6.0.0/cfe-6.0.0.src.tar.xz)
 
 2) Unzip the LLVM and Clang source files
 ```
-tar xf llvm-4.0.0.tar.xz
-tar xf cfe-4.0.0.tar.xz
-mv cfe-4.0.0.src llvm-4.0.0.src/tools/clang
+tar xf llvm-6.0.0.tar.xz
+tar xf cfe-6.0.0.tar.xz
+mv cfe-6.0.0.src llvm-6.0.0.src/tools/clang
 ```
 
 3) Create your target build folder and make
 ```
-mkdir llvm-4.0.0.obj
-cd llvm-4.0.0.obj
-cmake ../llvm-4.0.0.src (or "cmake -D CMAKE_BUILD_TYPE:STRING=Release ../llvm-4.0.0.src" for release version)
+mkdir llvm-6.0.0.obj
+cd llvm-6.0.0.obj
+cmake ../llvm-6.0.0.src (or "cmake -D CMAKE_BUILD_TYPE:STRING=Release ../llvm-6.0.0.src" for release version)
 make -j8  
 ```
 
 4) Add paths for LLVM and Clang
 ```
-export LLVM_SRC=your_path_to_llvm-4.0.0.src
-export LLVM_OBJ=your_path_to_llvm-4.0.0.obj
-export LLVM_DIR=your_path_to_llvm-4.0.0.obj
+export LLVM_SRC=your_path_to_llvm-6.0.0.src
+export LLVM_OBJ=your_path_to_llvm-6.0.0.obj
+export LLVM_DIR=your_path_to_llvm-6.0.0.obj
 export PATH=$LLVM_DIR/bin:$PATH
 ```
 
