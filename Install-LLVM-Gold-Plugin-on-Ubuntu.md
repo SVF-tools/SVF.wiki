@@ -29,26 +29,26 @@ cd build
 make
 ```
 
-4) Download [LLVM-4.0.0](http://llvm.org/releases/4.0.0/llvm-4.0.0.src.tar.xz), [clang-4.0.0](http://llvm.org/releases/4.0.0/cfe-4.0.0.src.tar.xz). Unzip the LLVM and Clang source files
+4) Download [LLVM-6.0.0](http://llvm.org/releases/6.0.0/llvm-6.0.0.src.tar.xz), [clang-6.0.0](http://llvm.org/releases/6.0.0/cfe-6.0.0.src.tar.xz). Unzip the LLVM and Clang source files
 ```
 cd ~
-tar xf llvm-4.0.0.tar.xz
-tar xf cfe-4.0.0.tar.xz
-mv cfe-4.0.0.src llvm-4.0.0.src/tools/clang
+tar xf llvm-6.0.0.tar.xz
+tar xf cfe-6.0.0.tar.xz
+mv cfe-6.0.0.src llvm-6.0.0.src/tools/clang
 ```
 
 5) Modify gold-plugin.cpp to make clang generate bitcode
 ```
-vi llvm-4.0.0.src/tools/gold/gold-plugin.cpp
-add a new line between line 235 and 236: "TheOutputType = OT_SAVE_TEMPS;"
+vi llvm-6.0.0.src/tools/gold/gold-plugin.cpp
+add a new line between line 257 and 258: "TheOutputType = OT_SAVE_TEMPS;"
 ```
 
 6) Build LLVM with gold-plugin
 ```
-mkdir llvm-4.0.0.obj
-cd llvm-4.0.0.obj
-cmake ../llvm-4.0.0.src -DLLVM_BINUTILS_INCDIR="PATH_TO_binutils_SRC/include" 
-(or "cmake -D CMAKE_BUILD_TYPE:STRING=Debug ../llvm-4.0.0.src -DLLVM_BINUTILS_INCDIR="PATH_TO_binutils_SRC/include"" for debug version)
+mkdir llvm-6.0.0.obj
+cd llvm-6.0.0.obj
+cmake ../llvm-6.0.0.src -DLLVM_BINUTILS_INCDIR="PATH_TO_binutils_SRC/include" 
+(or "cmake -D CMAKE_BUILD_TYPE:STRING=Debug ../llvm-6.0.0.src -DLLVM_BINUTILS_INCDIR="PATH_TO_binutils_SRC/include"" for debug version)
 make -j8  
 ```
 
@@ -79,13 +79,13 @@ sudo cp ~/build/gold/ld-new ./ld
 cd /usr/lib
 sudo mkdir bfd-plugins
 cd bfd-plugins
-sudo cp ~/llvm-4.0.0.obj/lib/LLVMgold.so ./
-sudo cp ~/llvm-4.0.0.obj/lib/libLTO.* ./
+sudo cp ~/llvm-6.0.0.obj/lib/LLVMgold.so ./
+sudo cp ~/llvm-6.0.0.obj/lib/libLTO.* ./
 ```
 
 10) export environment variables
 ```
-export CC="~/llvm-4.0.0.obj/bin/clang -flto -g"
-export CXX="~/llvm-4.0.0.obj/bin/clang++ -flto -g"
+export CC="~/llvm-6.0.0.obj/bin/clang -flto -g"
+export CXX="~/llvm-6.0.0.obj/bin/clang++ -flto -g"
 export RANLIB=/bin/true
 ```
