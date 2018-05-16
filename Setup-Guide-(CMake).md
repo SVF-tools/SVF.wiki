@@ -38,6 +38,7 @@ git clone https://github.com/unsw-corg/SVF.git SVF
 ```
 cd SVF
 mkdir Release-build
+cd Release-build
 cmake ../
 make -j4
 ```
