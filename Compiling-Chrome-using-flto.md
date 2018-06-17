@@ -29,39 +29,23 @@ $ gclient runhooks
 5 Setting up the build (use gn)
 ===============================
 
-5.1 Comment a few compiler options in config files to use local clang-4.0.0
+5.1 Comment a few compiler options in config files to use local clang-7.0.0
 ===================================================
 
-In "build/config/compiler/BUILD.gn", comment the following (clang-4.0.0 does not accept these two)
+In `build/config/compiler/BUILD.gn`, comment the following:
 ```
-"-Wno-unused-lambda-capture" 
-"-Wno-enum-compare-switch" 
-"-Wno-tautological-unsigned-zero-compare" 
-"-Wno-null-pointer-arithmetic"
-"-Wno-tautological-constant-compare"
-"-instcombine-lower-dbg-declare=0"
-"cflags += [ "-no-canonical-prefixes" ]"
-"-fno-omit-frame-pointer"
-"-m64"
-"-g0"
-"cflags = [ "-fvisibility=hidden" ]"
-"-Wheader-hygiene"
-"-Wstring-conversion"
-"-Wtautological-overlap-compare"
-"-Werror"
-"-Wall"
-"-Wno-unused-variable"
-"-Wno-missing-field-initializers"
-"-Wno-unused-parameter"
+"-Wno-ignored-pragma-optimize",
+cflags += [ "-fcolor-diagnostics" ]
 ```
-In "build/config/posix/BUILD.gn", comment the following
+
+In `build/config/posix/BUILD.gn`, comment the following:
 ```
-ldflags += [ "-nostdlib++" ] at line 61
+ldflags += [ "-nostdlib++" ]
 ```
 
 5.2 Create a build directory
 ============================
-$ gn args out/Default
+`$ gn args out/Default`
 
 This will bring up an editor (vi/vim). Enter the following options:
 ```
@@ -71,7 +55,7 @@ symbol_level = 0
 enable_nacl = false
 clang_base_path = "PATH_TO_LLVM_BUILD"
 clang_use_chrome_plugins = false
-clang_version = "4.0.0"
+clang_version = "7.0.0"
 ```
 
 Then save and quit the editor (:wq). "Default" can be replaced by any
@@ -79,14 +63,39 @@ other name.
 
 5.3 Add lto option (Optional)
 =============================
-Edit file "out/Default/toolchain.ninja" to add options for "lto"
+Edit file `out/Default/toolchain.ninja` with the following changes to add options for "lto":
 ```
 "${cflags}" ==> "-flto ${cflags}"
 "${ldflags}" ==> "-flto ${ldflags}"
 ```
+
+5.4 Change arguments to llvm-ar
+===============================
+Edit file `out/Default/toolchain.ninja` with the follow change:
+```
+"${arflags} -r -c -s -D" ==> "rcsT"
+```
+
+5.5 Set gold as the linker
+==========================
+Edit file `build/config/compiler/BUILD.gn` with the following changes:
+```
+"ldflags += [ "-fuse-ld=lld" ]" ==> "ldflags += [ "-fuse-ld=gold" ]"
+"gold_path = rebase_path("//third_party/binutils/Linux_x64/Release/bin", root_build_dir)"
+   ==> "gold_path = "/usr/bin/ld""
+```
+
+Edit file `build/config/compiler/compiler.gni` with the following changes:
+```
+"use_lld = -long boolean expression-" ==> "use_lld = false"
+"use_gold = -long boolean expression-" ==> "use_gold = true"
+```
+
 6 Build Chromium
 ================
-Please change to correponding ninja version at first line in "out/Default/build.ninja", e.g., "ninja_required_version = 1.5.1"
+Change to corresponding ninja version in the first line of `out/Default/build.ninja`, e.g., `ninja_required_version = 1.5.1`
+
+Finally, run:
 ```
 $ ninja -j 8 -C out/Default chrome
 ```
