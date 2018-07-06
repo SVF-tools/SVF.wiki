@@ -5,8 +5,8 @@
 
 2) Unzip the LLVM and Clang source files
 ```
-tar xf llvm-6.0.0.tar.xz
-tar xf cfe-6.0.0.tar.xz
+tar xf llvm-6.0.0.src.tar.xz
+tar xf cfe-6.0.0.src.tar.xz
 mv cfe-6.0.0.src llvm-6.0.0.src/tools/clang
 ```
 
