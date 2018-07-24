@@ -52,9 +52,9 @@ cmake -D CMAKE_BUILD_TYPE:STRING=Debug ../
 make -j4
 ```
 
-7) Add paths for SVF
+7) Add paths for SVF ($SVF_HOME is the directory of SVF source code repo on your local machine)
 ```
-export PATH=$SVFHOME/Release-build/bin:$PATH
+export PATH=$SVF_HOME/Release-build/bin:$PATH
 ```
 
 8) Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html).
