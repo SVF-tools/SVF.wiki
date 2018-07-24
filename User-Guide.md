@@ -4,13 +4,13 @@
 Set up the SVF environment variables to point to the release version executables of SVF
 ```
 cd $SVF_HOME
-. ./setup
+. ./setup.sh
 ```
 
 Set up the environment variables for the debug version executables of SVF (make sure you have built the [debug version of SVF](https://github.com/unsw-corg/SVF/wiki/Setup-Guide-(CMake)))
 ```
 cd $SVF_HOME
-. ./setup debug
+. ./setup.sh debug
 ```
 
 After the build process, the executables are generated in $SVF_HOME/Release+Asserts ($SVF_HOME/Debug+Asserts)
