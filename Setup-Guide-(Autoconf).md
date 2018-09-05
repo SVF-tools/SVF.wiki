@@ -37,16 +37,19 @@ rm -rf Makefile.common && rm -rf configure
 7) Change configure to point to your LLVM Path
 ```
 vi autoconf/configure.ac
+```
 change value of LLVM_SRC_ROOT to $LLVM_SRC
 change value of LLVM_OBJ_ROOT to $LLVM_OBJ
+```
 cd autoconf
 ./AutoRegen.sh
-input your LLVM_SRC_ROOT and LLVM_OBJ_ROOT following the command line
 ```
+input your LLVM_SRC_ROOT and LLVM_OBJ_ROOT following the command line
+
 
 8) Configure and make
 
-Build the release version
+Build the release version in the source root of SVF folder:
 ```
 ./configure && make 
 ```
