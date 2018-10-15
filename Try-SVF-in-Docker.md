@@ -14,7 +14,7 @@ Understand what is docker with the followings (optional):
 docker login
 ```
 
-## 3. Download Dockerfile to create an SVF image or Download SVF image from Docker Hub (https://hub.docker.com/r/rockysui/llvm-6.0.0/)
+## 3. Download Dockerfile to create an SVF image or Download SVF image from Docker Hub (https://hub.docker.com/r/rockysui/svf/)
 
 Download image using this [Dockerfile](https://hub.docker.com/r/rockysui/svf)
 
@@ -29,7 +29,7 @@ docker pull rockysui/svf
 
 ## 4. Import the image into Docker
 ```
-docker run llvm-6.0.0
+docker run svf
 ```
 ### 4.1 List all running containers
 ```
@@ -42,12 +42,12 @@ docker start "your_container_name"
 ### 4.3 Rename a local docker image (optional)
 ```
 sudo docker tag [existing image name or ID] [Docker Hub username or organization]/[repository name]:[tag]
-sudo docker tag svf rockysui/llvm-6.0.0:latest
+sudo docker tag svf rockysui/svf:latest
 ```
 ### 4.4 Push a local docker image to Docker Hub (optional)
 ```
 sudo docker push [Docker Hub username or organization name]/[repository name]:[tag]
-sudo docker push rockysui/llvm-6.0.0:latest
+sudo docker push rockysui/svf:latest
 ```
 
 
