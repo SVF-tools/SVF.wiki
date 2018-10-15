@@ -31,12 +31,12 @@ docker container ls
 ```
 docker start "your_container_name"
 ```
-### 4.3 Rename a local docker image
+### 4.3 Rename a local docker image (optional)
 ```
 sudo docker tag [existing image name or ID] [Docker Hub username or organization]/[repository name]:[tag]
 sudo docker tag svf rockysui/llvm-6.0.0:latest
 ```
-### 4.4 Push a local docker image to Docker Hub
+### 4.4 Push a local docker image to Docker Hub (optional)
 ```
 sudo docker push [Docker Hub username or organization name]/[repository name]:[tag]
 sudo docker push rockysui/llvm-6.0.0:latest
