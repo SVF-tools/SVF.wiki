@@ -19,7 +19,7 @@ docker login
 Download image using this [Dockerfile](https://github.com/ponylang/docker-llvm)
 
 ```
-docker pull rockysui/svf
+docker build -t "svf" .
 ```
 
 
