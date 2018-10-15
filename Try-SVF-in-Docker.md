@@ -14,9 +14,17 @@ Understand what is docker with the followings (optional):
 docker login
 ```
 
-## 3. Download SVF image from Docker Hub (https://hub.docker.com/r/rockysui/llvm-6.0.0/)
+## 3. Download Dockerfile to create an SVF image or Download SVF image from Docker Hub (https://hub.docker.com/r/rockysui/llvm-6.0.0/)
+
+Download image using this [Dockerfile]
+
 ```
-docker pull rockysui/llvm-6.0.0
+docker pull rockysui/svf
+```
+
+
+```
+docker pull rockysui/svf
 ```
 
 ## 4. Import the image into Docker
