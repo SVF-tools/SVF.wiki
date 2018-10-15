@@ -16,7 +16,7 @@ docker login
 
 ## 3. Download Dockerfile to create an SVF image or Download SVF image from Docker Hub (https://hub.docker.com/r/rockysui/llvm-6.0.0/)
 
-Download image using this [Dockerfile](https://github.com/ponylang/docker-llvm)
+Download image using this [Dockerfile](https://hub.docker.com/r/rockysui/svf)
 
 ```
 docker build -t "svf" .
