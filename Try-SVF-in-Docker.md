@@ -22,7 +22,7 @@ Download image using this [Dockerfile](https://github.com/ponylang/docker-llvm)
 docker build -t "svf" .
 ```
 
-
+Download image from Docker Hub
 ```
 docker pull rockysui/svf
 ```
