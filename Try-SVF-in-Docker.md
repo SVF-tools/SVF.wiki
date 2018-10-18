@@ -7,7 +7,7 @@ Understand what is docker with the followings (optional):
 - [12 mins video to understand docker](https://www.youtube.com/watch?v=YFl2mCHdv24)
 - [docker commandlines](https://docs.docker.com/get-started/part2/#recap-and-cheat-sheet-optional)
 - [creating docker files](https://odewahn.github.io/docker-jumpstart/building-images-with-dockerfiles.html)
-- [setting up a docker rep](https://www.1and1.com/cloud-community/learn/containers/docker/setting-up-a-docker-repository)
+- [setting up a docker repo](https://www.1and1.com/cloud-community/learn/containers/docker/setting-up-a-docker-repository)
 
 ## 2. Login your docker
 ```
