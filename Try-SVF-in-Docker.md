@@ -29,7 +29,7 @@ docker pull rockysui/svf
 
 ## 4. Import the image into Docker
 ```
-docker run svf
+docker run -i -t rockysui/svf /bin/bash
 ```
 ### 4.1 List all running containers
 ```
