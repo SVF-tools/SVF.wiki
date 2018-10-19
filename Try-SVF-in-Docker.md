@@ -23,7 +23,7 @@ cp Dockerfile .
 docker build -t "svf" .
 ```
 
-Or download image from Docker Hub
+Or download the image from Docker Hub
 ```
 docker pull rockysui/svf
 ```
