@@ -31,20 +31,24 @@ docker pull rockysui/svf
 ```
 docker run -i -t rockysui/svf /bin/bash
 ```
-### 4.1 List all running containers
+### 4.1 List all images
+```
+docker image ls 
+```
+### 4.2 List all running containers
 ```
 docker container ls 
 ```
-### 4.2 Start a stopped container
+### 4.3 Start a stopped container
 ```
 docker start "your_container_name"
 ```
-### 4.3 Rename a local docker image (optional)
+### 4.4 Rename a local docker image (optional)
 ```
 sudo docker tag [existing image name or ID] [Docker Hub username or organization]/[repository name]:[tag]
 sudo docker tag svf rockysui/svf:latest
 ```
-### 4.4 Push a local docker image to Docker Hub (optional)
+### 4.5 Push a local docker image to Docker Hub (optional)
 ```
 sudo docker push [Docker Hub username or organization name]/[repository name]:[tag]
 sudo docker push rockysui/svf:latest
