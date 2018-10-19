@@ -19,6 +19,7 @@ docker login
 Download image using this [Dockerfile](https://github.com/SVF-tools/SVF/blob/master/Dockerfile)
 
 ```
+cp Dockerfile .
 docker build -t "svf" .
 ```
 
