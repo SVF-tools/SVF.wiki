@@ -16,71 +16,61 @@ docker login
 
 ## 3. Download Dockerfile to create an SVF image or Download SVF image from Docker Hub (https://hub.docker.com/r/rockysui/svf/)
 
-Download image using this [Dockerfile](https://github.com/ponylang/docker-llvm)
+Download image using this [Dockerfile](https://github.com/SVF-tools/SVF/blob/master/Dockerfile)
 
 ```
 docker build -t "svf" .
 ```
 
-Download image from Docker Hub
+Or download image from Docker Hub
 ```
 docker pull rockysui/svf
 ```
 
-## 4. Import the image into Docker
+## 4. Import the image into Docker and start playing SVF
 ```
 docker run -i -t rockysui/svf /bin/bash
 ```
-### 4.1 List all images
+
+## 5. Setup SVF in the docker
+```
+cd /SVF-master
+. ./setup
+```
+
+## 6. Run PTABen test cases
+```
+cd /SVF-master
+git clone https://github.com/SVF-tools/PTABen.git
+```
+Run test cases for Andersen's analysis
+```
+cd /SVF-master/PTABen
+./runtest.h
+```
+
+## 7. Some docker commandlines (optional)
+### 7.1 List all images
 ```
 docker image ls 
 ```
-### 4.2 List all running containers
+### 7.2 List all running containers
 ```
 docker container ls 
 ```
-### 4.3 Start a stopped container
+### 7.3 Start a stopped container
 ```
 docker start "your_container_name"
 ```
-### 4.4 Rename a local docker image (optional)
+### 7.4 Rename a local docker image (optional)
 ```
 sudo docker tag [existing image name or ID] [Docker Hub username or organization]/[repository name]:[tag]
 sudo docker tag svf rockysui/svf:latest
 ```
-### 4.5 Push a local docker image to Docker Hub (optional)
+### 7.5 Push a local docker image to Docker Hub (optional)
 ```
 sudo docker push [Docker Hub username or organization name]/[repository name]:[tag]
 sudo docker push rockysui/svf:latest
 ```
 
-
-![vm1](https://github.com/unsw-corg/SVF/blob/gh-pages/images/vm1.png)
-
-## 5. Setup SVF in the docker
-```
-cd ~/svf
-. ./setup
-```
-
-![vm2](https://github.com/unsw-corg/SVF/blob/gh-pages/images/vm2.png)
-
-## 6. Run CPU2000 test cases using pointer analysis
-```
-cd ~/svf/tests/cpu2000/
-./run_andersen.sh
-./run_flowsensitive.sh
-```
-
-![vm3](https://github.com/unsw-corg/SVF/blob/gh-pages/images/vm3.png)
-![vm4](https://github.com/unsw-corg/SVF/blob/gh-pages/images/vm4.png)
-
-
-## 7. Run memory leak test cases using our source-sink analyzer SABER
-```
-cd ~/svf/tests
-./runtest.h
-```
-
-![vm5](https://github.com/unsw-corg/SVF/blob/gh-pages/images/vm5.png)
 
