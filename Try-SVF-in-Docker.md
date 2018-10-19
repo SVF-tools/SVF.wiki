@@ -3,7 +3,7 @@ If you do not have access to a Mac or Linux OS or if you just want to try SVF wi
 ## 1. Download and install Docker 
 https://www.docker.com/
 
-Understand what is docker with the followings (optional):
+Understand what is docker with the followings (**optional**):
 - [12 mins video to understand docker](https://www.youtube.com/watch?v=YFl2mCHdv24)
 - [docker commandlines](https://docs.docker.com/get-started/part2/#recap-and-cheat-sheet-optional)
 - [creating docker files](https://odewahn.github.io/docker-jumpstart/building-images-with-dockerfiles.html)
@@ -49,7 +49,7 @@ cd /SVF-master/PTABen
 ./runtest.h
 ```
 
-## 7. Some docker commandlines (optional)
+## 7. Some docker commandlines ((**optional**))
 ### 7.1 List all images
 ```
 docker image ls 
@@ -62,12 +62,12 @@ docker container ls
 ```
 docker start "your_container_name"
 ```
-### 7.4 Rename a local docker image (optional)
+### 7.4 Rename a local docker image 
 ```
 sudo docker tag [existing image name or ID] [Docker Hub username or organization]/[repository name]:[tag]
 sudo docker tag svf rockysui/svf:latest
 ```
-### 7.5 Push a local docker image to Docker Hub (optional)
+### 7.5 Push a local docker image to Docker Hub
 ```
 sudo docker push [Docker Hub username or organization name]/[repository name]:[tag]
 sudo docker push rockysui/svf:latest
