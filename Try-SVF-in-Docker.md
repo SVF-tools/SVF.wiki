@@ -14,19 +14,20 @@ Understand what is Docker with the following links (**optional**):
 docker login
 ```
 
-## 3. Download Dockerfile to create an SVF image or Download SVF image from Docker Hub (https://hub.docker.com/r/rockysui/svf/)
+## 3. Download SVF image from Docker Hub (https://hub.docker.com/r/rockysui/svf/)
+Download the image from Docker Hub
+```
+docker pull rockysui/svf
+```
 
-Build an image using this [Dockerfile](https://github.com/SVF-tools/SVF/blob/master/Dockerfile)
+Or build an image using this [Dockerfile](https://github.com/SVF-tools/SVF/blob/master/Dockerfile)
 
 ```
 cp Dockerfile .
 docker build -t "svf" .
 ```
 
-Or download the image from Docker Hub
-```
-docker pull rockysui/svf
-```
+
 
 ## 4. Import the image into Docker and start playing SVF
 ```
