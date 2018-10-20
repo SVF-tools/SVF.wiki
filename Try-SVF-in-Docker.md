@@ -37,7 +37,7 @@ docker run -i -t rockysui/svf /bin/bash
 ## 5. Setup SVF in the Docker
 ```
 cd /SVF-master
-. ./setup
+. ./setup.sh
 ```
 
 ## 6. Run PTABen test cases
