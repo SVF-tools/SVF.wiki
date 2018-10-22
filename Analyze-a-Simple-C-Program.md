@@ -47,7 +47,7 @@ entry:
 ```
 wpa -nander -dump-pag swap.opt
 ```
-![PAG](https://github.com/unsw-corg/SVF/blob/gh-pages/images/PAG.png)
+![PAG](https://github.com/unsw-corg/SVF/blob/master/images/PAG.png)
 
 As shown in the above figure, A node in PAG denotes either a pointer or an abstract memory object. A node shown as a circle represents a pointer ([ValPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)) while a node shown as an octagon represents an abstract memory object ([ObjPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)).
 
@@ -60,11 +60,11 @@ wpa -nander -dump-pag -dump-consG swap.opt
 ```
 A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used when Andersen's flow-insensitive analysis is performned. The following rules are used in resolving the constraints in the program during such an inclusion-based pointer analysis:
 
-![andersen](https://github.com/unsw-corg/SVF/blob/gh-pages/images/andersen.png)
+![andersen](https://github.com/unsw-corg/SVF/blob/master/images/andersen.png)
 
 During the analysis, new copy edges (solid black arrows) will be often added incrementally to the constraint graph until a fixed point has been reached. The final constraint graph is:
 
-![consG](https://github.com/unsw-corg/SVF/blob/gh-pages/images/consG.png)
+![consG](https://github.com/unsw-corg/SVF/blob/master/images/consG.png)
 
 
 ### 5. Andersen's Points-to Results
@@ -406,10 +406,10 @@ For example, SVFG NodeID 27 represents the memory object PAG NodeID 24 that is i
 ```
 wpa -ander -svfg -dump-svfg swap.opt
 ```
-![svfg](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg.png)
+![svfg](https://github.com/unsw-corg/SVF/blob/master/images/svfg.png)
 
 
 A SVFG can be made more compact by eliminating unnecessary nodes such as ActualParm, AcutalIn and FormalRet, FormalOut using [SVFG Optimizer](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#323-svfg-optimization).
 
 
-![svfg_opt](https://github.com/unsw-corg/SVF/blob/gh-pages/images/svfg_opt.png)
+![svfg_opt](https://github.com/unsw-corg/SVF/blob/master/images/svfg_opt.png)
