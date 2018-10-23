@@ -14,7 +14,7 @@ mv cfe-7.0.0.src llvm-7.0.0.src/tools/clang
 ```
 mkdir llvm-7.0.0.obj
 cd llvm-7.0.0.obj
-cmake ../llvm-7.0.0.src (or "cmake -D CMAKE_BUILD_TYPE:STRING=Release ../llvm-7.0.0.src" for release version)
+cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../llvm-7.0.0.src (or add "-DCMAKE_BUILD_TYPE:STRING=Release" for release version)
 make -j8  
 ```
 
