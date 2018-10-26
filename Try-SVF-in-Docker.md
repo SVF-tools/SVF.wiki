@@ -9,7 +9,7 @@ Understand Docker using the following links (**optional**):
 - [Creating Dockerfile](https://odewahn.github.io/docker-jumpstart/building-images-with-dockerfiles.html)
 - [Setting up a Docker repo](https://www.1and1.com/cloud-community/learn/containers/docker/setting-up-a-docker-repository)
 
-## 2. Login your Docker
+## 2. Login your Docker account
 ```
 docker login
 ```
