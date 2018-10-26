@@ -3,7 +3,7 @@ If you do not have access to a Mac or Linux OS or if you just want to try SVF wi
 ## 1. Download and install Docker 
 https://www.docker.com/
 
-Understand Docker with the following links (**optional**):
+Understand Docker using the following links (**optional**):
 - [12 mins video to understand Docker](https://www.youtube.com/watch?v=YFl2mCHdv24)
 - [Docker commandlines](https://docs.docker.com/get-started/part2/#recap-and-cheat-sheet-optional)
 - [Creating Dockerfile](https://odewahn.github.io/docker-jumpstart/building-images-with-dockerfiles.html)
