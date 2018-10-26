@@ -29,7 +29,7 @@ docker build -t "svf" .
 
 
 
-## 4. Import the image into Docker and start playing SVF
+## 4. Import the image into Docker and start using SVF
 ```
 docker run -i -t rockysui/svf /bin/bash
 ```
@@ -40,7 +40,7 @@ cd /SVF-master
 . ./setup.sh
 ```
 
-## 6. Run PTABen test cases
+## 6. Run PTABen test cases or following our [wiki](https://github.com/svf-tools/SVF/wiki/Analyze-a-Simple-C-Program) for analyzing a program
 ```
 cd /SVF-master
 git clone https://github.com/SVF-tools/PTABen.git
@@ -51,7 +51,7 @@ cd /SVF-master/PTABen
 ./runtest.h
 ```
 
-## 7. Some Docker commandlines ((**optional**))
+## 7. Some Docker commandlines (**optional**)
 ### 7.1 List all images
 ```
 docker image ls 
