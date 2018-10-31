@@ -21,7 +21,7 @@ Here:
 - `-fno-rtti`: SVF itself (and maybe also the underlying LLVM library) is built with this option;
 - `-I $SVF_HEADER`: include SVF headers;
 - `$SVF_LIB/libLLVMSvf.a $SVF_LIB/CUDD/libLLVMCudd.a`: link the tool with `libLLVMSvf.a` and `libLLVMCudd.a` dependencies;
-- `llvm-config --cxxflags --ldflags --libs --system-libs`: link with ALL possible LLVM libraries
+- `llvm-config --cxxflags --ldflags --libs --system-libs`: include LLVM directories, use LLVM CPP flags, and link with ALL possible LLVM libraries
 
 NOTE: The order of "$SVF_LIB/libLLVMSvf.a $SVF_LIB/CUDD/libLLVMCudd.a \`llvm-config --libs --system-libs\`" should be preserved, otherwise it may cause linker error.
 
