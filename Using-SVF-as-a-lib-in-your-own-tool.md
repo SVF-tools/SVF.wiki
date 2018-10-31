@@ -1,5 +1,5 @@
 # A Sample External Tool
-Assume `wpa.cpp` is an external CPP file written by an SVF library user (NOTE: wpa.cpp is actually [a builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cpp), we only use this to demonstrate how to use SVF as a library ).
+Assume [`wpa.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cpp) is an external CPP file written by an SVF library user (NOTE: wpa.cpp is actually [a builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cpp), we only use this to demonstrate how to use SVF as a library ).
 ```c++
 #include "WPA/WPAPass.h"
 
@@ -43,7 +43,7 @@ int main(int argc, char ** argv) {
 }
 ```
 
-And imagine that SVF is installed inside the default $PREFIX directory in Linux/Mac OS: `/usr/local`.
+Make sure SVF is installed inside the default $PREFIX directory in Linux/Mac OS: `/usr/local` or use the orignial SVF header folders.
 
 ## Use llvm-config
 It is required that `llvm-config` used for the external tool is the same version that compiles SVF.
