@@ -20,15 +20,15 @@ Here:
 
 NOTE: The order of "-lLLVMSvf -lLLVMCudd \`llvm-config --libs --system-libs\`" should be preserved, otherwise it may cause linker error.
 
-Now we have `wpa.out` as an external tool using SVF as a library.
+Now you have the executable `wpa.out` as an external tool using SVF as a library.
 
-If you would like to link with the SVF shared library `Svf.so`, we can use
+If you would like to link with the SVF shared library `Svf.so`, you can use
 ```
 clang++ -fno-rtti -I /usr/local/include/svf wpa.cpp -o wpa.out /usr/local/lib/Svf.so -lLLVMCudd `llvm-config --libs --system-libs`
 ```
 
 ## Using CMake to build your tool (a full package example is available [here](https://github.com/SVF-tools/SVF-example))
-More conventionally, we can manage building `wpa.cpp` with CMake (out of LLVM source code).
+More conventionally, you can manage building `wpa.cpp` with CMake (out of LLVM source code).
 ```
 $ tree SVF-example
 SVF-example
@@ -37,7 +37,7 @@ SVF-example
     ├── CMakeLists.txt  
     └── wpa.cpp     # external tool
 ```
-Where our templates are [CMakeList.txt](https://github.com/SVF-tools/SVF-example/blob/master/CMakeLists.txt), [tools/CMakeLists.txt](https://github.com/SVF-tools/SVF-example/blob/master/tools/CMakeLists.txt), [wpa.cpp](https://github.com/SVF-tools/SVF-example/blob/master/tools/wpa.cpp)
+where our templates are [CMakeList.txt](https://github.com/SVF-tools/SVF-example/blob/master/CMakeLists.txt), [tools/CMakeLists.txt](https://github.com/SVF-tools/SVF-example/blob/master/tools/CMakeLists.txt), [wpa.cpp](https://github.com/SVF-tools/SVF-example/blob/master/tools/wpa.cpp)
 
 
-Just like [building SVF with CMake](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(CMake)), we need to export LLVM_DIR environment to the directory that contains `LLVMConfig.cmake` or `LLVM-Config.cmake` in advance; this directory is usually `/usr/lib/llvm-7/lib` if we install from package managers such as apt-get on Ubuntu, or `/usr/local/lib/cmake/llvm` if we build LLVM from source code with CMake with default install PREFIX directory. Again, this directory should be the same as the one that we exported when building SVF. 
+Just like [building SVF with CMake](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(CMake)), you need to export LLVM_DIR environment to the directory that contains `LLVMConfig.cmake` or `LLVM-Config.cmake` in advance; this directory is usually `/usr/lib/llvm-7/lib` if you install from package managers such as apt-get on Ubuntu, or `/usr/local/lib/cmake/llvm` if you build LLVM from source code with CMake with default install PREFIX directory. Again, this directory should be the same as the one that you exported when building SVF. 
