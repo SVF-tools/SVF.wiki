@@ -8,6 +8,7 @@ Assume [`wpa.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cp
 export SVF_HOME=your_svf_root_folder
 export SVF_HEADER=$SVF_HOME/include
 export SVF_LIB=$SVF_HOME/Release-build/lib
+export LD_LIBRARY_PATH=$SVF_LIB
 ```
 
 ## 1. Using llvm-config to build your tool
@@ -29,7 +30,6 @@ If you would like to link with the SVF shared library `Svf.so`, you can use
 ```
 clang++ -fno-rtti -I $SVF_HEADER wpa.cpp -o wpa.out $SVF_LIB/Svf.so $SVF_LIB/libLLVMCudd.a `llvm-config --libs --system-libs`
 ```
-Since this links with shared library, when running `wpa.out`, you should `export LD_LIBRARY_PATH=$SVF_LIB` in order to make `wpa.out` find the shared library it uses.
 
 ## 2. Using CMake to build your tool (a full package example is available [here](https://github.com/SVF-tools/SVF-example))
 More conventionally, you can manage building `wpa.cpp` with CMake (out of LLVM source code).
