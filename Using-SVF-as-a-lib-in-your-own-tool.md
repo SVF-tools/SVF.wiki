@@ -7,7 +7,7 @@ Assume [`wpa.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cp
 
 Make sure SVF is installed under the default $PREFIX directory in Linux/Mac OS, e.g., `/usr/local`. If you didn't install SVF, you will need to use the orignial folder of SVF headers, e.g., `$SVFHOME/include`.
 
-## Using llvm-config to build your tool
+## 1. Using llvm-config to build your tool
 It is required that `llvm-config` used for the external tool whose version is the same as the one compiles SVF.
 ```
 clang++ -fno-rtti -I /usr/local/include/svf wpa.cpp -o wpa.out -lLLVMSvf -lLLVMCudd `llvm-config --libs --system-libs`
@@ -27,7 +27,7 @@ If you would like to link with the SVF shared library `Svf.so`, you can use
 clang++ -fno-rtti -I /usr/local/include/svf wpa.cpp -o wpa.out /usr/local/lib/Svf.so -lLLVMCudd `llvm-config --libs --system-libs`
 ```
 
-## Using CMake to build your tool (a full package example is available [here](https://github.com/SVF-tools/SVF-example))
+## 2. Using CMake to build your tool (a full package example is available [here](https://github.com/SVF-tools/SVF-example))
 More conventionally, you can manage building `wpa.cpp` with CMake (out of LLVM source code).
 ```
 $ tree SVF-example
