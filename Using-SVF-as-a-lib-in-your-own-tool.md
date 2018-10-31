@@ -13,22 +13,23 @@ export SVF_LIB=$SVF_HOME/Release-build/lib
 ## 1. Using llvm-config to build your tool
 It is required that `llvm-config` used for the external tool whose version is the same as the one compiles SVF.
 ```
-clang++ -fno-rtti -I $SVF_HEADER wpa.cpp -o wpa.out -lLLVMSvf -lLLVMCudd `llvm-config --libs --system-libs`
+clang++ -fno-rtti -I $SVF_HEADER wpa.cpp -o wpa.out $SVF_LIB/libLLVMSvf.a $SVF_LIB/libLLVMCudd.a `llvm-config --libs --system-libs`
 ```
 Here:
 - `-fno-rtti`: SVF itself (and maybe also the underlying LLVM library) is built with this option;
-- `-I $SVF_HEADER`: SVF headers are installed under `$PREFIX/include/svf` directory;
-- `-lLLVMSvf -lLLVMCudd`: links the `/usr/local/lib/libLLVMSvf.a` and `/usr/local/lib/libLLVMCudd.a`;
+- `-I $SVF_HEADER`: include SVF header directory
+- `$SVF_LIB/libLLVMSvf.a $SVF_LIB/libLLVMCudd.a`: link the tool with `libLLVMSvf.a` and `libLLVMCudd.a` dependencies;
 - `llvm-config -ldflags --libs --system-libs`: link with ALL possible LLVM libraries
 
-NOTE: The order of "-lLLVMSvf -lLLVMCudd \`llvm-config --libs --system-libs\`" should be preserved, otherwise it may cause linker error.
+NOTE: The order of "$SVF_LIB/libLLVMSvf.a $SVF_LIB/libLLVMCudd.a \`llvm-config --libs --system-libs\`" should be preserved, otherwise it may cause linker error.
 
 Now you have the executable `wpa.out` as an external tool using SVF as a library.
 
 If you would like to link with the SVF shared library `Svf.so`, you can use
 ```
-clang++ -fno-rtti -I /usr/local/include/svf wpa.cpp -o wpa.out /usr/local/lib/Svf.so -lLLVMCudd `llvm-config --libs --system-libs`
+clang++ -fno-rtti -I $SVF_HEADER wpa.cpp -o wpa.out $SVF_LIB/Svf.so $SVF_LIB/libLLVMCudd.a `llvm-config --libs --system-libs`
 ```
+Since this links with shared library, when running `wpa.out`, you should `export LD_LIBRARY_PATH=$SVF_LIB` in order to make `wpa.out` find the shared library it uses.
 
 ## 2. Using CMake to build your tool (a full package example is available [here](https://github.com/SVF-tools/SVF-example))
 More conventionally, you can manage building `wpa.cpp` with CMake (out of LLVM source code).
