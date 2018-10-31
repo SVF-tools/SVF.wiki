@@ -1,3 +1,6 @@
+**NOTE**: this is tested on Ubuntu 18.04, but it should work for all the other Linux distributions/versions.
+TODO: test on Mac OS.
+
 # A Sample External Tool
 Assume [`wpa.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cpp) is an external CPP file written by an SVF library user (NOTE: wpa.cpp is actually [a builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cpp), we only use this to demonstrate how to use SVF as a library ).
 ```c++
