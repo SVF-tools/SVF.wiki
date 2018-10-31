@@ -2,19 +2,22 @@
 TODO: test on Mac OS.
 
 # A Sample External Tool
-Assume [`wpa.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cpp) is an external CPP file written by an SVF library user (NOTE: wpa.cpp is actually [a builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cpp), we only use this to demonstrate how to use SVF as a library ).
+Assume [`wpa.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cpp) is an external CPP file written by an SVF library user (NOTE: wpa.cpp is actually [a builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cpp), we only use this to demonstrate how to use SVF as a library).
 
-
-Make sure SVF is installed under the default $PREFIX directory in Linux/Mac OS, e.g., `/usr/local`. If you didn't install SVF, you will need to use the orignial folder of SVF headers, e.g., `$SVFHOME/include`.
+```
+export SVF_HOME=your_svf_root_folder
+export SVF_HEADER=$SVF_HOME/include
+export SVF_LIB=$SVF_HOME/Release-build/lib
+```
 
 ## 1. Using llvm-config to build your tool
 It is required that `llvm-config` used for the external tool whose version is the same as the one compiles SVF.
 ```
-clang++ -fno-rtti -I /usr/local/include/svf wpa.cpp -o wpa.out -lLLVMSvf -lLLVMCudd `llvm-config --libs --system-libs`
+clang++ -fno-rtti -I $SVF_HEADER wpa.cpp -o wpa.out -lLLVMSvf -lLLVMCudd `llvm-config --libs --system-libs`
 ```
 Here:
 - `-fno-rtti`: SVF itself (and maybe also the underlying LLVM library) is built with this option;
-- `-I /usr/local/include/svf`: SVF headers are installed under `$PREFIX/include/svf` directory;
+- `-I $SVF_HEADER`: SVF headers are installed under `$PREFIX/include/svf` directory;
 - `-lLLVMSvf -lLLVMCudd`: links the `/usr/local/lib/libLLVMSvf.a` and `/usr/local/lib/libLLVMCudd.a`;
 - `llvm-config -ldflags --libs --system-libs`: link with ALL possible LLVM libraries
 
