@@ -43,7 +43,7 @@ git push upstream master
 ```
 
 
-## 8. Make pull request from private repo to a public one
+## 8. Make a pull request from private repo to a public one
 ```
 git clone https://github.com/SVF-tools/SVF.git
 cd public-repo
