@@ -10,7 +10,7 @@ git config --global user.email "youremail@gmail.com"
 git pull
 ```
 
-## 3. Git add your changes, commit and push to your repo
+## 3. Add your changes, commit and push to your repo
 ```
 git add your_file
 git commit -m "comments"
