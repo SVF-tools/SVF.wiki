@@ -5,32 +5,45 @@ git config --global user.name "Your name"
 git config --global user.email "youremail@gmail.com"
 ```
 
-## 2. Git pull from your repo
+## 2. Git status (any local new changes) and log (commit history of your local repo)
+```
+git status
+git log
+```
+
+## 3. Git pull from your repo
 ```
 git pull
 ```
 
-## 3. Add your changes, commit and push to your repo
+## 4. Add your changes, commit and push to your repo
 ```
 git add your_file
 git commit -m "comments"
 git push
 ```
 
-## 4. Git pull from a remote repo
+## 5. Git reset to HEAD (remove a file from your commit file list)
+```
+git reset HEAD yourfile
+```
+
+
+## 6. Git pull from a remote repo
 ```
 git remote add upstream https://github.com/SVF-tools/SVF.git
 git pull upstream master
+git push origin master   # push to your repo once after your pull from a remote repo
 ```
 
-## 5. Git push to a remote repo
+## 7. Git push to a remote repo
 ```
 git remote add upstream https://github.com/SVF-tools/SVF.git
 git push upstream master
 ```
 
 
-## 6. Make pull request from private repo to a public one
+## 8. Make pull request from private repo to a public one
 ```
 git clone https://github.com/SVF-tools/SVF.git
 cd public-repo
