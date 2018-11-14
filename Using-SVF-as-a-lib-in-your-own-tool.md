@@ -1,7 +1,7 @@
 **NOTE**: this is tested on Ubuntu 18.04, but it should work for all the other Linux distributions/versions.
 TODO: test on Mac OS.
 
-# A Sample External Tool
+# An External Tool Sample
 Assume [`wpa.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cpp) is an external project using  SVF as its library (NOTE: wpa.cpp is actually a [builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cpp), we use this to demonstrate you can simply integrity SVF as part of your tool chain). After building SVF, you need to export the following environmental variables.
 
 ```
