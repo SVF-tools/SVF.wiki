@@ -36,18 +36,16 @@ docker run -i -t rockysui/svf /bin/bash
 
 ## 5. Setup SVF in the Docker
 ```
-cd ./SVF-master
 . ./setup.sh
 ```
 
 ## 6. Run PTABen test cases or following our [wiki](https://github.com/svf-tools/SVF/wiki/Analyze-a-Simple-C-Program) for analyzing a program
 ```
-cd ./SVF-master
 git clone https://github.com/SVF-tools/PTABen.git
 ```
 Run test cases for Andersen's analysis
 ```
-cd /SVF-master/PTABen
+cd PTABen
 ./runtest.h
 ```
 
