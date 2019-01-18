@@ -12,7 +12,7 @@ Every abstract memory object (**MemObj**), which is a global, stack, or heap obj
 SVF transforms LLVM instructions into a graph representation, **PAG**. Each node (**PAGNode**) represents a pointer, and each edge (**PAGEdge**) represents a constraint between two pointers.
 
 #### 1.2.1 PAGNode
-![PAGNode](https://github.com/svf-tools/SVF/blob/gh-pages/images/pagnode.png)
+![PAGNode](https://github.com/svf-tools/SVF/tree/master/images/pagnode.png)
 
 There are two main kinds of PAGNode: **ValPN** represents a pointer and **ObjPN** represents an abstract object. **GepObjPN**, which is a subclass of ObjPN, represents a field of an aggregate object. **GepValPN**, which is a subclass of ValPN, represents an introduced dummy node to achieve field sensitivity when handling external library calls (e.g., memcpy, where pointers (LLVM Values) that point to the fields of an struct do not explicitly appear at an instruction). **RetNode** represents the unique return of a procedure. **VarargNode** denotes a variadic argument of a procedure.
 
@@ -52,7 +52,7 @@ A Constraint Graph (**ConstraintGraph**) is a copy of PAG for an inclusion-based
 
 
 ## 2. Pointer Analysis
-![PointerAnalysis](https://github.com/svf-tools/SVF/blob/gh-pages/images/pt.png)
+![PointerAnalysis](https://github.com/svf-tools/SVF/tree/master/images/pt.png)
 
 **PointerAnalysis** is the root class for all implementations. To implement different pointer analysis algorithms, a user can choose different implementations based on different points-to data structures (**PTData**). For example, flow-sensitive and flow-insensitive pointer analyses can choose **BVDataPTAImpl** as the base class, which uses bit vectors as its core data structure to map a pointer to its bit vector based points-to set. A context- and path-sensitive analysis requires a context or path condition as a qualifier before each pointer. **CondPTAImpl** can be a good choice for their implementations. CondPTAImpl maps a condition variable to its points-to set.
 
@@ -61,13 +61,13 @@ For example, Andersen’s analysis can be written easily by choosing an appropri
 
 ## 3. Value-Flow Construction
 
-![svfgframework](https://github.com/svf-tools/SVF/blob/gh-pages/images/svfg-framework.png)
+![svfgframework](https://github.com/svf-tools/SVF/tree/master/images/svfg-framework.png)
 
 ### 3.1 Memory SSA
 The def-use chains for top-level variables are readily available in LLVM IR.
 Address-taken variables are accessed indirectly at loads and stores. Their def-use chains are built in several steps. First, a pointer analysis is performed to generate the points-to information for top-level pointers. Second, a load _p = ∗q_ is annotated with a function _μ(o)_ (**LoadMU**) for each variable _o_ that may be pointed to by _q_ to represent a potential use of _o_ at the load. Similarly, a store _∗p = q_ is annotated with _o = χ(o)_ (**StoreCHI**) for each variable _o_ that may be pointed to by p to represent a potential def and use of o at the store. A callsite _cs_ is also annotated with _μ(o)_ (**CallMU**) and _o = χ(o)_ (**CallCHI**) for each variable _o_ to capture inter-procedural uses and defs of _o_. Likewise, _o = χ(o)_ (**EntryCHI**) and _μ(o)_ (**RetMU**) is annotated at the entry and exit of a procedure _f_ to mimic the parameter passing (return) for a non-local variable _o_. A PHI _o = mssaPhi(o)_ (**MSSAPHI**) operation is inserted at a control-flow joint point to merge multiple definitions of object _o_. Third, all the address-taken variables are converted to SSA form, with each _μ(o)_ being treated as a use of _o_ and each _o = χ(o)_ as both a def and use of _o_.
 
-![mssa-cha](https://github.com/svf-tools/SVF/blob/gh-pages/images/mssa-cha.png)
+![mssa-cha](https://github.com/svf-tools/SVF/tree/master/images/mssa-cha.png)
 
 ### 3.2 Sparse Value-Flow Graph (SVFG)
 
@@ -79,7 +79,7 @@ An inter-procedural sparse value-flow graph (**SVFG**) for a program is a direct
 
 A SVFG Node is one of the following:
 
-![SVFGNode](https://github.com/svf-tools/SVF/blob/gh-pages/images/svfgnode-cha.png)
+![SVFGNode](https://github.com/svf-tools/SVF/tree/master/images/svfgnode-cha.png)
 
 (1) A statement (A [PAGEdge](https://github.com/svf-tools/SVF/wiki/Technical-documentation#122-pagedge))
 * AddrPE
@@ -106,7 +106,7 @@ A SVFG Node is one of the following:
 A SVFG Edge represents a value-flow dependence from a variable's definition to its use.
 The value-flow is one of the following:
 
-![SVFGEdge](https://github.com/svf-tools/SVF/blob/gh-pages/images/svfgedge-cha.png)
+![SVFGEdge](https://github.com/svf-tools/SVF/tree/master/images/svfgedge-cha.png)
 
 (1) Direct value-flow for top-level pointers
 
