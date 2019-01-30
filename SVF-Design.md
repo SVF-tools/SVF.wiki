@@ -1,6 +1,6 @@
 # SVF Design
 The SVF framework is developed on top of the [LLVM](http://llvm.org) compiler. As shown in the following figure, the source code of a program is first compiled using clang into bit-code files, which are then merged together using [LLVM Gold Plugin](https://github.com/unsw-corg/SVF/wiki/Install-LLVM-Gold-Plugin-on-Ubuntu#install-gold-plugin-on-ubuntu) at link time stage (LTO) to produce a whole-program bc file. Then interprocedural pointer analysis is performed to produce the points-to information required for constructing a memory SSA form so that the def-use chains for both top-level and address-taken variables are identified. The generated value-flow information can be used to support a range of client applications, such as memory leak detection and null pointer detection. The value-flows can also be used to bootstrap a more precise pointer analysis so that the precision for both the value-flows and the pointer analysis can be improved in an iterative manner.
-![framework](https://github.com/unsw-corg/SVF/blob/gh-pages/images/framework.png?raw=true)
+![framework](https://github.com/SVF-tools/SVF/blob/master/images/framework.png)
 
 ## Pointer Analysis
 Our design separates a pointer analysis implementation into three loosely coupled components i.e. **Graph, Rules, and Solver** as shown in the figure. **Graph** is a higher-level abstraction extracted from the 
