@@ -58,7 +58,7 @@ export PATH=$SVF_HOME/Release-build/bin:$PATH
 ```
 
 8) Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html).
-To compile a complicated real-world project you may wish to use [LLVM gold plugin](http://llvm.org/docs/GoldPlugin.html). See [this](https://github.com/SVF-tools/SVF/wiki/Install-LLVM-Gold-Plugin-on-Ubuntu) guide to install it.
+To compile a complicated real-world project you may wish to use [WLLVM](https://github.com/travitch/whole-program-llvm) guide to install it.
 ```
 clang -c -emit-llvm -g example.c -o example.bc
 ```
