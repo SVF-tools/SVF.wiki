@@ -9,7 +9,7 @@ export SVF_HOME=your_svf_root_folder
 export SVF_HEADER=$SVF_HOME/include
 export SVF_LIB=$SVF_HOME/Release-build/lib
 export LD_LIBRARY_PATH=$SVF_LIB
-export LLVM_DIR=your_path_to_llvm-7.0.0.obj
+export LLVM_DIR=your_path_to_llvm-9.0.0.obj
 ```
 
 ## 1. Using llvm-config to build your tool
