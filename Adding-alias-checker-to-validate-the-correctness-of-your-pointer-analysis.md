@@ -6,7 +6,7 @@
 ```
 clang -c -emit-llvm -g example.c -o example.bc
 ```
-(4) Run your analysis. It will dump colored texts to show success or failure for testing your analysis against this test case.
+(4) Run your analysis. It will dump colored texts to show either success or failure for testing your analysis against this test case.
 ```
 wpa -fspta example.bc
 ```
