@@ -46,7 +46,7 @@ git clone https://github.com/SVF-tools/PTABen.git
 Run test cases for Andersen's analysis
 ```
 cd PTABen
-./runtest.h
+./runtest.sh
 ```
 
 ## 7. Some Docker commandlines (**optional**)
