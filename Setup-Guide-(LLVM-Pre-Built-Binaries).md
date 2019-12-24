@@ -1,7 +1,23 @@
 >Build LLVM and Clang (if you have already done both, just skip it and jump to step 5)  
 1. Download LLVM and Clang Pre-Built Binaries from [LLVM download page](http://releases.llvm.org/download.html)
-base on the operating system
-![](https://i.ibb.co/254nF3D/llvm-pre.png)  
+base on the operating system  
++ [macOS](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-x86_64-darwin-apple.tar.xz)
++ [FreeBSD11 AMD64](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-amd64-unknown-freebsd11.tar.xz)
++ [FreeBSD11 i386](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-i386-unknown-freebsd11.tar.xz.sig)
++ [AArch64 Linux](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-aarch64-linux-gnu.tar.xz)
++ [armv7a Linux](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-armv7a-linux-gnueabihf.tar.xz)
++ [SuSE Linux Enterprise Server 11SP3 x86_64](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-x86_64-linux-sles11.3.tar.xz)
++ [Ubuntu 14.04](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-14.04.tar.xz)
++ [Ubuntu 16.04](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-16.04.tar.xz)
++ [Ubuntu 18.04](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar.xz)
++ [Ubuntu 19.04 ](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-x86_64-pc-linux-gnu.tar.xz.sig)
++ [PowerPC64LE Red Hat Enterprise Linux 7.4 ](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-powerpc64le-linux-rhel-7.4.tar.xz)
++ [PowerPC64LE Ubuntu 16.04 ](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-powerpc64le-linux-ubuntu-16.04.tar.xz)
++ [Solaris 11.4 AMD64 ](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-amd64-pc-solaris2.11.tar.xz)
++ [Solaris 11.4 SPARCv9 ](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-sparcv9-sun-solaris2.11.tar.xz)
++ [Windows (32-bit)](http://releases.llvm.org/9.0.0/LLVM-9.0.0-win32.exe)
++ [Windows (64-bit) ](http://releases.llvm.org/9.0.0/LLVM-9.0.0-win64.exe.sig)
+  
 2. Unzip the downloaded file  
 ```
 xz -d clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar.xz
