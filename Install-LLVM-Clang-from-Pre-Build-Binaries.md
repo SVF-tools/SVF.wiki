@@ -15,4 +15,5 @@ _The path should be your download file's /bin path_
 export LLVM_HOME=clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04/bin
 export PATH=$LLVM_HOME:$PATH
 ```
-**Reboot the system to apply the change** 
+**Reboot the system to apply the change**  
+**4. [Build SVF](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(CMake))**
