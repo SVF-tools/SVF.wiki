@@ -4,12 +4,12 @@
 
 _For other operating systems, please download the match pre-build binaries file from [LLVM download page](http://releases.llvm.org/download.html)._
   
-**2. Unzip the downloaded file ** 
+**2. Unzip the downloaded file**  
 ```
 xz -d clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar.xz
 tar -xvf clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar
 ```
-**3. Add paths for LLVM and Clang  **
+**3. Add paths for LLVM and Clang**  
 _The path should be your download file's /bin path_ 
 ```
 export LLVM_HOME=clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04/bin
