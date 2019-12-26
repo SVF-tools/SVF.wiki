@@ -10,7 +10,7 @@ There are two ways to install and build LLVM and Clang:
 ```
 git clone https://github.com/SVF-tools/SVF.git SVF
 ```
-**3. Build SVF using cmake (Alternatively, you can also use build.sh to build release or debug version of SVF)**
+**3. Build SVF using cmake (Alternatively, you can also use [build.sh](https://github.com/SVF-tools/SVF/blob/master/build.sh) to build release or debug version of SVF)**
 ```
 cd SVF
 mkdir Release-build
