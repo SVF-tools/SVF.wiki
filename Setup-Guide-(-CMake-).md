@@ -2,7 +2,7 @@
 
 **1. Build LLVM and Clang**  
 There are two ways to install and build LLVM and Clang:  
-(1) [Install LLVM and Clang from Pre Build Binaries](https://github.com/SVF-tools/SVF/wiki/Install-LLVM-and-Clang-from-Pre-Build-Binaries) (Recommend)  
+(1) [Install LLVM and Clang from Pre Build Binaries](https://github.com/SVF-tools/SVF/wiki/Install-LLVM-and-Clang-from-Pre-Build-Binaries) **(Recommend)**  
 (2) [Build LLVM and Clang from source code](https://github.com/SVF-tools/SVF/wiki/Build-LLVM-and--Clang-from-source-code)  
 > Build SVF  
 
