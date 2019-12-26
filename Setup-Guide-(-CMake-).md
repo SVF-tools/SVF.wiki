@@ -1,4 +1,4 @@
-> Build LLVM and Clang (if you have already done both, just skip it and jump to step 2[Build SVF] )   
+> Build LLVM and Clang (if you have already done both, just skip it and jump to step 2 to Build SVF. )   
 
 **1. Build LLVM and Clang**  
 There are two ways to install and build LLVM and Clang:  
