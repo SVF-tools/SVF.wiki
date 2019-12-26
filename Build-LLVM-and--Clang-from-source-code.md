@@ -1,4 +1,4 @@
->Build LLVM and Clang (if you have already done both, just skip it and jump to [build SVF](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(CMake)))      
+>Build LLVM and Clang (if you have already done both, just skip it and jump to [build SVF](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(-CMake-)))      
 
 **1. Download [LLVM-9.0.0](http://llvm.org/releases/9.0.0/llvm-9.0.0.src.tar.xz), [clang-9.0.0](http://llvm.org/releases/9.0.0/cfe-9.0.0.src.tar.xz)**  
 **2. Unzip the LLVM and Clang source files**
@@ -21,4 +21,4 @@ export LLVM_OBJ=your_path_to_llvm-9.0.0.obj
 export LLVM_DIR=your_path_to_llvm-9.0.0.obj
 export PATH=$LLVM_DIR/bin:$PATH
 ```
-**5. [Build SVF](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(CMake))**
+**5. [Build SVF](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(-CMake-))**
