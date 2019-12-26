@@ -1,5 +1,5 @@
 >Install LLVM from pre-built binaries (if you have installed LLVM, just skip it and jump to [build SVF](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(CMake)))  
-**1. Download LLVM and Clang Pre-Built Binaries from [LLVM Pre-Binaries Ubuntu 18.04]**(http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar.xz)  
+**1. Download LLVM and Clang Pre-Built Binaries from [LLVM Pre-Binaries Ubuntu 18.04](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar.xz)**  
 
 
 _For other operating systems, please download the match pre-build binaries file from [LLVM download page](http://releases.llvm.org/download.html)._
