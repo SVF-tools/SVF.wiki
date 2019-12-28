@@ -44,7 +44,7 @@ make -j4
 ```
 export PATH=$SVF_HOME/Release-build/bin:$PATH
 ```
-**5. Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html). To compile a complicated real-world project you may wish to use [WLLVM](https://github.com/travitch/whole-program-llvm) guide to install it.**
+**8. Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html). To compile a complicated real-world project you may wish to use [WLLVM](https://github.com/travitch/whole-program-llvm) guide to install it.**
 ```
 clang -c -emit-llvm -g example.c -o example.bc
 ```
@@ -53,4 +53,4 @@ clang -c -emit-llvm -g example1.c -o example1.bc
 clang -c -emit-llvm -g example2.c -o example2.bc
 llvm-link example1.bc example2.bc
 ```
-**8. [Analyze a llvm bit-code file using SVF](https://github.com/SVF-tools/SVF/wiki/User-Guide)**
+**9. [Analyze a llvm bit-code file using SVF](https://github.com/SVF-tools/SVF/wiki/User-Guide)**
