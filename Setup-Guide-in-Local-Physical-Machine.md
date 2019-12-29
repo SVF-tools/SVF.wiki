@@ -16,7 +16,6 @@ export LLVM_HOME=your_path_to_clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04/bin
 export LLVM_DIR=$LLVM_HOME
 export PATH=$LLVM_HOME:$PATH
 ```
-**Reboot the system to apply the change**  
   
 > Build SVF  
 
