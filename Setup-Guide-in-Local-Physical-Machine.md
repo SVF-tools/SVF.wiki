@@ -1,7 +1,7 @@
 > Build LLVM and Clang (if you have already done both, just skip it and jump to step 5 to build SVF. )   
 
 
-**1. Download [LLVM and Clang Pre-Built Binaries Ubuntu 18.04](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar.xz) (For other operating systems, please download from [LLVM page](http://releases.llvm.org/download.html)**  
+**1. Download [LLVM and Clang Pre-Built Binaries Ubuntu 18.04](http://releases.llvm.org/9.0.0/clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar.xz) (For other operating systems, please download from [LLVM page](http://releases.llvm.org/download.html))**  
 
 _Alternatively, you can also [build LLVM and Clang from source code](https://github.com/SVF-tools/SVF/wiki/Build-LLVM-and--Clang-from-source-code)_
 
