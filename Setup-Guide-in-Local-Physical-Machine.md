@@ -7,7 +7,8 @@ _Alternatively, you can also [build LLVM and Clang from source code](https://git
 
 **2. Unzip the downloaded file**  
 ```
-tar xf clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar.xz
+xz -d clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar.xz
+tar -xvf clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar
 ```
 **3. Add paths for LLVM and Clang**  
 _The path should be your download file's /bin path_ 
