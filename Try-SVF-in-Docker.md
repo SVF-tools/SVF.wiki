@@ -14,19 +14,16 @@ Understand Docker using the following links (**optional**):
 docker login
 ```
 
-## 3. Download SVF image from Docker Hub (https://hub.docker.com/r/rockysui/svf/)
-Download the image from Docker Hub
-```
-docker pull rockysui/svf
-```
-
-Or build an image using this [Dockerfile](https://github.com/SVF-tools/SVF/blob/master/Dockerfile)
-
+## 3. Build a docker image containing a built SVF using this [Dockerfile](https://github.com/SVF-tools/SVF/blob/master/Dockerfile) 
 ```
 cp Dockerfile .
 docker build -t "svf" .
 ```
 
+Or download the image from Docker Hub (https://hub.docker.com/r/rockysui/svf/). Note that this is an older version of SVF
+```
+docker pull rockysui/svf
+```
 
 
 ## 4. Import the image into Docker and start using SVF
