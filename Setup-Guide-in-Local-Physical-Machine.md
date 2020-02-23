@@ -24,7 +24,7 @@ export PATH=$LLVM_HOME:$PATH
 ```
 git clone https://github.com/SVF-tools/SVF.git SVF
 ```
-**5. Build SVF using cmake (Alternatively, you can also use [build.sh](https://github.com/SVF-tools/SVF/blob/master/build.sh) to build release or debug version of SVF)**
+**5. Build SVF using cmake (Alternatively, you can also use [build.sh](https://github.com/SVF-tools/SVF/blob/master/build.sh) to build release or debug version of SVF)** 
 ```
 cd SVF
 mkdir Release-build
@@ -40,6 +40,13 @@ cd Debug-build
 cmake -D CMAKE_BUILD_TYPE:STRING=Debug ../
 make -j4
 ```
+
+You can also specify a CXX_COMPILER and your $LLVM_HOME for your build
+```
+cmake -DCMAKE_CXX_COMPILER=your_path_to_clang/clang++ -DLLVM_DIR=$LLVM_HOME
+make -j4
+```
+
 **6. Add paths for SVF ($SVF_HOME is the directory of SVF source code repo on your local machine)**
 ```
 export PATH=$SVF_HOME/Release-build/bin:$PATH
