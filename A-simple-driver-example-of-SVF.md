@@ -53,7 +53,9 @@ int main(int argc, char ** argv) {
 AliasResult aliasQuery(PointerAnalysis* pta, Value* v1, Value* v2){
 	return pta->alias(v1,v2);
 }
+```
 
+```
 /*!
  * An example to print points-to set of an LLVM value
  */
@@ -76,7 +78,9 @@ std::string printPts(PointerAnalysis* pta, Value* val){
     return rawstr.str();
 
 }
+```
 
+```
 /*!
  * An example to query/collect all the uses of a definition of a value along value-flow graph (VFG)
  */
