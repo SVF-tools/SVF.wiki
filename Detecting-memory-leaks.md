@@ -1,3 +1,6 @@
+## Build SVF
+Please refer to [SVF setup](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-in-Local-Physical-Machine)
+
 ## Compile your project into LLVM bc files
 
 ```
