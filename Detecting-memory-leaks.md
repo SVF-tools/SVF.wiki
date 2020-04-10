@@ -1,6 +1,8 @@
 ## Compile your project into LLVM bc files
 
+```
 clang -c -emit-llvm -g example.c -o example.bc
+```
 
 To compile a complicated real-world project you may wish to use [WLLVM](https://github.com/travitch/whole-program-llvm) guide to install it.
 
