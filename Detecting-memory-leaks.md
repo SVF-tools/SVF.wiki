@@ -15,14 +15,14 @@ wllvm example.c
 extract example
 ```
 
-## 3. Run SVF's leak detector on the generated bc file
+## 3. Run SVF's memory leak detector on the generated bc file
 ```
 cd SVF
 . ./setup
 saber -leak example.bc
 ```
 
-## 4. The printed leak results when analyzing this [test case](https://github.com/SVF-tools/PTABen/blob/master/mem_leak/sp1.c)
+## 4. The printed memory leak results when analyzing this [test case](https://github.com/SVF-tools/PTABen/blob/master/mem_leak/sp1.c)
 
 ```
 *********CallGraph Stats***************
