@@ -15,8 +15,10 @@ wllvm example.c
 extract example
 ```
 
-## 3. Run Saber's leak detector on the generated bc file
+## 3. Run SVF's leak detector on the generated bc file
 ```
+cd SVF
+. ./setup
 saber -leak example.bc
 ```
 
