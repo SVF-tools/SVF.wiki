@@ -1,7 +1,7 @@
-## Build SVF
+## 1. Build SVF
 Please refer to [SVF setup](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-in-Local-Physical-Machine)
 
-## Compile your project into LLVM bc files
+## 2. Compile your project into LLVM bc files
 
 ```
 clang -c -emit-llvm -g example.c -o example.bc
@@ -15,12 +15,12 @@ wllvm example.c
 extract example
 ```
 
-## Run Saber's leak detector on the generated bc file
+## 3. Run Saber's leak detector on the generated bc file
 ```
 saber -leak example.bc
 ```
 
-## Print the leak results when analyzing this [test case](https://github.com/SVF-tools/PTABen/blob/master/mem_leak/sp1.c)
+## 4. The printed leak results when analyzing this [test case](https://github.com/SVF-tools/PTABen/blob/master/mem_leak/sp1.c)
 
 ```
 *********CallGraph Stats***************
