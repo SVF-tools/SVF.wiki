@@ -71,5 +71,5 @@ git branch -d branch_name
 
 ## 11. Delete a remote Git branch
 ```
-git push <remote_name> --delete <branch_name>
+git push origin --delete <branch_name>
 ```
