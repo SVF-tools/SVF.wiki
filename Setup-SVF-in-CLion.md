@@ -1,7 +1,7 @@
 ## 1.Prepare for the env.
- Before setting up SVF in CLion IDE, make sure you have followed the [Setup Guide](URL 'https://github.com/svf-tools/SVF/wiki/Setup-Guide#getting-started') in SVF and initial steps have been finished to use the SVF tools.
+ Before setting up SVF in CLion IDE for debugging and programming purposes, make sure you have followed the [Setup Guide](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-in-Local-Physical-Machine) in SVF and initial steps have been finished to use the SVF tools.
 ## 2. Install CLion and import SVF in CLion
-  Download the software from [official websites](URL 'https://www.jetbrains.com/clion') .
+  Download the software from [official websites](https://www.jetbrains.com/clion) .
 During the installation, you don't have to setup all following ENV and Cmake execution file path .etc
 
 ![](https://github.com/SVF-tools/SVF/blob/master/images/startup.png) press open the SVF folder which has been build in your PC. Just open with the SVF_HOME. 
