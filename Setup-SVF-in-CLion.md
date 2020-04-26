@@ -4,10 +4,10 @@
   Download the software from [official websites](https://www.jetbrains.com/clion) .
 During the installation, you don't have to setup all following ENV and Cmake execution file path .etc
 
-![](https://github.com/SVF-tools/SVF/blob/master/images/startup.png) press open the SVF folder which has been build in your PC. Just open with the SVF_HOME. 
+![](https://github.com/SVF-tools/SVF/blob/master/images/startup.png) Press `open` the SVF folder which has been build in your PC. Just open with the `SVF_HOME`. 
 ## 3. Setup for the Toolchain and Cmake ENV
 ![](https://github.com/SVF-tools/SVF/blob/master/images/setupenv.png)
-Choose preference(win settings) to set Toolchains c++ compiler with [LLVM_9.0.0](URL 'http://releases.llvm.org/download.html') same as the Setup-guide in SVF. You need to choose the executable file.(LLVM/bin/clang++ or clang-9) 
+Choose preference(win settings) to set Toolchains c++ compiler with [LLVM_9.0.0](http://releases.llvm.org/download.html) same as the Setup-guide in SVF. You need to choose the executable file.(LLVM/bin/clang++ or clang-9) 
 
 Then setup cmake part.
 ![](https://github.com/SVF-tools/SVF/blob/master/images/setupcmake.png)
@@ -22,7 +22,7 @@ After four steps, press "Apply" and "OK".
 IDE will automatically build the whole project again
 
 ## 4.Finish and test
-click 'configuration' and select what executable file you want debug.
+Click 'configuration' and select what executable file you want debug.
 ![](https://github.com/SVF-tools/SVF/blob/master/images/setupdebug.png)enter the program arguments and working directory path. 
 Then press build and debug. You will see all variable and functions in your dash board.
 ![](https://github.com/SVF-tools/SVF/blob/master/images/setupdashboard.png)
