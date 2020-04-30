@@ -11,7 +11,6 @@ xz -d clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar.xz
 tar -xvf clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04.tar
 ```
 **3. Add paths for LLVM and Clang**  
-_The path should be your download file's /bin path_ 
 ```
 export LLVM_DIR=your_path_to_clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04
 export PATH=$LLVM_DIR/bin:$PATH
