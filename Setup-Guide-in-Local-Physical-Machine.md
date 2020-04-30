@@ -40,7 +40,7 @@ cmake -D CMAKE_BUILD_TYPE:STRING=Debug ../
 make -j4
 ```
 
-You can also specify a CXX_COMPILER and your $LLVM_HOME for your build
+Optionally, you can also specify a CXX_COMPILER and your $LLVM_HOME for your build
 ```
 cmake -DCMAKE_CXX_COMPILER=$LLVM_DIR/bin/clang++ -DLLVM_DIR=$LLVM_DIR
 make -j4
