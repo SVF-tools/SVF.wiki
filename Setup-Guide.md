@@ -2,7 +2,7 @@
 
 We provide two ways to build SVF from its source code:
 
-(1) [cmake](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-in-Local-Physical-Machine)  
+(1) [cmake](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(CMake))  
 
 (2) [Docker](https://github.com/SVF-tools/SVF/wiki/Try-SVF-in-Docker) 
 
