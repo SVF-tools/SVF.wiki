@@ -32,18 +32,12 @@ Debug build
 ./build.sh debug
 ```
 
-Optionally, you can also specify a CXX_COMPILER and your $LLVM_HOME for your build
-```
-cmake -DCMAKE_CXX_COMPILER=$LLVM_DIR/bin/clang++ -DLLVM_DIR=$LLVM_DIR
-make -j4
-```
-
-**6. Add SVF's executables to environments **
+**5. Add SVF's executables to environments **
 ```
 cd $SVF_HOME
 . ./setup.sh
 ```
-**7. Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html). To compile a complicated real-world project you may wish to use [WLLVM](https://github.com/travitch/whole-program-llvm) guide to install it.**
+**6. Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html). To compile a complicated real-world project you may wish to use [WLLVM](https://github.com/travitch/whole-program-llvm) guide to install it.**
 ```
 clang -c -emit-llvm -g example.c -o example.bc
 ```
@@ -52,4 +46,4 @@ clang -c -emit-llvm -g example1.c -o example1.bc
 clang -c -emit-llvm -g example2.c -o example2.bc
 llvm-link example1.bc example2.bc
 ```
-**8. [Analyze a llvm bit-code file using SVF](https://github.com/SVF-tools/SVF/wiki/User-Guide)**
+**7. [Analyze a llvm bit-code file using SVF](https://github.com/SVF-tools/SVF/wiki/User-Guide)**
