@@ -27,7 +27,7 @@ git clone https://github.com/SVF-tools/SVF.git SVF
 cd SVF
 ./build.sh
 ```
-Or building a debug version of SVF 
+Or build a debug version of SVF 
 ```
 ./build.sh debug
 ```
