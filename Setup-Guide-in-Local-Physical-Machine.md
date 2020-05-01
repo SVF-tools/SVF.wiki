@@ -22,28 +22,21 @@ export PATH=$LLVM_DIR/bin:$PATH
 ```
 git clone https://github.com/SVF-tools/SVF.git SVF
 ```
-**5. Build SVF using cmake (Please refer details in [build.sh](https://github.com/SVF-tools/SVF/blob/master/build.sh) to build release or debug version of SVF)** 
+**5. Build SVF using cmake (Refer to [build.sh](https://github.com/SVF-tools/SVF/blob/master/build.sh) for details to build release or debug version of SVF)** 
 ```
-cd $SVF_HOME
+cd SVF
 ./build.sh
 ```
-Debug build 
+Or building a debug version of SVF 
 ```
 ./build.sh debug
 ```
-
-**5. Add SVF's executables to environments **
+**6. Add SVF's executables to environments**
 ```
-cd $SVF_HOME
 . ./setup.sh
 ```
-**6. Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html). To compile a complicated real-world project you may wish to use [WLLVM](https://github.com/travitch/whole-program-llvm) guide to install it.**
+**7. Compile a single-file C program to a LLVM bitcode file or compile and link multiple C files using [llvm-link](http://llvm.org/docs/CommandGuide/llvm-link.html). To compile a complicated real-world project you may wish to use [WLLVM](https://github.com/travitch/whole-program-llvm) guide to install it.**
 ```
 clang -c -emit-llvm -g example.c -o example.bc
 ```
-```
-clang -c -emit-llvm -g example1.c -o example1.bc
-clang -c -emit-llvm -g example2.c -o example2.bc
-llvm-link example1.bc example2.bc
-```
-**7. [Analyze a llvm bit-code file using SVF](https://github.com/SVF-tools/SVF/wiki/User-Guide)**
+**8. [Analyze a llvm bit-code file using SVF](https://github.com/SVF-tools/SVF/wiki/User-Guide)**
