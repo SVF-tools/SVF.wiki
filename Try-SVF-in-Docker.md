@@ -28,7 +28,7 @@ docker pull rockysui/svf
 
 ## 4. Import the image into Docker and start using SVF
 ```
-docker run -i -t rockysui/svf /bin/bash
+docker run -i -t svf /bin/bash
 ```
 
 ## 5. Setup SVF in the Docker
