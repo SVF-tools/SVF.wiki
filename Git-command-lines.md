@@ -53,8 +53,13 @@ git pull private_repo_yourname master
 git push origin pull_request_yourname
 ```
 
+## 9. Git switch to an existing branch
+```
+git checkout [name_of_your_existing_branch]
+git checkout origin/master
+```
 
-## 9. Create the branch on your local machine and switch in this branch 
+## 10. Create the branch on your local machine and switch in this branch 
 ```
 git checkout -b [name_of_your_new_branch]
 ```
@@ -64,12 +69,12 @@ Push the branch on github :
 git push origin [name_of_your_new_branch]
 ```
 
-## 10. Delete a Local Git branch (first, you need to switch to another branch to delete the one you want)
+## 11. Delete a Local Git branch (first, you need to switch to another branch to delete the one you want)
 ```
 git branch -d branch_name
 ```
 
-## 11. Delete a remote Git branch
+## 12. Delete a remote Git branch
 ```
 git push origin --delete <branch_name>
 ```
