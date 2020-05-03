@@ -11,7 +11,7 @@ tar -xvf clang+llvm-10.0.0-x86_64-linux-gnu-ubuntu-18.04.tar.xz
 ```
 **3. Add paths for LLVM and Clang**  
 ```
-export LLVM_DIR=your_path_to_clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04
+export LLVM_DIR=your_path_to_clang+llvm-10.0.0-x86_64-linux-gnu-ubuntu-18.04
 export PATH=$LLVM_DIR/bin:$PATH
 ```
   
