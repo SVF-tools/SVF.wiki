@@ -1,4 +1,4 @@
->Build LLVM and Clang (if you have already done both, just skip it and jump to [build SVF](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-in-Local-Physical-Machine)      
+>Build LLVM and Clang (if you have already done both, just skip it and jump to [build SVF](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(CMake)))      
 
 **1. Download [LLVM-10.0.0](https://github.com/llvm/llvm-project/releases/download/llvmorg-10.0.0/llvm-10.0.0.src.tar.xz), [clang-10.0.0](https://github.com/llvm/llvm-project/releases/download/llvmorg-10.0.0/clang-10.0.0.src.tar.xz)**  
 **2. Unzip the LLVM and Clang source files**
