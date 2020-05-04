@@ -23,10 +23,9 @@ g++ file.cpp -o file lz3
 ~~~
 
 #### useful links:
-~~~h5
-http://theory.stanford.edu/~nikolaj/programmingz3.html#sec-resources
-https://www.coder.work/blog?tag=z3&page=14&pagesize=20
-http://www.cs.utah.edu/~vinu/research/formal/tools/notes/z3-notes.html
-https://blog.csdn.net/guo_shaokun/article/details/99891545?utm_medium=distribute.pc_relevant_right.none-task-blog-BlogCommendFromBaidu-5&depth_1-utm_source=distribute.pc_relevant_right.none-task-blog-BlogCommendFromBaidu-5
-https://cmake.org/cmake/help/latest/guide/tutorial/index.html#id1
-~~~
+
+* <http://theory.stanford.edu/~nikolaj/programmingz3.html#sec-resources>
+* <https://www.coder.work/blog?tag=z3&page=14&pagesize=20>
+* <http://www.cs.utah.edu/~vinu/research/formal/tools/notes/z3-notes.html>
+* <https://blog.csdn.net/guo_shaokun/article/details/99891545?utm_medium=distribute.pc_relevant_right.none-task-blog-BlogCommendFromBaidu-5&depth_1-utm_source=distribute.pc_relevant_right.none-task-blog-BlogCommendFromBaidu-5>
+* <https://cmake.org/cmake/help/latest/guide/tutorial/index.html#id1>
