@@ -5,7 +5,7 @@ git clone https://github.com/Z3Prover/z3.git
 ### 1.1 build z3 dynamic lib with auto-script
 
 ~~~py
-
+cd z3
 python scripts/mk_make.py
 cd build
 make
