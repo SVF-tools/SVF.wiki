@@ -17,7 +17,7 @@ hint: try to make sure you have make install z3 link to
 ~~~
 ~~you don't have to follow the  <example.cpp> because the developer has finish the cmake in the project we should use it as the third dynamic lib~~
 
-###1.2 compile your own cxx file manually.
+### 1.2 compile your own cxx file manually.
 ~~~bash
 g++ file.cpp -o file lz3
 ~~~
