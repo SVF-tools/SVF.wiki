@@ -21,7 +21,6 @@ wllvm example.c -c -emit-llvm -g -o example.bc
 **Use LLVM to compile a C project to LLVM Bitcode (.bc) file:**
 
 Setup and Configure your project:
-(The project used in the example below is from [freedesktop.org](https://pkgconfig.freedesktop.org/releases/) as used in the [WLLVM wiki](https://github.com/travitch/whole-program-llvm#building-a-bitcode-module-with-clang))
 
 ```
 sudo apt install libglib2.0-dev libncurses5 libtool
@@ -38,7 +37,7 @@ Build your project executable and generate the LLVM Bitcode file for Analysis:
 CC=wllvm LLVM_COMPILER=clang make CFLAGS="-g -c -emit-llvm"
 extract-bc pkg-config -o pkg-config.bc
 ```
-
+(The project used in the example above is from [freedesktop.org](https://pkgconfig.freedesktop.org/releases/) as used in the [WLLVM wiki](https://github.com/travitch/whole-program-llvm#building-a-bitcode-module-with-clang))
 
 ## 3. Run SVF's memory leak detector on the generated bc file
 ```
