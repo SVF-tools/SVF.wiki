@@ -11,8 +11,7 @@ To compile a complicated real-world project you may wish to use [WLLVM](https://
 
 Compile your example.c into an executable and extract it into example.bc
 ```
-wllvm example.c
-extract example
+'wllvm example.c -c -emit-llvm -g -o example.bc
 ```
 
 ## 3. Run SVF's memory leak detector on the generated bc file
