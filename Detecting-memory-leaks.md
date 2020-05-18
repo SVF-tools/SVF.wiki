@@ -9,7 +9,7 @@ clang -c -emit-llvm -g example.c -o example.bc
 
 To compile a complicated real-world project you may wish to use [WLLVM](https://github.com/travitch/whole-program-llvm) guide to install it.
 
-**Use LLVM to compile a single C/C++ file to LLVM Bitcode (.bc) file:**
+**Use WLLVM to compile a single C/C++ file to LLVM Bitcode (.bc) file:**
 
 Compile your example.c into example.bc
 ```
@@ -18,7 +18,7 @@ export LLVM_COMPILER=clang
 wllvm example.c -c -emit-llvm -g -o example.bc
 ```
 
-**Use LLVM to compile a C project to LLVM Bitcode (.bc) file:**
+**Use WLLVM to compile a C project to LLVM Bitcode (.bc) file:**
 
 Configure and build your project:
 
