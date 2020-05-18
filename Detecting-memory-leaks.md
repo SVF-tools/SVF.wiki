@@ -20,7 +20,7 @@ wllvm example.c -c -emit-llvm -g -o example.bc
 
 **Use LLVM to compile a C project to LLVM Bitcode (.bc) file:**
 
-Setup and Configure your project:
+Configure and build your project:
 
 ```
 sudo apt install libglib2.0-dev libncurses5 libtool
@@ -32,7 +32,7 @@ export LLVM_COMPILER=clang
 CC=wllvm ./configure
 make
 ```
-Build your project executable and generate the LLVM Bitcode file for Analysis:
+Generate the LLVM Bitcode file for Analysis:
 
 ```
 extract-bc pkg-config -o pkg-config.bc
