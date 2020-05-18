@@ -30,11 +30,11 @@ cd pkg-config-0.26
 
 export LLVM_COMPILER=clang
 CC=wllvm ./configure
+make
 ```
 Build your project executable and generate the LLVM Bitcode file for Analysis:
 
 ```
-CC=wllvm LLVM_COMPILER=clang make CFLAGS="-g -c -emit-llvm"
 extract-bc pkg-config -o pkg-config.bc
 ```
 (The project used in the example above is from [freedesktop.org](https://pkgconfig.freedesktop.org/releases/) as used in the [WLLVM wiki](https://github.com/travitch/whole-program-llvm#building-a-bitcode-module-with-clang))
