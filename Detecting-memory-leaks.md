@@ -11,6 +11,8 @@ To compile a complicated real-world project you may wish to use [WLLVM](https://
 
 Compile your example.c into example.bc
 ```
+export LLVM_COMPILER=clang
+
 wllvm example.c -c -emit-llvm -g -o example.bc
 ```
 
