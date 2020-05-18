@@ -9,7 +9,7 @@ clang -c -emit-llvm -g example.c -o example.bc
 
 To compile a complicated real-world project you may wish to use [WLLVM](https://github.com/travitch/whole-program-llvm) guide to install it.
 
-Compile your example.c into an executable and extract it into example.bc
+Compile your example.c into example.bc
 ```
 wllvm example.c -c -emit-llvm -g -o example.bc
 ```
