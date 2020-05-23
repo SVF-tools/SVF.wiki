@@ -4,7 +4,7 @@ TypeClone is implemented in SVF under the name `fstbhc`.
 
 ## Setup
 
-[Build LLVM and Clang from source code](https://github.com/SVF-tools/SVF/wiki/Build-LLVM-and--Clang-from-source-code) **except** use [ctir-clang](https://github.com/mbarbar/ctir-clang/archive/v9.0.0.zip) instead of upstream Clang.
+[Build LLVM and Clang from source code](https://github.com/SVF-tools/SVF/wiki/Build-LLVM-and--Clang-from-source-code) **except** use [ctir-patched Clang](https://github.com/mbarbar/ctir/releases/download/v10/ctir-clang-v10.zip) instead of upstream Clang.
 
 Then, with this LLVM build, [build SVF](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(CMake)), skipping steps 1 to 3.
 
