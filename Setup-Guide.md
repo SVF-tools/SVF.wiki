@@ -1,10 +1,19 @@
 ### Getting Started
 
-We provide two ways to build SVF from its source code:
+We provide the following ways to build SVF from its source code:
 
-(1) [cmake](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-(CMake))  
+(1) Build SVF using make (tested on both Ubuntu and MacOS)
 
-(2) [Docker](https://github.com/SVF-tools/SVF/wiki/Try-SVF-in-Docker) 
+```
+cd SVF
+. ./build.sh
+```
+
+(2) Build SVF using [Docker](https://github.com/SVF-tools/SVF/wiki/Try-SVF-in-Docker) 
+```
+cd SVF
+docker build -t "svf" .
+```
 
 (3) [CLion](https://github.com/SVF-tools/SVF/wiki/Setup-SVF-in-CLion)
 
