@@ -2,7 +2,7 @@
 
 We provide the following ways to build SVF from its source code:
 
-(1) Build SVF using make (tested on both Ubuntu and MacOS)
+(1) Build SVF using cmake (tested on both Ubuntu and MacOS)
 
 ```
 cd SVF
