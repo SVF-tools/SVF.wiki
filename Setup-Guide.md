@@ -5,6 +5,7 @@ We provide the following ways to build SVF from its source code:
 (1) Build SVF using cmake (tested on both Ubuntu and MacOS)
 
 ```
+git clone https://github.com/SVF-tools/SVF.git
 cd SVF
 . ./build.sh
 ```
