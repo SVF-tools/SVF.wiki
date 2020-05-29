@@ -1,5 +1,5 @@
 ## 1. Build SVF
-Please refer to [SVF setup](https://github.com/SVF-tools/SVF/wiki/Setup-Guide-in-Local-Physical-Machine)
+Please refer to [SVF setup](https://github.com/svf-tools/SVF/wiki/Setup-Guide#getting-started)
 
 ## 2. Compile your project into LLVM bc files
 
