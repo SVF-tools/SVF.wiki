@@ -12,7 +12,7 @@ cd SVF
 
 (2) Build SVF using [Docker](https://github.com/SVF-tools/SVF/wiki/Try-SVF-in-Docker) 
 ```
-https://github.com/SVF-tools/SVF.git
+git clone https://github.com/SVF-tools/SVF.git
 cd SVF
 docker build -t "svf" .
 ```
