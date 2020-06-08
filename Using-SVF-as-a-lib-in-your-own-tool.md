@@ -18,7 +18,7 @@ export LLVM_CUDD=$SVF_lib/libCudd.a
 export LLVM_DIR=your_path_to_llvm-9.0.0.obj
 ```
 
-## 4. Using CMake to build your tool (an example is available [here](https://github.com/SVF-tools/SVF-example))
+## 3. Using CMake to build your tool (an example is available [here](https://github.com/SVF-tools/SVF-example))
 CMake is easy to manage building `wpa.cpp` for you to start your own project quickly.
 ```
 $ tree SVF-example
