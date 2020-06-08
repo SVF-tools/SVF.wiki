@@ -4,20 +4,20 @@ TODO: test on Mac OS.
 # An external tool sample
 Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp) is an external project using  SVF as its library (NOTE: svf-ex.cpp is actually a [builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp), we use this to demonstrate you can simply integrate SVF as part of your tool chain). 
 
-## 1. Download [SVF static lib ](https://github.com/JasonZhongZexin/SVF-Static-Lib/archive/SVF_Staitc_V1.0.0.tar.gz) and unzip the download file
+## 1. download and unzip [SVF static lib ](https://github.com/JasonZhongZexin/SVF-Static-Lib/archive/SVF_Staitc_V1.0.0.tar.gz)
  ``` 
  wget https://github.com/JasonZhongZexin/SVF-Static-Lib/archive/SVF_Staitc_V1.0.0.tar.gz
  tar -zxvf SVF_Staitc_V1.0.0.tar.gz
  ``` 
 
-## 2. Configure SVF lib path for cmake configuration and build your project
+## 2. cmake your project by pointing to the SVF library (here is an [example](https://github.com/SVF-tools/SVF-example))
 ```
+git clone https://github.com/SVF-tools/SVF-example.git
 cmake -DSVF_DIR:FILEPATH=path_to_svflib
 make -j4
 ```
 
-## 3. Using CMake to build your tool (an example is available [here](https://github.com/SVF-tools/SVF-example))
-CMake is easy to manage building `svf-ex.cpp` for you to start your own project quickly.
+## A simple tree structure of [an example project](https://github.com/SVF-tools/SVF-example))
 ```
 $ tree SVF-example
 SVF-example
