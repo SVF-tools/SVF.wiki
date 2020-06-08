@@ -22,8 +22,8 @@ CMake is easy to manage building `svf-ex.cpp` for you to start your own project 
 $ tree SVF-example
 SVF-example
 ├── CMakeLists.txt
-└── tools
+└── src
     ├── CMakeLists.txt  
     └── svf-ex.cpp     # external tool
 ```
-where our templates are [CMakeList.txt](https://github.com/SVF-tools/SVF-example/blob/master/CMakeLists.txt), [tools/CMakeLists.txt](https://github.com/SVF-tools/SVF-example/blob/master/src/CMakeLists.txt), [svf-ex.cpp](https://github.com/SVF-tools/SVF-example/blob/master/src/svf-ex.cpp)
+where our templates are [CMakeList.txt](https://github.com/SVF-tools/SVF-example/blob/master/CMakeLists.txt), [src/CMakeLists.txt](https://github.com/SVF-tools/SVF-example/blob/master/src/CMakeLists.txt), [svf-ex.cpp](https://github.com/SVF-tools/SVF-example/blob/master/src/svf-ex.cpp)
