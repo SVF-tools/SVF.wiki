@@ -4,7 +4,7 @@ TODO: test on Mac OS.
 # An external tool sample
 Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp) is an external project using  SVF as its library (NOTE: svf-ex.cpp is actually a [builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp), we use this to demonstrate you can simply integrate SVF as part of your tool chain). 
 
-## 1. download and unzip [SVF static lib ](https://github.com/JasonZhongZexin/SVF-Static-Lib/archive/SVF_Staitc_V1.0.0.tar.gz)
+## 1. download and unzip [SVF static lib ](https://github.com/JasonZhongZexin/SVF-Static-Lib/archive/SVF-1.0.0.tar.gz)
  ``` 
  wget https://github.com/JasonZhongZexin/SVF-Static-Lib/archive/SVF-1.0.0.tar.gz
  tar -zxvf SVF-1.0.0.tar.gz
