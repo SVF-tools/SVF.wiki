@@ -6,8 +6,8 @@ Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example
 
 ## 1. download and unzip [SVF static lib ](https://github.com/JasonZhongZexin/SVF-Static-Lib/archive/SVF_Staitc_V1.0.0.tar.gz)
  ``` 
- wget https://github.com/JasonZhongZexin/SVF-Static-Lib/archive/SVF_Staitc_V1.0.0.tar.gz
- tar -zxvf SVF_Staitc_V1.0.0.tar.gz
+ wget https://github.com/JasonZhongZexin/SVF-Static-Lib/archive/SVF-1.0.0.tar.gz
+ tar -zxvf SVF-1.0.0.tar.gz
  ``` 
 
 ## 2. cmake your project by pointing to the SVF library (here is an [example](https://github.com/SVF-tools/SVF-example))
