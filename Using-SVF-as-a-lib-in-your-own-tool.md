@@ -16,7 +16,7 @@ set(SVF_LIB "${SVFLib}/libsvf_static_lib.a")
 set(LLVMCudd "${SVFLib}/libCudd.a")
 ```
 
-## 3. Configure SVF lib path for cmake configuration and build your project
+## 3. Configure SVF lib path for cmake configuration and build your tool
 ```
 cmake ../ -DSVFLib:FILEPATH=path_to_svflib
 make -j4
