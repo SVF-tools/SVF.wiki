@@ -12,7 +12,7 @@ Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example
 
 ## 2. Configure SVF lib path for cmake configuration and build your project
 ```
-cmake -DSVFLib:FILEPATH=path_to_svflib
+cmake -DSVF_DIR:FILEPATH=path_to_svflib
 make -j4
 ```
 
