@@ -9,7 +9,7 @@ Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example
  wget https://github.com/JasonZhongZexin/SVF-Static-Lib/archive/SVF_Staitc_V1.0.0.tar.gz
  tar -zxvf SVF_Staitc_V1.0.0.tar.gz
  ``` 
-## 2. add SVF lib to your project CMakeLists (an example is avaliable [here](https://github.com/SVF-tools/SVF-example/blob/master/CMakeLists.txt))
+## 2. add SVF lib to your project CMakeLists (an example is avaliable [here](https://github.com/SVF-tools/SVF-example/blob/master/CMakeLists.txt#L32))
 ``` 
 set(SVF_HEADER "${SVFLib}/include")
 set(SVF_LIB "${SVFLib}/libsvf_static_lib.a")
