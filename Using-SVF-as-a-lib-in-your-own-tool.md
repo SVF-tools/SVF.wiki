@@ -9,7 +9,7 @@ Assume [`wpa.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/WPA/wpa.cp
  wget https://github.com/JasonZhongZexin/SVF-Static-Lib/archive/SVF_Staitc_V1.0.0.tar.gz
  tar -zxvf SVF_Staitc_V1.0.0.tar.gz
  ``` 
-## 3. Setup SVF static lib environment
+## 2. Setup SVF static lib environment
 ``` 
 export SVF_lib=your_path_to_SVF_Staitc_V1.0.0
 export SVF_HEADER=$SVF_lib/include
