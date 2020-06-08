@@ -15,7 +15,7 @@ export SVF_lib=your_path_to_SVF_Staitc_V1.0.0
 export SVF_HEADER=$SVF_lib/include
 export SVF_LIB=$SVF_lib/libsvf_static_lib.a
 export LLVM_CUDD=$SVF_lib/libCudd.a
-export LLVM_DIR=your_path_to_llvm-9.0.0.obj
+export LLVM_DIR=your_path_to_llvm-10.0.0.obj
 ```
 
 ## 3. Using CMake to build your tool (an example is available [here](https://github.com/SVF-tools/SVF-example))
