@@ -12,7 +12,7 @@ Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example
 ## 2. cmake your project by pointing to the path of the downloaded SVF library ([example](https://github.com/SVF-tools/SVF-example))
 ```
 git clone https://github.com/SVF-tools/SVF-example.git
-cmake -DSVF_DIR:FILEPATH=path_to_svf_dir
+cmake -DSVF_DIR=path_to_svf_dir
 make -j4
 ```
 
