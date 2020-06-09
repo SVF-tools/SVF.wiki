@@ -1,5 +1,4 @@
-**NOTE**: this is tested on Ubuntu 18.04, but it should work for all the other Linux distributions/versions.
-TODO: test on Mac OS.
+**NOTE**: this is tested on Ubuntu 18.04 and Mac OS, but it should work for all the other Linux distributions/versions.
 
 # An external tool sample
 Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp) is an external project using  SVF as its library (NOTE: svf-ex.cpp is actually a [builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp), we use this to demonstrate you can simply integrate SVF as part of your toolchain). 
