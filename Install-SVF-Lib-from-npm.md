@@ -6,7 +6,7 @@ Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example
 
 ## 1. Download SVF lib from [npm](https://www.npmjs.com/package/svf_lib)
  ``` 
-sudo npm install -g  svf_lib
+sudo npm install -g svf_lib
  ``` 
 
 ## 2. Configure SVF lib path for cmake configuration and build your project
