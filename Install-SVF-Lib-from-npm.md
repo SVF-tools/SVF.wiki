@@ -11,7 +11,7 @@ sudo npm install -g svf_lib
 
 ## 2. Configure SVF lib path for cmake configuration and build your project
 ```
-cmake -DSVF_DIR:FILEPATH=path_to_svflib
+cmake -DSVF_DIR=path_to_svflib
 make -j4
 ```
 - Normally your path to the svflib is  `/usr/local/lib/node_modules/svf_lib`
