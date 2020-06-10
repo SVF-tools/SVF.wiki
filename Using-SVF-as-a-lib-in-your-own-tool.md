@@ -9,7 +9,7 @@ Download SVF lib from [npm](https://www.npmjs.com/package/svf_lib)
  ``` 
 sudo npm install -g svf_lib
  ``` 
-`Alternatively, you can also download svf lib release package from GitHub` 
+### Alternatively, you can also download svf lib release package from GitHub 
  ``` 
 wget https://github.com/charles32110/SVF_Lib/archive/V1.0.0.tar.gz
 tar -zxvf V1.0.0.tar.gz
