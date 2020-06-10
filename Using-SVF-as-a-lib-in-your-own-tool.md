@@ -1,28 +1,34 @@
-**NOTE**: this is tested on Ubuntu 18.04 and Mac OS. SVF_Lib is contained both platforms .a file together, due to the different internal core. You just have to make sure libsvf_mac.a and libCudd_mac.a  (or libsvf_ubuntu.a and libCudd_ubuntu.a) has been added in your library.
+**NOTE**: this is tested on Ubuntu 18.04, but it should work for all the other Linux distributions/versions.
+TODO: test on Mac OS.
 
 # An external tool sample
-Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp) is an external project using  SVF as its library (NOTE: svf-ex.cpp is actually a [builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp), we use this to demonstrate you can simply integrate SVF as part of your toolchain). 
+Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp) is an external project using  SVF as its library (NOTE: svf-ex.cpp is actually a [builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp), we use this to demonstrate you can simply integrate SVF as part of your tool chain). 
 
-## 1. download and unzip [SVF lib](https://github.com/charles32110/SVF_Lib/archive/V1.0.0.tar.gz)
+## 1. Download SVF lib
+Download SVF lib from [npm](https://www.npmjs.com/package/svf_lib)
  ``` 
- wget https://github.com/charles32110/SVF_Lib/archive/V1.0.0.tar.gz
- tar -zxvf V1.0.0.tar.gz
+sudo npm install -g svf_lib
  ``` 
-
-## 2. cmake your project by pointing to the path of the downloaded SVF library ([example](https://github.com/SVF-tools/SVF-example))
+`Alternatively, you can also download svf lib release package from GitHub` 
+ ``` 
+wget https://github.com/charles32110/SVF_Lib/archive/V1.0.0.tar.gz
+tar -zxvf V1.0.0.tar.gz
+ ``` 
+## 2. Configure SVF lib path for cmake configuration and build your project
 ```
-git clone https://github.com/SVF-tools/SVF-example.git
-cmake -DSVF_DIR=path_to_svf_dir
+cmake -DSVF_DIR=path_to_svflib
 make -j4
 ```
+- Normally your path to the svf lib is  `/usr/local/lib/node_modules/svf_lib`
 
-## A simple tree structure of an [example](https://github.com/SVF-tools/SVF-example) project。
+## 3. Using CMake to build your tool (an example is available [here](https://github.com/SVF-tools/SVF-example))
+CMake is easy to manage building `svf-ex.cpp` for you to start your own project quickly.
 ```
 $ tree SVF-example
 SVF-example
 ├── CMakeLists.txt
 └── src
     ├── CMakeLists.txt  
-    └── svf-ex.cpp     # driver program
+    └── svf-ex.cpp     # external tool
 ```
 where our templates are [CMakeList.txt](https://github.com/SVF-tools/SVF-example/blob/master/CMakeLists.txt), [src/CMakeLists.txt](https://github.com/SVF-tools/SVF-example/blob/master/src/CMakeLists.txt), [svf-ex.cpp](https://github.com/SVF-tools/SVF-example/blob/master/src/svf-ex.cpp)
