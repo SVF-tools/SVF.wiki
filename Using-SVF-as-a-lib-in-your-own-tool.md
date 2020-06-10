@@ -19,7 +19,8 @@ tar -zxvf V1.0.0.tar.gz
 cmake -DSVF_DIR=path_to_svflib
 make -j4
 ```
-- Normally your path to the svf lib is  `/usr/local/lib/node_modules/svf_lib`. You are able to check your installed npm package and its path via command `npm list -g`. The command `npm config get prefix` returns the location where your package will be installed on your machine. For example:
+- Normally your path to the svf lib is  `/usr/local/lib/node_modules/svf_lib`. You are able to check your installed npm package and its path via command `npm list -g`. The command `npm config get prefix` returns the location where your package will be installed on your machine.
+An example of this:
 ```
 $ npm list -g
 /usr/local/lib
