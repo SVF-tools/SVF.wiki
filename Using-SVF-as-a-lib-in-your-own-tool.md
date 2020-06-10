@@ -21,7 +21,7 @@ make -j4
 ```
 - Normally your path to the svf lib is  `/usr/local/lib/node_modules/svf_lib`.
 - You are able to check your installed npm package and its path via command `npm list -g`. 
-- The command `npm config get prefix` will also returns the location where your package will be installed on your machine.
+- The command `npm config get prefix` will also return the location where your package will be installed on your machine.
 An example of this:
 ```
 $ npm list -g
