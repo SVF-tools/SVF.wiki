@@ -16,7 +16,7 @@ cmake -DSVF_DIR=path_to_svf_dir
 make -j4
 ```
 
-## A simple tree structure of an [example project](https://github.com/SVF-tools/SVF-example))
+## A simple tree structure of an [example](https://github.com/SVF-tools/SVF-example) project。
 ```
 $ tree SVF-example
 SVF-example
