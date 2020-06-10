@@ -19,7 +19,7 @@ tar -zxvf V1.0.0.tar.gz
 cmake -DSVF_DIR=path_to_svflib
 make -j4
 ```
-- Normally your path to the svf lib is  `/usr/local/lib/node_modules/svf_lib`. You are able to check our installed npm package and its path via command `npm list -g`. The command `npm config get prefix` returns the location where your package will be installed on your machine.
+- Normally your path to the svf lib is  `/usr/local/lib/node_modules/svf_lib`. You are able to check your installed npm package and its path via command `npm list -g`. The command `npm config get prefix` returns the location where your package will be installed on your machine.
 
 ## 3. Using CMake to build your tool (an example is available [here](https://github.com/SVF-tools/SVF-example))
 CMake is easy to manage building `svf-ex.cpp` for you to start your own project quickly.
