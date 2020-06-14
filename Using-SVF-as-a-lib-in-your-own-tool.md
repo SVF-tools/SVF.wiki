@@ -30,7 +30,7 @@ An example of this:
 ```
 $ npm list -g
 /usr/local/lib
-└── svf_lib@1.0.0
+└── svf-lib@1.0.0
 ```
 This shows that the path of your svf_lib is `/usr/local/lib/node_modules/svf_lib`.
 ## 3. Using CMake to build your tool (an example is available [here](https://github.com/SVF-tools/SVF-example))
