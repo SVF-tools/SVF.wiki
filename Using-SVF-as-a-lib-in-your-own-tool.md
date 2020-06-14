@@ -13,11 +13,6 @@ Setup LLVM DIR
  ``` 
 export LLVM_DIR=path_to_svflib/llvm-10.0.0.obj
  ``` 
-### Alternatively, you can also download svf lib release package from GitHub 
- ``` 
-wget https://github.com/charles32110/SVF_Lib/archive/V1.0.0.tar.gz
-tar -zxvf V1.0.0.tar.gz
- ``` 
 ## 2. Configure SVF lib path for cmake configuration and build your project
 ```
 cmake -DSVF_DIR=path_to_svflib
