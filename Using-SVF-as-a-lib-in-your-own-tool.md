@@ -4,30 +4,25 @@ TODO: test on Mac OS.
 # An external tool sample
 Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp) is an external project using  SVF as its library (NOTE: svf-ex.cpp is actually a [builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp), we use this to demonstrate you can simply integrate SVF as part of your tool chain). 
 
-## 1. Download SVF lib and LLVM
-Download SVF lib from [npm](https://www.npmjs.com/package/svf-lib)
+## 1. Download SVF lib
+Download SVF lib from [npm](https://www.npmjs.com/package/svflib)
  ``` 
-sudo npm install -g svflib
- ``` 
-Setup LLVM DIR
- ``` 
-export LLVM_DIR=path_to_svflib/llvm-10.0.0.obj
+npm install svflib
  ``` 
 ## 2. Configure SVF lib path for cmake configuration and build your project
 ```
 cmake -DSVF_DIR=path_to_svflib
 make -j4
 ```
-- Normally your path to the svf lib is  `/usr/local/lib/node_modules/svf_lib`.
-- You are able to check your installed npm package and its path via command `npm list -g`. 
-- The command `npm config get prefix` will also return the location where your package will be installed on your machine.
+- Normally your path to the svf lib is  `you_current_path/node_modules/SVF`.
+- You are able to check your installed npm package and its path via command `npm list`. 
 An example of this:
 ```
-$ npm list -g
-/usr/local/lib
-└── svf-lib@1.0.0
+$ npm list
+/home/samsung
+└── svflib@1.0.0
 ```
-This shows that the path of your svf_lib is `/usr/local/lib/node_modules/svf_lib`.
+This shows that the path of your svf_lib is `/home/samsung/node_modules/SVF`.
 ## 3. Using CMake to build your tool (an example is available [here](https://github.com/SVF-tools/SVF-example))
 CMake is easy to manage building `svf-ex.cpp` for you to start your own project quickly.
 ```
