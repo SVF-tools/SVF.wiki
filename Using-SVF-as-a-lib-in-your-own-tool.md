@@ -4,10 +4,14 @@ TODO: test on Mac OS.
 # An external tool sample
 Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp) is an external project using  SVF as its library (NOTE: svf-ex.cpp is actually a [builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp), we use this to demonstrate you can simply integrate SVF as part of your tool chain). 
 
-## 1. Download SVF lib
-Download SVF lib from [npm](https://www.npmjs.com/package/svf_lib)
+## 1. Download SVF lib and LLVM
+Download SVF lib from [npm](https://www.npmjs.com/package/svf-lib)
  ``` 
-sudo npm install -g svf_lib
+sudo npm install -g svf-lib
+ ``` 
+Setup LLVM DIR
+ ``` 
+export LLVM_DIR=path_to_svflib/llvm-10.0.0.obj
  ``` 
 ### Alternatively, you can also download svf lib release package from GitHub 
  ``` 
