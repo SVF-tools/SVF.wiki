@@ -14,15 +14,13 @@ npm install svflib
 cmake -DSVF_DIR=path_to_svflib
 make -j4
 ```
-- Normally your path to the svf lib is  `you_current_path/node_modules/SVF`.
-- You are able to check your installed npm package and its path via command `npm list`. 
-An example of this:
+- You are able to check your installed npm package and its path via command `npm list`:
 ```
 $ npm list
 /home/samsung
 └── svflib@1.0.0
 ```
-This shows that the path of your svflib is `/home/samsung/node_modules/SVF`.
+Normally your path to the svf lib is `/home/samsung/node_modules/SVF`.
 ## 3. Using CMake to build your tool (an example is available [here](https://github.com/SVF-tools/SVF-example))
 CMake is easy to manage building `svf-ex.cpp` for you to start your own project quickly.
 ```
