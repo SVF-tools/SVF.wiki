@@ -7,7 +7,7 @@ Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example
 ## 1. Download SVF lib and LLVM
 Download SVF lib from [npm](https://www.npmjs.com/package/svf-lib)
  ``` 
-sudo npm install -g svf-lib
+sudo npm install -g svflib
  ``` 
 Setup LLVM DIR
  ``` 
