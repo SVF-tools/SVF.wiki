@@ -9,14 +9,18 @@ git clone https://github.com/SVF-tools/SVF.git
 cd SVF
 . ./build.sh
 ```
+(2) Build SVF using npm (tested on both Ubuntu and MacOS)
 
-(2) Build SVF using [Docker](https://github.com/SVF-tools/SVF/wiki/Try-SVF-in-Docker) 
+```
+npm i svf-tools
+```
+(3) Build SVF using [Docker](https://github.com/SVF-tools/SVF/wiki/Try-SVF-in-Docker) 
 ```
 git clone https://github.com/SVF-tools/SVF.git
 cd SVF
 docker build -t "svf" .
 ```
 
-(3) [CLion](https://github.com/SVF-tools/SVF/wiki/Setup-SVF-in-CLion)
+(4) [CLion](https://github.com/SVF-tools/SVF/wiki/Setup-SVF-in-CLion)
 
 The above installation guide has been tested on OSX 10.10.3 and Ubuntu 14.04, but it should work on most Linux-based systems.
