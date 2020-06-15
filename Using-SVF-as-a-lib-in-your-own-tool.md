@@ -5,20 +5,20 @@ TODO: test on Mac OS.
 Assume [`svf-ex.cpp`](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp) is an external project using  SVF as its library (NOTE: svf-ex.cpp is actually a [builtin SVF tool](https://github.com/SVF-tools/SVF/blob/master/tools/Example/svf-ex.cpp), we use this to demonstrate you can simply integrate SVF as part of your tool chain). 
 
 ## 1. Download SVF lib
-Download SVF lib from [npm](https://www.npmjs.com/package/svflib)
+Download SVF lib from [npm](https://www.npmjs.com/package/svf-lib)
  ``` 
-npm install svflib
+npm install svf-lib
  ``` 
 ## 2. Configure SVF lib path for cmake configuration and build your project
 ```
-cmake -DSVF_DIR=path_to_svflib
+cmake -DSVF_DIR=path_to_svf-lib
 make -j4
 ```
 - You are able to check your installed npm package and its path via command `npm list`:
 ```
 $ npm list
 /home/samsung
-└── svflib@1.0.0
+└── svf-lib@1.0.0
 ```
 Then your path to the svf lib is `/home/samsung/node_modules/SVF`.
 ## 3. Using CMake to build your tool (an example is available [here](https://github.com/SVF-tools/SVF-example))
