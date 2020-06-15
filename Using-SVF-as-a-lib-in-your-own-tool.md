@@ -9,7 +9,7 @@ Download SVF lib from [npm](https://www.npmjs.com/package/svf-lib)
  ``` 
 npm install svf-lib
  ``` 
-## 2. Configure SVF lib path for cmake configuration and build your project
+## 2. Configure SVF lib path and build your project
 ```
 cmake -DSVF_DIR=path_to_svf-lib
 make -j4
