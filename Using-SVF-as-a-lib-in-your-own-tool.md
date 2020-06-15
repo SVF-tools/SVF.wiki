@@ -21,7 +21,7 @@ $ npm list
 └── svf-lib@1.0.0
 ```
 Then your path to the svf lib is `/home/samsung/node_modules/SVF`.
-## 3. Using CMake to build your tool (an example is available [here](https://github.com/SVF-tools/SVF-example))
+## An example is available [here](https://github.com/SVF-tools/SVF-example)
 CMake is easy to manage building `svf-ex.cpp` for you to start your own project quickly.
 ```
 $ tree SVF-example
