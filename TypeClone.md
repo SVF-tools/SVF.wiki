@@ -7,7 +7,7 @@ TypeClone is implemented in SVF under the name FSTBHC.
 There are two parts to the setup:
 
 1. Building SVF.
-1. Obtaining a `ctir`-capable Clang since TypeClone requires all bitcode to be `ctir`-annotated.
+1. Obtaining a `ctir`-capable Clang since FSTBHC requires all bitcode to be `ctir`-annotated.
 
 ### SVF
 
