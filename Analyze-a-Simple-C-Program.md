@@ -18,7 +18,7 @@ int main(){
 
 ### 2. LLVM IR after the _mem2Reg_ option is turned on
 ```
-clang -c -Xclang -disable-O0-optnone -emit-llvm swap.c -o swap.bc
+clang -c -fno-discard-value-names -emit-llvm swap.c -o swap.bc
 opt -mem2reg swap.bc -o swap.opt
 ```
 ```
