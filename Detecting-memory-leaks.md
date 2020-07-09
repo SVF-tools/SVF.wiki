@@ -23,8 +23,7 @@ wllvm example.c -c -emit-llvm -g -o example.bc
 Configure and build your project:
 
 ```
-sudo apt install clang libglib2.0-dev libncurses5 libtool python3-pip
-sudo pip install wllvm
+sudo apt install libglib2.0-dev libncurses5 libtool
 wget https://pkgconfig.freedesktop.org/releases/pkg-config-0.26.tar.gz
 tar xf pkg-config-0.26.tar.gz
 cd pkg-config-0.26
