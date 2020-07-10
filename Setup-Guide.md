@@ -7,7 +7,7 @@ We provide the following ways to build SVF from its source code:
 ```
 git clone https://github.com/SVF-tools/SVF.git
 cd SVF
-. ./build.sh
+source ./build.sh
 ```
 (2) Build SVF using npm (tested on both Ubuntu and MacOS)
 
