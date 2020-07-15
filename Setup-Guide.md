@@ -12,7 +12,7 @@ source ./build.sh
 (2) Build SVF using npm (tested on both Ubuntu and MacOS)
 
 ```
-sudo npm install . -g --unsafe-perm
+sudo npm install svf-tools -g --unsafe-perm
 ```
 (3) Build SVF using [Docker](https://github.com/SVF-tools/SVF/wiki/Try-SVF-in-Docker) 
 ```
