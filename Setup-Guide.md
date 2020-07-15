@@ -2,25 +2,28 @@
 
 We provide the following ways to build SVF from its source code:
 
-(1) Build SVF using cmake (tested on both Ubuntu and MacOS)
+<details>
+<summary>(1) Build SVF using cmake (tested on both Ubuntu and MacOS)</summary>
+<pre><code>git clone https://github.com/SVF-tools/SVF.git</br>
+cd SVF</br>
+source ./build.sh</pre></code>
+</details>
 
-```
-git clone https://github.com/SVF-tools/SVF.git
-cd SVF
-source ./build.sh
-```
-(2) Build SVF using npm (tested on both Ubuntu and MacOS)
+<details>
+<summary>(2) Build SVF using npm (tested on both Ubuntu and MacOS)</summary>
+<pre><code>sudo npm install svf-tools -g --unsafe-perm</pre></code>
+</details>
 
-```
-sudo npm install svf-tools -g --unsafe-perm
-```
-(3) Build SVF using [Docker](https://github.com/SVF-tools/SVF/wiki/Try-SVF-in-Docker) 
-```
-git clone https://github.com/SVF-tools/SVF.git
-cd SVF
-docker build -t "svf" .
-```
+<details>
+<summary>(3) Build SVF using <a href="https://github.com/SVF-tools/SVF/wiki/Try-SVF-in-Docker">Docker</a></summary>
+<pre><code>git clone https://github.com/SVF-tools/SVF.git</br>
+cd SVF</br>
+docker build -t "svf" .</code></pre>
+</details>
 
-(4) [CLion](https://github.com/SVF-tools/SVF/wiki/Setup-SVF-in-CLion)
+<details>
+<summary>(4) <a href="https://github.com/SVF-tools/SVF/wiki/Setup-SVF-in-CLion">CLion</a></summary>
+Follow the above link to another documentation page.
+</details>
 
 The above installation guide has been tested on OSX 10.10.3 and Ubuntu 14.04, but it should work on most Linux-based systems.
