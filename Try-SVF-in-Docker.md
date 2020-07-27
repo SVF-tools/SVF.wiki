@@ -38,7 +38,7 @@ docker run -i -t svf /bin/bash
 
 ## 6. Run PTABen test cases or following our [wiki](https://github.com/svf-tools/SVF/wiki/Analyze-a-Simple-C-Program) for analyzing a program
 ```
-git clone https://github.com/SVF-tools/PTABen.git
+git clone https://github.com/SVF-tools/Test-Suite.git
 ```
 Run test cases for Andersen's analysis
 ```
