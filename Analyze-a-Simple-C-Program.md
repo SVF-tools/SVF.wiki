@@ -16,7 +16,7 @@ int main(){
 }
 ```
 
-### 2. LLVM IR after the _mem2Reg_ option is turned on (A project or a C file can also be compiled using [wllvm](https://github.com/SVF-tools/SVF/wiki/Detecting-memory-leaks))
+### 2. LLVM IR after the _mem2Reg_ option is turned on (A project or a C file can also be compiled to generate bc using [wllvm](https://github.com/travitch/whole-program-llvm))
 ```
 clang -c -fno-discard-value-names -emit-llvm swap.c -o swap.bc
 opt -mem2reg swap.bc -o swap.opt
