@@ -4,9 +4,11 @@ To compute boolean value-flow guards, we use [CUDD-2.5.0 package](http://vlsi.co
 
 1) First, we need to build SVFG using Andersen's pointer analysis
 ```
-PointerAnalysis* ander = AndersenWaveDiff::createAndersenWaveDiff(module);
-svfg = new SVFGOPT(ptaCallGraph);
-svfgbuilder.build(svfg,ander);
+PAGBuilder builder;
+SaberSVFGBuilder memSSA;
+PAG* pag = builder.build(module);
+AndersenWaveDiff* ander = AndersenWaveDiff::createAndersenWaveDiff(pag);
+svfg =  memSSA.buildPTROnlySVFG(ander);             /// memSSA.buildFullSVFGWithoutOPT(ander) to build SVFG with scalar variables.
 ```
 
 2) Then, we choose a set of candidate source and sink SVFGNodes
