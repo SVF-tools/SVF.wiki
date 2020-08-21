@@ -8,7 +8,7 @@ PAGBuilder builder;
 SaberSVFGBuilder memSSA;
 PAG* pag = builder.build(module);
 AndersenWaveDiff* ander = AndersenWaveDiff::createAndersenWaveDiff(pag);
-svfg =  memSSA.buildPTROnlySVFG(ander);             /// memSSA.buildFullSVFGWithoutOPT(ander) to build SVFG with scalar variables.
+SVFG* svfg =  memSSA.buildPTROnlySVFG(ander);    /// memSSA.buildFullSVFGWithoutOPT(ander) to build SVFG with scalar variables.
 ```
 
 2) Then, we choose a set of candidate source and sink SVFGNodes
