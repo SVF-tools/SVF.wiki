@@ -1,4 +1,4 @@
-The simple driver program can be found at [SVF/tools/Example/svf-ex.cpp](https://github.com/SVF-tools/SVF-example). After building SVF, its corresponding executable is `svf-ex` under the bin folder.
+The simple driver program can be found at [SVF-tools/SVF-example](https://github.com/SVF-tools/SVF-example). After building SVF, its corresponding executable is `svf-ex` under the bin folder.
 
 We discuss the driver program in detail as follows:
 
