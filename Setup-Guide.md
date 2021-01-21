@@ -22,6 +22,11 @@ docker build -t "svf" .</code></pre>
 </details>
 
 <details>
+<summary>(4) <a href="https://github.com/SVF-tools/SVF/wiki/Setup-and-Debug-Guide%28VScode%29">VSCode</a></summary>
+Follow the above link to another documentation page.
+</details>
+
+<details>
 <summary>(4) <a href="https://github.com/SVF-tools/SVF/wiki/Setup-SVF-in-CLion">CLion</a></summary>
 Follow the above link to another documentation page.
 </details>
