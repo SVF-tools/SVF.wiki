@@ -27,12 +27,12 @@ Follow the above link to another documentation page.
 </details>
 
 <details>
-<summary>(4) <a href="https://github.com/SVF-tools/SVF/wiki/Setup-SVF-in-CLion">CLion</a></summary>
+<summary>(5) <a href="https://github.com/SVF-tools/SVF/wiki/Setup-SVF-in-CLion">CLion</a></summary>
 Follow the above link to another documentation page.
 </details>
 
 <details>
-<summary>(5) Build SVF using NPM via Windows Linux Subsystem (WSL)</summary>
+<summary>(6) Build SVF using NPM via Windows Linux Subsystem (WSL)</summary>
 <p>
   Follow Microsoft's guide on <a href="https://docs.microsoft.com/en-us/windows/wsl/install-win10">how to install WSL</a>.<br/>
   Once WSL is installed the below lines can simply run from any windows command prompt at it will bind the necessary commands into WSL.<br/>
