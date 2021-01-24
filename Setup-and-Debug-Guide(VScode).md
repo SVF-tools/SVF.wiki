@@ -1,4 +1,4 @@
-1.Download VSCode from [link](https://code.visualstudio.com/download)
+1.Download VSCode on both Ubuntu and MacOS from [link](https://code.visualstudio.com/download)
 
 2.Install svf-lib using npm (tested on both Ubuntu and MacOS) and Download the Example
 <pre><code>npm i --silent svf-lib --prefix 
