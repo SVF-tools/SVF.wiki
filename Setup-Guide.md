@@ -11,7 +11,7 @@ source ./build.sh</pre></code>
 
 <details>
 <summary>(2) Build SVF using npm (tested on both Ubuntu and MacOS)</summary>
-<pre><code>sudo npm install svf-tools -g --unsafe-perm</pre></code>
+<pre><code>npm i svf-tools</pre></code>
 </details>
 
 <details>
