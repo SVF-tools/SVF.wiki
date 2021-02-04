@@ -2,7 +2,7 @@
 
 ## Usage
 
-To use VSFS, use the `-vfspta` option. SVFG optimisation is unsupported so it must be disabled.
+To use VSFS, use the `-vfspta` option. SVFG optimisation is currently unsupported so it must be disabled.
 
 ```
 $ wpa -vfspta -optSVFG=false program.bc
