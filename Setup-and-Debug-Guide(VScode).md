@@ -32,7 +32,7 @@ Then you can use the wpa/dvf/saber/svf-ex as the applications
 ![](https://github.com/charles32110/svfpic/blob/main/settings3.jpg)
 
 ### Or b.create the settings.json in the current workspace 
-#### ./SVF/.vscode/settings.json 
+### ./SVF/.vscode/settings.json 
 ```
 
 {
@@ -46,7 +46,38 @@ Then you can use the wpa/dvf/saber/svf-ex as the applications
 
 ## 6.cmake and build
 ![](https://github.com/charles32110/svfpic/blob/main/build.jpg)
-#### Executable file will be stored in the Debug-build directory 
+### Executable file will be stored in the Debug-build directory 
 
-## 7. Debug with break points
-
+## 7. Debug with breakpoints
+![](https://github.com/charles32110/svfpic/blob/main/debug1.jpeg)
+![](https://github.com/charles32110/svfpic/blob/main/debug2.jpeg)
+### select debug compiler depends on your pc system
+![](https://github.com/charles32110/svfpic/blob/main/debug3.png)
+### Create launch.json to setup for your target program debug
+![](https://github.com/charles32110/svfpic/blob/main/debug4.png)
+![](https://github.com/charles32110/svfpic/blob/main/debug5.jpeg)
+### /SVF/.vscode/launch.json
+```
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "clang++ - Build and debug active file",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/Debug-build/bin/wpa",
+            "args": ["-ander","/Users/charles/s.bc"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "MIMode": "lldb"
+            // "preLaunchTask": "C/C++: clang++ build active file"
+        }
+    ]
+}
+```
+### debug mode
+![](https://github.com/charles32110/svfpic/blob/main/debug6.jpeg)
