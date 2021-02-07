@@ -1,22 +1,52 @@
-1.Download VSCode on both Ubuntu and MacOS from this [link](https://code.visualstudio.com/download)
+## 1.[Download VSCode varies your pc system  Windows/Ubuntu/MacOS](https://code.visualstudio.com/Download)
 
-2.Install svf-lib using npm (tested on both Ubuntu and MacOS) and Download the Example
-<pre><code>npm i --silent svf-lib --prefix 
-git clone https://github.com/SVF-tools/SVF-example.git
-cd SVF-example
-source ./env.sh
-code .
-<code></pre>
+- [vs_code_official_documents](https://code.visualstudio.com/docs)
 
-3.Set up Cmake Tool Extension
-![CMake%20Tools.png](https://github.com/TalbenXu/SVF-example/blob/master/CMake%20Tools.png)
-Select Tool Kits to LLVM Clang
-Set ENV Variable to DEBUG
-![Setting](https://github.com/TalbenXu/SVF-example/blob/master/Setting.png)
+## 2.Download VSCode Extension: CMake Tools
 
-3.Add Cmake Arg, CMake, and Build
-![BuildArgs](https://github.com/TalbenXu/CFG_Solver/blob/main/BuildArgs.png)
+![](https://github.com/charles32110/svfpic/blob/main/download.jpg)
 
-4.Debug
-<pre>Set breakpoints in the VSCode
-F5 to Start</pre>
+## 3.Download C/C++ Extension
+![]()
+
+## 4.New user/developer
+- for release model: 
+```cpp
+cd SVF
+./build.sh
+#you will be noticed the executable file will be stored in Release-build directory
+```
+- for debug model:
+```
+cd SVF
+./build.sh debug
+# you will noticed the executable file will be stored in the Debug-build directory
+```
+Then you can use the wpa/dvf/saber/svf-ex as the applications
+
+## 5.Continous user/developer
+
+### a. open the CMake tools set the configure Args 
+![](https://github.com/charles32110/svfpic/blob/main/settings1.jpg)
+![](https://github.com/charles32110/svfpic/blob/main/settings2.jpg)
+![](https://github.com/charles32110/svfpic/blob/main/settings3.jpg)
+
+### Or b.create the settings.json in the current workspace 
+#### ./SVF/.vscode/settings.json 
+```
+
+{
+    "cmake.buildDirectory": "${workspaceFolder}/Debug-build",
+    "cmake.sourceDirectory": "${workspaceFolder}",
+    "cmake.configureArgs": [
+        "-DLLVM_DIR=/Users/charles/guanqin/analysis/clang10"
+    ]
+}
+```
+
+## 6.cmake and build
+![](https://github.com/charles32110/svfpic/blob/main/build.jpg)
+#### Executable file will be stored in the Debug-build directory 
+
+## 7. Debug with break points
+
