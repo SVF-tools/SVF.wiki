@@ -43,7 +43,7 @@ cd SVF
     ]
 }
 ```
-
+#### for further settings please refer to https://github.com/microsoft/vscode-cmake-tools/blob/develop/docs/cmake-settings.md
 ## 6.cmake and build
 ![](https://github.com/charles32110/svfpic/blob/main/build.jpg)
 ### Executable file will be stored in the Debug-build directory 
@@ -79,6 +79,6 @@ cd SVF
     ]
 }
 ```
- ### for further settings please refer to https://github.com/microsoft/vscode-cmake-tools/blob/develop/docs/cmake-settings.md
+ 
 ### debug mode
 ![](https://github.com/charles32110/svfpic/blob/main/debug6.jpeg)
