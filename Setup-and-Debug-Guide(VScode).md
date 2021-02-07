@@ -79,5 +79,6 @@ cd SVF
     ]
 }
 ```
+ ### for further settings please refer to https://github.com/microsoft/vscode-cmake-tools/blob/develop/docs/cmake-settings.md
 ### debug mode
 ![](https://github.com/charles32110/svfpic/blob/main/debug6.jpeg)
