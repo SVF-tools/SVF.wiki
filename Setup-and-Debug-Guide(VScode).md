@@ -82,3 +82,4 @@ cd SVF
  
 ### debug mode
 ![](https://github.com/charles32110/svfpic/blob/main/debug6.jpeg)
+### Or you can also set breakpoints and press F5 to start your debugging
