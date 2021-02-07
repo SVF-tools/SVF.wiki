@@ -10,19 +10,19 @@
 ![]()
 
 ## 4.New user/developer
-- for release model: 
+### for release model: 
 ```cpp
 cd SVF
 ./build.sh
-#you will be noticed the executable file will be stored in Release-build directory
+### you will be noticed the executable file will be stored in Release-build directory
 ```
-- for debug model:
+### for debug model:
 ```
 cd SVF
 ./build.sh debug
 # you will noticed the executable file will be stored in the Debug-build directory
 ```
-Then you can use the wpa/dvf/saber/svf-ex as the applications
+### Then you can use the wpa/dvf/saber/svf-ex as the applications
 
 ## 5.Continous user/developer
 
