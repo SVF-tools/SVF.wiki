@@ -1,4 +1,4 @@
-## 1.[Download VSCode varies your pc system  Windows/Ubuntu/MacOS](https://code.visualstudio.com/Download)
+## 1.[Download VSCode on your PC (Windows/Ubuntu/MacOS)](https://code.visualstudio.com/Download)
 
 - [vs_code_official_documents](https://code.visualstudio.com/docs)
 
@@ -6,25 +6,10 @@
 
 ![](https://github.com/charles32110/svfpic/blob/main/download.jpg)
 
-## 3.Download C/C++ Extension
+## 3.Download C/C++ Extension in VSCode
 ![]()
 
-## 4.New user/developer
-### for release model: 
-```cpp
-cd SVF
-./build.sh
-### you will be noticed the executable file will be stored in Release-build directory
-```
-### for debug model:
-```
-cd SVF
-./build.sh debug
-# you will noticed the executable file will be stored in the Debug-build directory
-```
-### Then you can use the wpa/dvf/saber/svf-ex as the applications
-
-## 5.Continous user/developer
+## 4. Build SVF
 
 ### a. open the CMake tools set the configure Args 
 ![](https://github.com/charles32110/svfpic/blob/main/settings1.jpg)
@@ -44,11 +29,11 @@ cd SVF
 }
 ```
 #### for further settings please refer to [microsoft_VSCode_settings_doc](https://github.com/microsoft/vscode-cmake-tools/blob/develop/docs/cmake-settings.md)
-## 6.cmake and build
+## 5.cmake and build
 ![](https://github.com/charles32110/svfpic/blob/main/build.jpg)
 ### Executable file will be stored in the Debug-build directory 
 
-## 7. Debug with breakpoints
+## 6. Debug with breakpoints
 ![](https://github.com/charles32110/svfpic/blob/main/debug1.jpeg)
 ![](https://github.com/charles32110/svfpic/blob/main/debug2.jpeg)
 ### select debug compiler depends on your pc system
