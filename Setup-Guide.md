@@ -15,7 +15,7 @@ source ./build.sh</pre></code>
 </details>
 
 <details>
-<summary>(3) Build SVF using <a href="https://github.com/SVF-tools/SVF/wiki/Try-SVF-in-Docker">Docker</a></summary>
+<summary>(3) Build SVF using <a href="https://github.com/SVF-tools/SVF/wiki/Try-SVF-in-Docker">Docker</a> (Ubuntu OS)</summary>
 <pre><code>docker pull svftools/svf:latest</code></pre> or
 <pre><code>git clone https://github.com/SVF-tools/SVF.git</br>
 cd SVF</br>
