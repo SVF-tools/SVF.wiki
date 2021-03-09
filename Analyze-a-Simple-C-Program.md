@@ -19,7 +19,7 @@ int main(){
 ### 2. LLVM IR after the _mem2Reg_ option is turned on (A project or a C file can also be compiled to generate bc using [wllvm](https://github.com/travitch/whole-program-llvm))
 ```
 clang -S -c -Xclang -disable-O0-optnone -fno-discard-value-names -emit-llvm swap.c -o swap.ll
-opt -S -mem2reg swap.ll -o swap.opt
+opt -S -mem2reg swap.ll -o swap.ll
 ```
 ```
 define void @swap(i8** %p, i8** %q) #0 {
@@ -45,21 +45,21 @@ entry:
 
 ### 3. Call Graph
 ```
-wpa -ander -dump-callgraph swap.opt
+wpa -ander -dump-callgraph swap.ll
 ```
 ![Callgraph](https://github.com/unsw-corg/SVF/blob/master/images/callgraph.png)
 
 
 ### 4. Interprocedural Control-Flow Graph
 ```
-wpa -type -dump-icfg swap.opt
+wpa -type -dump-icfg swap.ll
 ```
 ![ICFG](https://github.com/unsw-corg/SVF/blob/master/images/icfg.png)
 
 
 ### 5. PAG
 ```
-wpa -nander -dump-pag swap.opt
+wpa -nander -dump-pag swap.ll
 ```
 ![PAG](https://github.com/unsw-corg/SVF/blob/master/images/PAG.png)
 
@@ -70,7 +70,7 @@ An edge between two nodes represents a constraint: a green edge for a memory all
 
 ### 6. ConstraintGraph
 ```
-wpa -nander -dump-pag -dump-consG swap.opt
+wpa -nander -dump-pag -dump-consG swap.ll
 ```
 A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used when Andersen's flow-insensitive analysis is performned. The following rules are used in resolving the constraints in the program during such an inclusion-based pointer analysis:
 
@@ -83,7 +83,7 @@ During the analysis, new copy edges (solid black arrows) will be often added inc
 
 ### 7. Andersen's Points-to Results
 ```
-wpa -nander -print-pts swap.opt
+wpa -nander -print-pts swap.ll
 
 NodeID 4 		PointsTo: { 5 }
 
@@ -117,7 +117,7 @@ NodeID 23 		PointsTo: { 24 }
 
 ### 8. Andersen's Analysis Statistics
 ```
-wpa -ander -stat swap.opt
+wpa -ander -stat swap.ll
 
 ****Andersen Pointer Analysis Statistics****
 ################ (program : )###############
@@ -194,7 +194,7 @@ NullPointer         0
 
 ### 9. Flow-Sensitive Points-to Result
 ```
-wpa -fspta -print-pts swap.opt
+wpa -fspta -print-pts swap.ll
 
 NodeID 4 		PointsTo: { 5 }
 
@@ -228,7 +228,7 @@ NodeID 23 		PointsTo: { 24 }
 
 ### 10. Flow-Sensitive Analysis Statistics
 ```
-wpa -fspta -stat swap.opt
+wpa -fspta -stat swap.ll
 
 ****Flow-Sensitive Pointer Analysis Statistics****
 ################ (program : )###############
@@ -351,7 +351,7 @@ NullPointer         0
 The [memory SSA](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#31-memory-ssa) representation of a program is built by adding MU and CHI functions to the LLVM IR of the program.
 
 ```
-wpa -ander -svfg -dump-mssa swap.opt
+wpa -ander -svfg -dump-mssa swap.ll
 
 ==========FUNCTION: swap==========
 2V_1 = ENCHI(MR_2V_0) 	pts{22 }
@@ -418,7 +418,7 @@ For example, SVFG NodeID 27 represents the memory object PAG NodeID 24 that is i
 
 
 ```
-wpa -ander -svfg -dump-svfg swap.opt
+wpa -ander -svfg -dump-svfg swap.ll
 ```
 ![svfg](https://github.com/unsw-corg/SVF/blob/master/images/svfg.png)
 
