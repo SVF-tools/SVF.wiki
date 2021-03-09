@@ -18,7 +18,7 @@ int main(){
 
 ### 2. LLVM IR after the _mem2Reg_ option is turned on (A project or a C file can also be compiled to generate bc using [wllvm](https://github.com/travitch/whole-program-llvm))
 ```
-clang -S -c -fno-discard-value-names -emit-llvm swap.c -o swap.ll
+clang -S -c -Xclang -disable-O0-optnone -fno-discard-value-names -emit-llvm swap.c -o swap.ll
 opt -S -mem2reg swap.ll -o swap.opt
 ```
 ```
