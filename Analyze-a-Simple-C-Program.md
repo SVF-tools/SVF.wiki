@@ -57,22 +57,40 @@ wpa -type -dump-icfg swap.ll
 ![ICFG](https://github.com/unsw-corg/SVF/blob/master/images/icfg.png)
 
 
-### 5. PAG
+### 5. Program Assignment Graph (PAG)
 ```
 wpa -nander -dump-pag swap.ll
 ```
 ![PAG](https://github.com/unsw-corg/SVF/blob/master/images/PAG.png)
 
-As shown in the above figure, A node in PAG denotes either a pointer or an abstract memory object. A node shown as a circle represents a pointer ([ValPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)) while a node shown as an octagon represents an abstract memory object ([ObjPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode)).
+The different kinds of PAG nodes are denoted by [Graphviz shapes](https://graphviz.org/doc/info/shapes.html). Here is the PAG node type hierarchy and the corresponding shapes:
+* PAGNode, the abstract base class
+  - [ValPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode), pointer value base class, shape=box
+    * GepValPN, getelementptr node, represents an offset from a base pointer, shape=hexagon
+    * DummyValPN, used for special nodes not associated with an LLVM value, shape=diamond
+  - [ObjPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode), base class of memory objects, shape=component
+    * GepObjPN, represents memory at an offset (a field or array element), shape=doubleoctagon
+    * FIObjPN, field-insensitive object, shape=box3d
+    * DummyObjPN, special memory, shape=tab
+  - [RetPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode), for unified function return, shape=Mrecord (box with rounded corners)
+  - [VarArgPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode), represents the variable parameters in a call, shape=octagon
 
-An edge between two nodes represents a constraint: a green edge for a memory allocation ([AddrPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), a blue edge for a store ([StorePE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), a red edge for a load ([LoadPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), and a dotted black edge for parameter passing ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)).   
-
+An edge between two nodes represents a constraint: 
+* a green edge for a memory allocation ([AddrPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
+* a blue edge for a store ([StorePE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
+* a red edge for a load ([LoadPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
+* a black edge for a copy ([CopyPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
+* a purple edge for a getelementptr ([GepPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
+* a grey edge for a comparison, binary, or unary operation ([CmpPE, BinaryOPPE, UnaryOPPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
+* a turquoise edge for a thread fork or join ([TDForkPE, TDJoinPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
+* a dashed black edge for parameter passing ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)).   
+* a dotted black edge for a function return value ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)).   
 
 ### 6. ConstraintGraph
 ```
-wpa -nander -dump-pag -dump-consG swap.ll
+wpa -nander -dump-pag -dump-constraint-graph swap.ll
 ```
-A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used when Andersen's flow-insensitive analysis is performned. The following rules are used in resolving the constraints in the program during such an inclusion-based pointer analysis:
+A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used when Andersen's flow-insensitive analysis is performed. The following rules are used in resolving the constraints in the program during such an inclusion-based pointer analysis:
 
 ![andersen](https://github.com/unsw-corg/SVF/blob/master/images/andersen.png)
 
@@ -80,6 +98,7 @@ During the analysis, new copy edges (solid black arrows) will be often added inc
 
 ![consG](https://github.com/unsw-corg/SVF/blob/master/images/consG.png)
 
+The nodes of the constraint graph are in one-to-one correspondence with the PAG nodes and use the same shape. The graph shown here is the brief version. [Coming soon: If -brief-constraint-graph=false is specified then the nodes will also show the instructions.]
 
 ### 7. Andersen's Points-to Results
 ```
