@@ -1,5 +1,7 @@
 # Versioned Staged Flow-Sensitive Points-To Analysis
 
+*NOTE: this implementation is unstable and not production ready yet.*
+
 ## Usage
 
 To use VSFS, use the `-vfspta` option. SVFG optimisation is currently unsupported so it must be disabled.
