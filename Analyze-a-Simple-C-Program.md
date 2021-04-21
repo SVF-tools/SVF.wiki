@@ -47,21 +47,21 @@ entry:
 ```
 wpa -ander -dump-callgraph swap.ll
 ```
-![Callgraph](https://github.com/unsw-corg/SVF/blob/master/images/callgraph.png)
+![Callgraph](https://github.com/SVF-tools/SVF-doxygen/blob/master/images/callgraph.png)
 
 
 ### 4. Interprocedural Control-Flow Graph
 ```
 wpa -type -dump-icfg swap.ll
 ```
-![ICFG](https://github.com/unsw-corg/SVF/blob/master/images/icfg.png)
+![ICFG](https://github.com/SVF-tools/SVF-doxygen/blob/master/images/icfg.png)
 
 
 ### 5. Program Assignment Graph (PAG)
 ```
 wpa -nander -dump-pag swap.ll
 ```
-![PAG](https://github.com/unsw-corg/SVF/blob/master/images/PAG.png)
+![PAG](https://github.com/SVF-tools/SVF-doxygen/blob/master/images/PAG.png)
 
 The different kinds of PAG nodes are denoted by [Graphviz shapes](https://graphviz.org/doc/info/shapes.html). Here is the PAG node type hierarchy and the corresponding shapes:
 * PAGNode, the abstract base class
@@ -92,11 +92,11 @@ wpa -nander -dump-pag -dump-constraint-graph swap.ll
 ```
 A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used when Andersen's flow-insensitive analysis is performed. The following rules are used in resolving the constraints in the program during such an inclusion-based pointer analysis:
 
-![andersen](https://github.com/unsw-corg/SVF/blob/master/images/andersen.png)
+![andersen](https://github.com/SVF-tools/SVF-doxygen/blob/master/images/andersen.png)
 
 During the analysis, new copy edges (solid black arrows) will be often added incrementally to the constraint graph until a fixed point has been reached. The final constraint graph is:
 
-![consG](https://github.com/unsw-corg/SVF/blob/master/images/consG.png)
+![consG](https://github.com/SVF-tools/SVF-doxygen/blob/master/images/consG.png)
 
 The nodes of the constraint graph are in one-to-one correspondence with the PAG nodes and use the same shape. The graph shown here is the brief version. [Coming soon: If -brief-constraint-graph=false is specified then the nodes will also show the instructions.]
 
@@ -439,10 +439,10 @@ For example, SVFG NodeID 27 represents the memory object PAG NodeID 24 that is i
 ```
 wpa -ander -svfg -dump-svfg swap.ll
 ```
-![svfg](https://github.com/unsw-corg/SVF/blob/master/images/svfg.png)
+![svfg](https://github.com/SVF-tools/SVF-doxygen/blob/master/images/svfg.png)
 
 
 A SVFG can be made more compact by eliminating unnecessary nodes such as ActualParm, AcutalIn and FormalRet, FormalOut using [SVFG Optimizer](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#323-svfg-optimization).
 
 
-![svfg_opt](https://github.com/unsw-corg/SVF/blob/master/images/svfg_opt.png)
+![svfg_opt](https://github.com/SVF-tools/SVF-doxygen/blob/master/images/svfg_opt.png)
