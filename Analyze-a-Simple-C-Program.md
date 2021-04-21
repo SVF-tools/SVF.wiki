@@ -1,5 +1,5 @@
 ## An Example
-We use an example to go through each component of SVF: (1) [Memory Model](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#memorymodel) including [PAG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#program-assignment-graph-pag) and [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#constraint-graph), (2) [Pointer Analysis](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pointer-analysis) including both flow-insensitive and flow-sensitive analyses, and (3) [Value-Flow Construction](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#3-value-flow-construction). 
+We use an example to go through each component of SVF: (1) [Memory Model](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#memorymodel) including [PAG](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#program-assignment-graph-pag) and [Constraint Graph](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#constraint-graph), (2) [Pointer Analysis](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pointer-analysis) including both flow-insensitive and flow-sensitive analyses, and (3) [Value-Flow Construction](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#3-value-flow-construction). 
 
 ### 1. C Code
 ```
@@ -65,32 +65,32 @@ wpa -nander -dump-pag swap.ll
 
 The different kinds of PAG nodes are denoted by [Graphviz shapes](https://graphviz.org/doc/info/shapes.html). Here is the PAG node type hierarchy and the corresponding shapes:
 * PAGNode, the abstract base class
-  - [ValPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode), pointer value base class, shape=box
+  - [ValPN](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagnode), pointer value base class, shape=box
     * GepValPN, getelementptr node, represents an offset from a base pointer, shape=hexagon
     * DummyValPN, used for special nodes not associated with an LLVM value, shape=diamond
-  - [ObjPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode), base class of memory objects, shape=component
+  - [ObjPN](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagnode), base class of memory objects, shape=component
     * GepObjPN, represents memory at an offset (a field or array element), shape=doubleoctagon
     * FIObjPN, field-insensitive object, shape=box3d
     * DummyObjPN, special memory, shape=tab
-  - [RetPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode), for unified function return, shape=Mrecord (box with rounded corners)
-  - [VarArgPN](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagnode), represents the variable parameters in a call, shape=octagon
+  - [RetPN](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagnode), for unified function return, shape=Mrecord (box with rounded corners)
+  - [VarArgPN](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagnode), represents the variable parameters in a call, shape=octagon
 
 An edge between two nodes represents a constraint: 
-* a green edge for a memory allocation ([AddrPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
-* a blue edge for a store ([StorePE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
-* a red edge for a load ([LoadPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
-* a black edge for a copy ([CopyPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
-* a purple edge for a getelementptr ([GepPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
-* a grey edge for a comparison, binary, or unary operation ([CmpPE, BinaryOPPE, UnaryOPPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
-* a turquoise edge for a thread fork or join ([TDForkPE, TDJoinPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)), 
-* a dashed black edge for parameter passing ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)).   
-* a dotted black edge for a function return value ([CallPE](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#pagedge)).   
+* a green edge for a memory allocation ([AddrPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a blue edge for a store ([StorePE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a red edge for a load ([LoadPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a black edge for a copy ([CopyPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a purple edge for a getelementptr ([GepPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a grey edge for a comparison, binary, or unary operation ([CmpPE, BinaryOPPE, UnaryOPPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a turquoise edge for a thread fork or join ([TDForkPE, TDJoinPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a dashed black edge for parameter passing ([CallPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)).   
+* a dotted black edge for a function return value ([CallPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)).   
 
 ### 6. ConstraintGraph
 ```
 wpa -nander -dump-pag -dump-constraint-graph swap.ll
 ```
-A [Constraint Graph](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#13-constraint-graph) is used when Andersen's flow-insensitive analysis is performed. The following rules are used in resolving the constraints in the program during such an inclusion-based pointer analysis:
+A [Constraint Graph](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#13-constraint-graph) is used when Andersen's flow-insensitive analysis is performed. The following rules are used in resolving the constraints in the program during such an inclusion-based pointer analysis:
 
 ![andersen](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/andersen.png)
 
@@ -367,7 +367,7 @@ NullPointer         0
 ```
 
 ## 11. Memory SSA
-The [memory SSA](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#31-memory-ssa) representation of a program is built by adding MU and CHI functions to the LLVM IR of the program.
+The [memory SSA](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#31-memory-ssa) representation of a program is built by adding MU and CHI functions to the LLVM IR of the program.
 
 ```
 wpa -ander -svfg -dump-mssa swap.ll
@@ -419,11 +419,11 @@ RETMU(MR_4V_3) 	pts{24 }
 
 
 ## 12. Value-Flow Graph
-An inter-procedural sparse value-flow graph ([SVFG](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#32-sparse-value-flow-graph-svfg)) for a program is a directed graph that captures the def-use chains of both top-level pointers and address-taken objects.
+An inter-procedural sparse value-flow graph ([SVFG](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#32-sparse-value-flow-graph-svfg)) for a program is a directed graph that captures the def-use chains of both top-level pointers and address-taken objects.
 
 A SVFG Node can be 
 
-(1) a statement ([PAGEdge](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#122-pagedge)), 
+(1) a statement ([PAGEdge](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#122-pagedge)), 
 
 (2) a parameter or 
 
@@ -442,7 +442,7 @@ wpa -ander -svfg -dump-svfg swap.ll
 ![svfg](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfg.png)
 
 
-A SVFG can be made more compact by eliminating unnecessary nodes such as ActualParm, AcutalIn and FormalRet, FormalOut using [SVFG Optimizer](https://github.com/unsw-corg/SVF/wiki/Technical-documentation#323-svfg-optimization).
+A SVFG can be made more compact by eliminating unnecessary nodes such as ActualParm, AcutalIn and FormalRet, FormalOut using [SVFG Optimizer](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#323-svfg-optimization).
 
 
 ![svfg_opt](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfg_opt.png)
