@@ -4,7 +4,7 @@
 
 ## 2.Download VSCode Extension: CMake Tools
 
-![](https://github.com/charles32110/svfpic/blob/main/download.jpg)
+![](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfpic/download.jpg)
 
 ## 3.Download C/C++ Extension in VSCode
 ![]()
@@ -12,9 +12,9 @@
 ## 4. Build SVF
 
 ### a. open the CMake tools set the configure Args 
-![](https://github.com/charles32110/svfpic/blob/main/settings1.jpg)
-![](https://github.com/charles32110/svfpic/blob/main/settings2.jpg)
-![](https://github.com/charles32110/svfpic/blob/main/settings3.jpg)
+![](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfpic/settings1.jpg)
+![](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfpic/settings2.jpg)
+![](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfpic/settings3.jpg)
 
 ### Or b.create the settings.json in the current workspace 
 ### ./SVF/.vscode/settings.json 
@@ -30,17 +30,17 @@
 ```
 #### for further settings please refer to [microsoft_VSCode_settings_doc](https://github.com/microsoft/vscode-cmake-tools/blob/develop/docs/cmake-settings.md)
 ## 5.cmake and build
-![](https://github.com/charles32110/svfpic/blob/main/build.jpg)
+![](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfpic/build.jpg)
 ### Executable file will be stored in the Debug-build directory 
 
 ## 6. Debug with breakpoints
-![](https://github.com/charles32110/svfpic/blob/main/debug1.jpeg)
-![](https://github.com/charles32110/svfpic/blob/main/debug2.jpeg)
+![](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfpic/debug1.jpeg)
+![](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfpic/debug2.jpeg)
 ### select debug compiler depends on your pc system
-![](https://github.com/charles32110/svfpic/blob/main/debug3.png)
+![](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfpic/debug3.png)
 ### Create launch.json to setup for your target program debug
-![](https://github.com/charles32110/svfpic/blob/main/debug4.png)
-![](https://github.com/charles32110/svfpic/blob/main/debug5.jpeg)
+![](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfpic/debug4.png)
+![](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfpic/debug5.jpeg)
 ### /SVF/.vscode/launch.json
 ```
 {
@@ -66,5 +66,5 @@
 ```
  
 ### debug mode
-![](https://github.com/charles32110/svfpic/blob/main/debug6.jpeg)
+![](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfpic/debug6.jpeg)
 ### Or you can also set breakpoints and press F5 to start your debugging
