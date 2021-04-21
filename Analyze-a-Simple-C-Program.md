@@ -458,7 +458,10 @@ wpa -ander -svfg -dump-svfg swap.ll
 ![svfg](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfg.png)
 
 
-A SVFG can be made more compact by eliminating unnecessary nodes such as ActualParm, AcutalIn and FormalRet, FormalOut using [SVFG Optimizer](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#323-svfg-optimization).
+A SVFG can be made more compact by eliminating unnecessary nodes such as ActualParm, AcutalIn and FormalRet, FormalOut using [SVFG Optimizer](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#323-svfg-optimization). Note that the "opt-svfg" option means unoptimized if true, optimized if false (contrary to how one might think). 
 
+```
+wpa -ander -svfg --dump-vfg -opt-svfg=false swap.ll
+```
 
 ![svfg_opt](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfg_opt.png)
