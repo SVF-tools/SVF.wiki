@@ -453,7 +453,7 @@ For example, SVFG NodeID 27 represents the memory object PAG NodeID 24 that is i
 
 
 ```
-wpa -ander -svfg -dump-svfg swap.ll
+wpa -ander -svfg -dump-vfg swap.ll
 ```
 ![svfg](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfg.png)
 
