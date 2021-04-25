@@ -40,6 +40,6 @@
 
 [[https://raw.githubusercontent.com/charles32110/svfpic/main/configurerun.png|width=600px]]
 
-#### 4.3 Press build and debug. You will see all variable and functions in your dash board.
+#### 4.3 Press build and [debug](https://www.jetbrains.com/help/clion/debugging-code.html). You will see all variable and functions in your dash board.
 
 [[https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/setupdashboard.png|width=600px]]
