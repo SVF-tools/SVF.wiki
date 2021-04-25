@@ -23,7 +23,7 @@
 
 - Set CMake options with `-DLLVM_DIR=/Users/charles/llvm-10.0.0.obj` (should change to your LLVM pre-binaries downloaded or built directory).
 - Set CMake options debug mode `-DCMAKE_BUILD_TYPE:STRING=Debug` (optional).
-- Build directory to current path. (You may also change to directory to 'build-outof-source')
+- Build directory to current path. (You may also change directory to 'build-outof-source')
 - Build options `-j 12` depends on your own computer cores.
 
 [[https://raw.githubusercontent.com/charles32110/svfpic/main/configureSVFcmake2.png|width=600px]]
