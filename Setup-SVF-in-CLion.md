@@ -21,10 +21,10 @@
 
 #### 3.2 Choose Settings / Preferences to set [CMake](https://www.jetbrains.com/help/clion/cmake0.html).
 
-- Set cmake options with `-DLLVM_DIR=/Users/charles/llvm-10.0.0.obj`.
-- Set cmake options debug mode `-DCMAKE_BUILD_TYPE:STRING=Debug` (optional).
+- Set CMake options with `-DLLVM_DIR=/Users/charles/llvm-10.0.0.obj`.
+- Set CMake options debug mode `-DCMAKE_BUILD_TYPE:STRING=Debug` (optional).
 - Build directory to current path. (You may also change to directory to 'build-outof-source')
-- Build options '-j 4' depends on your own computer cores.
+- Build options `-j 4` depends on your own computer cores.
 
 [[https://raw.githubusercontent.com/charles32110/svfpic/main/configureSVFcmake2.png|width=600px]]
 
