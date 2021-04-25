@@ -12,7 +12,7 @@
 
 ## 3. Setup for the Toolchain and Cmake ENV
 
-#### 3.1 Choose Settings / Preferences to set [Build, Execution, Deployment](https://www.jetbrains.com/help/clion/settings-build-execution-deployment.html) toolchains c/c++ compiler with the just downloaded binaries [LLVM_10.0.0](http://releases.llvm.org/download.html) path. 
+#### 3.1 Choose Settings / Preferences to set [Build, Execution, Deployment](https://www.jetbrains.com/help/clion/settings-build-execution-deployment.html) toolchains C/C++ compiler with the just downloaded binaries [LLVM_10.0.0](http://releases.llvm.org/download.html) path. 
 
 - For C compiler, choose the executable file.(LLVM/bin/clang-10) 
 - For C++ compiler, choose the executable file.(LLVM/bin/clang++) 
