@@ -21,7 +21,7 @@
 
 #### 3.2 Choose Settings / Preferences to set [CMake](https://www.jetbrains.com/help/clion/cmake0.html).
 
-- Set CMake options with `-DLLVM_DIR=/Users/charles/llvm-10.0.0.obj`.
+- Set CMake options with `-DLLVM_DIR=/Users/charles/llvm-10.0.0.obj` (should change to your downloaded directory).
 - Set CMake options debug mode `-DCMAKE_BUILD_TYPE:STRING=Debug` (optional).
 - Build directory to current path. (You may also change to directory to 'build-outof-source')
 - Build options `-j 12` depends on your own computer cores.
