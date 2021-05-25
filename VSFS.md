@@ -13,5 +13,5 @@ $ wpa -vfspta -opt-svfg=false program.bc
 ## Implementation improvements
 
 * Supporting SVFG optimisation would improve performance. Planned for the (hopefully near) future.
-* Propagation between versions can probably be vastly improved.
-* A tailor-made data structure for the versioning phase can probably improve performance, but it is already very fast compared to the main phase.
+* Propagation between versions can probably be ~~vastly~~ slightly improved.
+* A tailor-made data structure for the versioning phase would likely improve that phase's performance.
