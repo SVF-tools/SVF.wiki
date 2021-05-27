@@ -4,14 +4,13 @@
 
 ## Usage
 
-To use VSFS, use the `-vfspta` option. SVFG optimisation is currently unsupported so it must be disabled.
-
+To use VSFS, use the `-vfspta` option.
 ```
-$ wpa -vfspta -opt-svfg=false program.bc
+$ wpa -vfspta program.bc
 ```
 
 ## Implementation improvements
 
-* Supporting SVFG optimisation would improve performance. Planned for the (hopefully near) future.
-* Propagation between versions can probably be ~~vastly~~ slightly improved.
+* ~Supporting SVFG optimisation would improve performance. Planned for the (hopefully near) future.~ **[Implemented]**
+* Propagation between versions can probably be ~~vastly~~ slightly improved. **[Has been improved]**
 * A tailor-made data structure for the versioning phase would likely improve that phase's performance.
