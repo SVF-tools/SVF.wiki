@@ -35,7 +35,7 @@ Follow the above link to another documentation page.
 </details>
 
 <details>
-<summary>(6) Build SVF using NPM via Windows Linux Subsystem (WSL)</summary>
+<summary>(6) Build SVF via Windows Linux Subsystem (WSL)</summary>
 <p>
   Follow Microsoft's guide on <a href="https://docs.microsoft.com/en-us/windows/wsl/install-win10">how to install WSL</a>.<br/>
   Once WSL is installed, run the <code>wsl</code> command to enter wsl and SVF can be built using either (1) or (2).<br/>
