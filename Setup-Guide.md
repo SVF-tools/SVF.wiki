@@ -39,9 +39,6 @@ Follow the above link to another documentation page.
 <p>
   Follow Microsoft's guide on <a href="https://docs.microsoft.com/en-us/windows/wsl/install-win10">how to install WSL</a>.<br/>
   Once WSL is installed, run the <code>wsl</code> command to enter wsl and SVF can be built using either (1) or (2).<br/>
-</p>
-
-<p>
   Once installed when in your working directory simply run the <code>wsl</code> command to enter wsl, then you can access the svf-tools commands.<br/>
   <i>This has been tested with Windows v10.0.18363 + Ubuntu 20.04 LTS</i>
 </p>
