@@ -11,7 +11,7 @@ where
 `TIME_LIMIT` and `MEM_LIMIT` form resource limits.
 `BITCODE...` is a list of bitcode files to analyse.
 
-The script uses GNU's `time` to gather time and memory (maximum RSS), thus includes everything from bitcode parsing to statistics collection.
+The script uses GNU's `time` to gather time (real) and memory (maximum RSS), thus includes everything from bitcode parsing to statistics collection.
 
 Example command and output:
 ```
@@ -242,7 +242,7 @@ printf "├─%s─┼───────────────────�
   $(head -c $longest_filename < /dev/zero | sed -e 's/\x0/─/g')
 printf "│ %${longest_filename}s │                                               │ %10sx │ %10sx │\n"\
   "Geo. Mean" "$disp_time_diff_geomean" "$disp_mem_diff_geomean" 
-printf "└─%s─┴───────────────────────────────────────────────┴───────────────────────────┘\n"\
+printf "└─%s─┴───────────────────────────────────────────────┴─────────────┴─────────────┘\n"\
   $(head -c $longest_filename < /dev/zero | sed -e 's/\x0/─/g')
 ```
 
