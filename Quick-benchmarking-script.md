@@ -11,7 +11,7 @@ where
 `TIME_LIMIT` and `MEM_LIMIT` form resource limits.
 `BITCODE...` is a list of bitcode files to analyse.
 
-The script uses GNU's `time` to gather time (real) and memory (maximum RSS), thus includes everything from bitcode parsing to statistics collection.
+The script uses GNU's `time` to gather time (real) and memory (maximum RSS), so it's not suitable for anything serious. It also includes everything from bitcode parsing to analysis to statistics collection.
 
 Example command and output:
 ```
