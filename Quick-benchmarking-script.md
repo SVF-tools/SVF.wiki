@@ -5,11 +5,11 @@ usage: ./bench.sh SVF_BIN ARGS1 ARGS2 TIME_LIMIT MEM_LIMIT BITCODE...
      : MEM_LIMIT is in GB
 ```
 where
-`SVF_BIN` is the path to SVF's `wpa`binary.
-`ARGS1` is the set of arguments to SVF which form the baseline (remember to pass these as a single argument, e.g. `"one two three"`).
-`ARGS2` form the opposite.
-`TIME_LIMIT` and `MEM_LIMIT` form resource limits.
-`BITCODE...` is a list of bitcode files to analyse.
+* `SVF_BIN` is the path to SVF's `wpa`binary.
+* `ARGS1` is the set of arguments to SVF which form the baseline (remember to pass these as a single argument, e.g. `"one two three"`).
+* `ARGS2` form the opposite.
+* `TIME_LIMIT` and `MEM_LIMIT` are resource limits.
+* `BITCODE...` is a list of bitcode files to analyse.
 
 The script uses GNU's `time` to gather time (real) and memory (maximum RSS), so it's not suitable for anything serious. It also includes everything from bitcode parsing to analysis to statistics collection.
 
@@ -248,6 +248,7 @@ printf "└─%s─┴───────────────────�
 
 ### Limitations
 
+* Uses `prlimit`, which is Linux specific
 * Errors are not handled well (crash is treated as OOM, for example)
 * Some corner cases missed
 * Only one run with each set of args is performed
