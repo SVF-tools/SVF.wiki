@@ -1,16 +1,16 @@
 ## **Contents**
-- Pre-requisites
-- Create Files in `.vscode` Directory
-- Useful Keyboard Shortcuts
+1. Install Pre-requisites
+2. Create Files in `.vscode` Directory
+3. Run the configurations
 
 
-## **Pre-requisites**
+## **Step 1: Install Pre-requisites**
 
-- Install the C/C++ extension for VSCode
+- Install the C/C++ extension for VSCode by navigating to the Extensions Marketplace on the left and search `C++`.
 
 ![Extension](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/vscode_cpp_extension.png)
 
-## **Create Files in .vscode Directory**
+## **Step 2: Create Files in .vscode Directory**
 
 We can utilise VSCode's inbuilt features to properly setup the debugging environment for SVF.
 
@@ -24,11 +24,13 @@ Your directory structure should look like this:
 
 ![Directory Structure](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/vscode_dir_structure.png)
 
-### **c_cpp_properties.json**
+### **Step 2.1: Write in c_cpp_properties.json**
 
 The main purpose of this file is to be able to use features such as Intellisense, "Go to definition", "Find all references" features by providing the path to the relevant source files in the `includePath` property.
 
 For more information about what each property in `c_cpp_properties.json` means, head to [this](https://code.visualstudio.com/docs/cpp/c-cpp-properties-schema-reference) page. 
+
+Copy the following into the `c_cpp_properties.json` file:
 
 ```json
 {
@@ -55,7 +57,7 @@ For more information about what each property in `c_cpp_properties.json` means, 
 }
 ```
 
-### **tasks.json**
+### **Step 2.2: Write in tasks.json**
 
 **NOTE Before using this file:** This task assumes that the project is initially built by running
 ```bash
@@ -64,6 +66,9 @@ For more information about what each property in `c_cpp_properties.json` means, 
 And as a result, the Debug-build directory is created. This command does not rebuild the project each time it is executed, rather only calls `make` to build the modified, un-cached changes, making the build process much quicker when testing and making slight modifications to the code whilst debugging.
 
 See [this](https://go.microsoft.com/fwlink/?LinkId=733558) page for the documentation about the tasks.json format
+
+Copy the following json into the `tasks.json` file:
+
 ```json
 {
     "version": "2.0.0",
@@ -82,7 +87,7 @@ See [this](https://go.microsoft.com/fwlink/?LinkId=733558) page for the document
 }
 ```
 
-## **launch.json**
+## **Step 2.3: Write in launch.json**
 
 This is where all of the binaries that you wish to debug will be defined. In this example, some binaries defined in the `tools` directory are used.
 
@@ -93,6 +98,8 @@ Important things to note when defining your own configuration:
 - `environment` any environment variables you wish to define
 
 For more information, visit [this](https://go.microsoft.com/fwlink/?linkid=830387) page.
+
+Copy the following json into the `launch.json` file:
 
 ```json
 {
@@ -140,7 +147,7 @@ For more information, visit [this](https://go.microsoft.com/fwlink/?linkid=83038
 }
 ```
 
-## **Useful Keyboard Shortcuts**
+## **Step 3: Run these configurations**
 
 - **`Ctrl+Shift+B`** will execute the build task, if more than one is defined, VSCode will display a list of tasks, select one to execute.
 
