@@ -1,6 +1,3 @@
-# Set up the Debugging Environment for SVF in VSCode
-
-
 ## **Contents**
 - Pre-requisites
 - Create Files in `.vscode` Directory
