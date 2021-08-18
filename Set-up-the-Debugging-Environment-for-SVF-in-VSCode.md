@@ -87,7 +87,7 @@ Copy the following json into the `tasks.json` file:
 }
 ```
 
-## **Step 2.3: Write in launch.json**
+### **Step 2.3: Write in launch.json**
 
 This is where all of the binaries that you wish to debug will be defined. In this example, some binaries defined in the `tools` directory are used.
 
