@@ -8,6 +8,8 @@
 
 - Install the C/C++ extension for VSCode
 
+![Extension](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/vscode_cpp_extension.png)
+
 ## **Create Files in .vscode Directory**
 
 We can utilise VSCode's inbuilt features to properly setup the debugging environment for SVF.
@@ -17,6 +19,10 @@ We will need to create a directory called `.vscode` in the project's main direct
 - **c_cpp_properties.json**: Configures Intellisense
 - **tasks.json**: Binds commands to VSCode UI options/keyboard shortcuts
 - **launch.json**: Launches Debug binaries and attaches gdb debugger, allowing you to step-through the code
+
+Your directory structure should look like this:
+
+![Directory Structure](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/vscode_dir_structure.png)
 
 ### **c_cpp_properties.json**
 
@@ -137,4 +143,9 @@ For more information, visit [this](https://go.microsoft.com/fwlink/?linkid=83038
 ## **Useful Keyboard Shortcuts**
 
 - **`Ctrl+Shift+B`** will execute the build task, if more than one is defined, VSCode will display a list of tasks, select one to execute.
-- **`F5`** will debug the current active binary. To select which executable to debug, navigate to the debug menu using `Crtl+Shift+D` and select it in the drop down menu. From there, you can also add more configurations for other binaries.
+
+![Build Tasks](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/vscode_build_tasks.png)
+
+- **`F5`** will debug the current active binary. To select which executable to debug, navigate to the debug menu and select it in the drop down menu. From there, you can also add more configurations for other binaries.
+
+![Debug List](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/vscode_debug_list.png)
