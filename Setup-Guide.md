@@ -25,8 +25,8 @@ docker build -t "svf" .</code></pre>
 </details>
 
 <details>
-<summary>(4) <a href="https://github.com/SVF-tools/SVF/wiki/Setup-and-Debug-Guide-(VScode)">VSCode</a></summary>
-Follow the above link to another documentation page.
+<summary>(4) Set up SVF in VSCode </summary> 
+Following <a href="https://github.com/SVF-tools/SVF/wiki/Set-up-the-Debugging-Environment-for-SVF-in-VSCode"> here</a> or <a href="https://github.com/SVF-tools/SVF/wiki/Setup-and-Debug-Guide-(VScode)">here</a>
 </details>
 
 <details>
