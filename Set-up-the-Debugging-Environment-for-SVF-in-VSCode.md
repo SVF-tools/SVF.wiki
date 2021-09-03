@@ -1,10 +1,23 @@
 ## **Contents**
-1. Install Pre-requisites
+1. Pre-requisites
 2. Create Files in `.vscode` Directory
 3. Run the configurations
 
 
-## **Step 1: Install Pre-requisites**
+## **Step 1: Pre-requisites**
+
+- **Note**: If running on Ubuntu 20.04, run
+```bash
+   sudo apt install libtinfo-dev
+```
+
+- Clone and build the SVF repository
+
+```bash
+    git clone https://github.com/SVF-tools/SVF.git
+    cd SVF
+    source ./build.sh debug
+```
 
 - Install the C/C++ extension for VSCode by navigating to the Extensions Marketplace on the left and search `C++`.
 
@@ -61,7 +74,8 @@ Copy the following into the `c_cpp_properties.json` file:
 
 **NOTE Before using this file:** This task assumes that the project is initially built by running
 ```bash
-    ./build.sh debug
+    cd SVF
+    source ./build.sh debug
 ```
 And as a result, the Debug-build directory is created. This command does not rebuild the project each time it is executed, rather only calls `make` to build the modified, un-cached changes, making the build process much quicker when testing and making slight modifications to the code whilst debugging.
 
