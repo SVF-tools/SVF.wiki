@@ -18,14 +18,15 @@ int main(int argc, char ** argv) {
                                 "Whole Program Points-to Analysis\n");
 
     SVFModule* svfModule = LLVMModuleSet::getLLVMModuleSet()->buildSVFModule(moduleNameVec);
+    svfModule->buildSymbolTableInfo();
+    
+    /// Build Program Assignment Graph (PAG)
+    PAGBuilder builder;
+    PAG *pag = builder.build(svfModule);
+    pag->dump("pag");
 
-    Andersen* ander = AndersenWaveDiff::createAndersenWaveDiff(svfModule);
-
-    /// Query aliases
-    /// aliasQuery(ander,value1,value2);
-
-    /// Print points-to information
-    /// printPts(ander, value1);
+    /// Create Andersen's pointer analysis
+    Andersen *ander = AndersenWaveDiff::createAndersenWaveDiff(pag);
 
     /// Program Assignment Graph (PAG)
     PAG* pag = ander->getPAG();
