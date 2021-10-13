@@ -5,7 +5,7 @@
 * Some operations are quickly disposed of (called property operations), for example, `x U x` immediately returns `x` without performing any real computations as we can simply compare identifiers to realise this.
 
 ### Usage
-The `pt-backing` determines whether to use explicitly represented points-to sets (`mutable`) or hash consed points-to sets (`persistent`). For example, `wpa -fspta -pt-backing=persistent`.
+The `ptd` determines whether to use explicitly represented points-to sets (`mutable`) or hash consed points-to sets (`persistent`). For example, `wpa -fspta -ptd=persistent`.
 
 ### Effect
 Andersen's and flow-sensitive analyses see a speed up. Andersen's sees the same memory usage (occasionally better, occasionally slight worse). Flow-sensitive analyses see improvement in memory usage.
