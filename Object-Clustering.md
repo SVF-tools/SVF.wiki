@@ -2,7 +2,7 @@ For staged analyses (currently only for flow-sensitive analysis), objects can be
 
 ### Status
 
-Unmerged; in progress.
+Yet unmerged; merging in progress. For now, code can be found at https://github.com/mbarbar/svf-public/tree/compact.
 
 ### Usage
 
