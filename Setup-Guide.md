@@ -5,7 +5,7 @@ We provide the following ways to build SVF from its source code:
 <details>
 <summary>(1) Build SVF using cmake (tested on both Ubuntu and MacOS)</summary>
 <pre>
-sudo apt install cmake gcc g++ libtinfo-dev libz-dev zip##(If running on Ubuntu 20.04)
+sudo apt install cmake gcc g++ libtinfo-dev libz-dev zip wget ##(If running on Ubuntu 20.04)
 <code>
 git clone https://github.com/SVF-tools/SVF.git</br>
 cd SVF</br>
