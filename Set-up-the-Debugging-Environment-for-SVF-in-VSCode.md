@@ -8,7 +8,7 @@
 
 - **Note**: If running on Ubuntu 20.04, run
 ```bash
-   sudo apt install cmake gcc g++ libtinfo-dev libz-dev zip
+   sudo apt install cmake gcc g++ libtinfo-dev libz-dev zip wget
 ```
 
 - Clone and build the SVF repository
