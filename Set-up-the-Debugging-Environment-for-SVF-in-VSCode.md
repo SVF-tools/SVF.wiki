@@ -19,7 +19,7 @@
     source ./build.sh debug
 ```
 
-- Install the C/C++ extension for VSCode by navigating to the Extensions Marketplace on the left and search `C++`.
+- Install the C/C++ extension for VSCode by navigating to the Extensions Marketplace on the left and searching `C++`.
 
 ![Extension](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/vscode_cpp_extension.png)
 
@@ -53,10 +53,10 @@ Copy the following into the `c_cpp_properties.json` file:
         "name": "Linux",
         "intelliSenseMode": "clang-x64",
         "includePath": [
-            "${workspaceFolder}/llvm-12.0.0.obj/include",
+            "${workspaceFolder}/llvm-13.0.0.obj/include",
             "${workspaceFolder}/include/"
         ],
-        "compilerPath": "${workspaceFolder}/llvm-12.0.0.obj/bin/clang",
+        "compilerPath": "${workspaceFolder}/llvm-13.0.0.obj/bin/clang",
         "cStandard": "c11",
         "cppStandard": "c++17",
         "browse": {
@@ -129,7 +129,7 @@ Copy the following json into the `launch.json` file:
             "cwd": "${workspaceFolder}/Debug-build/bin",
             "environment": [],
             "externalConsole": false,
-            "MIMode": "gdb",
+            "MIMode": "gdb",                 // change to lldb on mac
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",
@@ -143,12 +143,12 @@ Copy the following json into the `launch.json` file:
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/Debug-build/bin/wpa",
-            "args": ["example.bc"],
+            "args": ["-ander","example.bc"],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}/Debug-build/bin",
             "environment": [],
             "externalConsole": false,
-            "MIMode": "gdb",
+            "MIMode": "gdb",                    // change to lldb on mac
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",
