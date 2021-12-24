@@ -13,3 +13,5 @@ Andersen's and flow-sensitive analyses see a speed up. Andersen's sees the same 
 Aside from the occasional small regression in Andersen's memory usage, there appears to be no downside.
 
 Finally, garbage collection is not currently implemented (hence the lack of Andersen's memory usage improvement).
+
+For more options to improve flow-sensitive analysis performance specifically, see the page on [object clustering](https://github.com/SVF-tools/SVF/wiki/Object-Clustering) and the page on [versioned staged flow-sensitive analysis](https://github.com/SVF-tools/SVF/wiki/VSFS).
