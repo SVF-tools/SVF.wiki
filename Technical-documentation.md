@@ -1,4 +1,4 @@
-This documentation describes the detailed internal working of SVF including Memory Modeling, Pointer Analysis, and Value-Flow Construction based on its [design](https://github.com/svf-tools/SVF/wiki/SVF-Design#svf-design). You may also wish to refer to [this doxygen manual](http://www.cse.unsw.edu.au/~corg/svf/doxygen/) for more detailed implementations.
+This documentation describes the detailed internal working of SVF including Memory Modeling, Pointer Analysis, and Value-Flow Construction based on its [design](https://github.com/svf-tools/SVF/wiki/SVF-Design#svf-design). You may also wish to refer to [this doxygen manual](https://svf-tools.github.io/SVF-doxygen/html/) for more detailed implementations.
 
 ## 1. Memory Model
 SVF parses the LLVM bit code and creates its internal symbol table information for pointer analysis.
@@ -11,22 +11,22 @@ Every abstract memory object (**MemObj**), which is a global, stack, or heap obj
 ### 1.2 Program Assignment Graph (PAG)
 SVF transforms LLVM instructions into a graph representation, **PAG**. Each node (**PAGNode**) represents a pointer, and each edge (**PAGEdge**) represents a constraint between two pointers.
 
-#### 1.2.1 PAGNode
+#### 1.2.1 PAGNode (SVFVar)
 ![PAGNode](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/pagnode.png)
 
-There are two main kinds of PAGNode: **ValPN** represents a pointer and **ObjPN** represents an abstract object. **GepObjPN**, which is a subclass of ObjPN, represents a field of an aggregate object. **GepValPN**, which is a subclass of ValPN, represents an introduced dummy node to achieve field sensitivity when handling external library calls (e.g., memcpy, where pointers (LLVM Values) that point to the fields of an struct do not explicitly appear at an instruction). **RetNode** represents the unique return of a procedure. **VarargNode** denotes a variadic argument of a procedure.
+There are two main kinds of SVFVar: **ValVar (ValPN)** represents a pointer and **ObjVar (ObjPN)** represents an abstract object. **GepObjVar (GepObjPN)**, which is a subclass of ObjVar (ObjPN), represents a field of an aggregate object. **GepValVar (GepValPN)**, which is a subclass of ValVar (ValPN), represents an introduced dummy node to achieve field sensitivity when handling external library calls (e.g., memcpy, where pointers (LLVM Values) that point to the fields of an struct do not explicitly appear at an instruction). **RetPN** represents the unique return of a procedure. **VarArgPN** denotes a variadic argument of a procedure.
 
-#### 1.2.2 PAGEdge
+#### 1.2.2 PAGEdge (SVFStmt)
 ![PAGEdge](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/pagedge.png)
 
 We classify PAGEdge into the following categories:
-* AddrPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a memory allocation site (ValPN <-- ObjPN)
-* CopyPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a PHINode, CastInst or SelectInst (ValPN <-- ValPN)
-* StorePE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a StoreInst (ValPN <-- ValPN)
-* LoadPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a LoadInst (ValPN <-- ValPN)
-* GepPE &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   // at a GetElementPtrInst (ValPN <-- ValPN)
-* CallPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // from an actual to a formal parameter (ValPN <-- ValPN)
-* RetPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   // from a RetNode to a return value at a call site (ValPN <-- ValPN)
+* AddrStmt (AddrPE) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a memory allocation site (ValVar <-- ObjVar)
+* CopyStmt (CopyPE) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a PHINode, CastInst or SelectInst (ValVar <-- ValVar)
+* StoreStmt (StorePE) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // at a StoreInst (ValVar <-- ValVar)
+* LoadStmt (LoadPE) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // at a LoadInst (ValVar <-- ValVar)
+* GepStmt (GepPE) &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   // at a GetElementPtrInst (ValVar <-- ValVar)
+* CallPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // from an actual to a formal parameter (ValVar <-- ValVar)
+* RetPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   // from a RetNode to a return value at a call site (ValVar <-- ValVar)
 
 #### 1.2.3 PAGBuilder
 PAG is built using **PAGBuilder** by handling the following LLVM instructions and expressions:
@@ -81,12 +81,12 @@ A SVFG Node is one of the following:
 
 ![SVFGNode](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/svfgnode-cha.png)
 
-(1) A statement (A [PAGEdge](https://github.com/svf-tools/SVF/wiki/Technical-documentation#122-pagedge))
-* AddrPE
-* CopyPE
-* GepPE
-* LoadPE
-* StorePE
+(1) A statement (A [SVFStmt](https://github.com/svf-tools/SVF/wiki/Technical-documentation#122-pagedge))
+* AddrStmt
+* CopyStmt
+* GepStmt
+* LoadStmt
+* StoreStmt
 
 (2) A memory region definition
 * FormalIN &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // EntryCHI
