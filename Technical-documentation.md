@@ -28,8 +28,8 @@ We classify PAGEdge into the following categories:
 * CallPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  // from an actual to a formal parameter (ValVar <-- ValVar)
 * RetPE &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   // from a RetNode to a return value at a call site (ValVar <-- ValVar)
 
-#### 1.2.3 PAGBuilder
-PAG is built using **PAGBuilder** by handling the following LLVM instructions and expressions:
+#### 1.2.3 SVFIRBuilder or PAGBuilder
+SVFIR is built using **SVFIRBuilder** by handling the following LLVM instructions and expressions:
 * AllocaInst
 * PHINode
 * StoreInst
@@ -48,7 +48,7 @@ PAG is built using **PAGBuilder** by handling the following LLVM instructions an
 All the other instructions in LLVM are not handled, but they can also be translated into the basic edge types in PAG.
 
 ### 1.3 Constraint Graph
-A Constraint Graph (**ConstraintGraph**) is a copy of PAG for an inclusion-based pointer analysis. PAG serves as a basic graph to represent the whole program in all analyses of SVF and its edges are fixed. However, the edges of ConstraintGraph can be changed during constraint resolution.
+A Constraint Graph (**ConstraintGraph**) is a copy of PAG for inclusion-based pointer analysis. PAG serves as a basic graph to represent the whole program in all analyses of SVF and its edges are fixed. However, the edges of ConstraintGraph can be changed during constraint resolution.
 
 
 ## 2. Pointer Analysis
