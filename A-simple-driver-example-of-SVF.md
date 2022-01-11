@@ -4,11 +4,8 @@ We discuss the driver program in detail as follows:
 
 
 ```
-/*!
- * A driver program to obtain PointerAnalysis, PAG, CallGraph, ICFG and SVFG.
- */
-
-int main(int argc, char ** argv) {
+int main(int argc, char ** argv)
+{
 
     int arg_num = 0;
     char **arg_value = new char*[argc];
@@ -16,34 +13,57 @@ int main(int argc, char ** argv) {
     SVFUtil::processArguments(argc, argv, arg_num, arg_value, moduleNameVec);
     cl::ParseCommandLineOptions(arg_num, arg_value,
                                 "Whole Program Points-to Analysis\n");
+    
+    if (Options::WriteAnder == "ir_annotator")
+    {
+        LLVMModuleSet::getLLVMModuleSet()->preProcessBCs(moduleNameVec);
+    }
 
     SVFModule* svfModule = LLVMModuleSet::getLLVMModuleSet()->buildSVFModule(moduleNameVec);
     svfModule->buildSymbolTableInfo();
-    
-    /// Build Program Assignment Graph (PAG)
-    PAGBuilder builder;
-    PAG *pag = builder.build(svfModule);
-    pag->dump("pag");
+
+    /// Build Program Assignment Graph (SVFIR)
+    SVFIRBuilder builder;
+    SVFIR* pag = builder.build(svfModule);
 
     /// Create Andersen's pointer analysis
-    Andersen *ander = AndersenWaveDiff::createAndersenWaveDiff(pag);
+    Andersen* ander = AndersenWaveDiff::createAndersenWaveDiff(pag);
 
-    /// Program Assignment Graph (PAG)
-    PAG* pag = ander->getPAG();
+    /// Query aliases
+    /// aliasQuery(ander,value1,value2);
+
+    /// Print points-to information
+    /// printPts(ander, value1);
 
     /// Call Graph
-    PTACallGraph callgraph = ander->getPTACallGraph();
+    PTACallGraph* callgraph = ander->getPTACallGraph();
 
     /// ICFG
     ICFG* icfg = pag->getICFG();
 
+    /// Value-Flow Graph (VFG)
+    VFG* vfg = new VFG(callgraph);
+
     /// Sparse value-flow graph (SVFG)
-    SVFGBuilder svfBuilder;
-    SVFG* svfg = svfBuilder.buildFullSVFG(ander);
+    SVFGBuilder svfBuilder(true);
+    SVFG* svfg = svfBuilder.buildFullSVFGWithoutOPT(ander);
 
     /// Collect uses of an LLVM Value
-    /// collectUsesOnVFG(svfg, value);
+    /// traverseOnVFG(svfg, value);
 
+    /// Collect all successor nodes on ICFG
+    /// traverseOnICFG(icfg, value);
+
+    // clean up memory
+    delete vfg;
+    delete svfg;
+    AndersenWaveDiff::releaseAndersenWaveDiff();
+    SVFIR::releaseSVFIR();
+
+    LLVMModuleSet::getLLVMModuleSet()->dumpModulesToFile(".svf.bc");
+    SVF::LLVMModuleSet::releaseLLVMModuleSet();
+
+    llvm::llvm_shutdown();
     return 0;
 }
 
