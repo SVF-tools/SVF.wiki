@@ -17,7 +17,7 @@ docker login
 ## 3. Build a docker image containing a built SVF using this [Dockerfile](https://github.com/SVF-tools/SVF/blob/master/Dockerfile) 
 ```
 cp Dockerfile .
-docker build -t "svf" .
+docker build -t "svftools/svf" .
 ```
 
 Or download the image from Docker Hub (https://hub.docker.com/r/svftools/svf/). Note that this is an older version of SVF
@@ -28,7 +28,7 @@ docker pull svftools/svf
 
 ## 4. Import the image into Docker and start using SVF
 ```
-docker run -i -t svf /bin/bash
+docker run -i -t svftools/svf /bin/bash
 ```
 
 ## 5. Setup SVF in the Docker
