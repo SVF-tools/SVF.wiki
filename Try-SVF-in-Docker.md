@@ -20,9 +20,9 @@ cp Dockerfile .
 docker build -t "svf" .
 ```
 
-Or download the image from Docker Hub (https://hub.docker.com/r/rockysui/svf/). Note that this is an older version of SVF
+Or download the image from Docker Hub (https://hub.docker.com/r/svftools/svf/). Note that this is an older version of SVF
 ```
-docker pull rockysui/svf
+docker pull svftools/svf
 ```
 
 
