@@ -28,7 +28,7 @@ The following lines in CMakeLists.txt are the testcases for SVFG. [SVFG testcase
 The current implementation is failing on the crux-bc dc.bc file. ([Link to CI/CD failing test](https://github.com/SVF-tools/SVF/runs/4590983604?check_suite_focus=true)).
 
 ## To test locally using the Test-suite.
-1. Clone the Test-Suite into the root of SVF
+1. Clone the [Test-Suite](https://github.com/SVF-tools/Test-Suite) into the root of SVF
 2. Run `./build.sh debug`
 3. cd into `Debug-build`
 4. Run `ctest`
