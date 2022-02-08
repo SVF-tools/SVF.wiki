@@ -40,7 +40,7 @@ Follow the above link to another documentation page.
 <details>
 <summary>(6) Build SVF via Windows Linux Subsystem (WSL)</summary>
 <p>
-  Follow Microsoft's guide on <a href="https://docs.microsoft.com/en-us/windows/wsl/install-win10">how to install WSL</a>.<br/>
+  Follow Microsoft's guide on <a href="https://docs.microsoft.com/en-us/windows/wsl/install-win10">how to install WSL</a> or <a href="https://code.visualstudio.com/docs/cpp/config-wsl"> Installing C++ and WSL in VSCode</a> if you are using VSCode.<br/>
   Once WSL is installed, simply run the <code>wsl</code> command to enter wsl and use either (1) or (2) to build SVF.<br/>
   <i>This has been tested with Windows v10.0.18363 + Ubuntu 18.04 LTS</i>
 </p>
