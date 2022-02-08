@@ -6,7 +6,7 @@
 
 ## **Step 1: Pre-requisites**
 
-- **Note**: If running on Windows, you need to install WSL (Ubuntu subsystem) following step (6) of this [link](https://github.com/svf-tools/SVF/wiki/Setup-Guide#getting-started)
+- **Note**: If running on Windows, you need to install WSL (Ubuntu subsystem) following (6) of this [link](https://github.com/svf-tools/SVF/wiki/Setup-Guide#getting-started)
 
 - Install libs on your Ubuntu System.
 ```bash
