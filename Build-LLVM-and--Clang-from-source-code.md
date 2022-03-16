@@ -16,9 +16,9 @@ make -j8
 ```
 **4. Add paths for LLVM and Clang**  
 ```
-export LLVM_SRC=your_path_to_llvm-10.0.0.src
-export LLVM_OBJ=your_path_to_llvm-10.0.0.obj
-export LLVM_DIR=your_path_to_llvm-10.0.0.obj
+export LLVM_SRC=your_path_to_llvm-13.0.0.src
+export LLVM_OBJ=your_path_to_llvm-13.0.0.obj
+export LLVM_DIR=your_path_to_llvm-13.0.0.obj
 export PATH=$LLVM_DIR/bin:$PATH
 ```
 **5. [Build SVF](https://github.com/SVF-tools/SVF/wiki/Setup-Guide)**
