@@ -81,23 +81,23 @@ wpa -nander -dump-pag swap.ll
 
 The different kinds of PAG nodes are denoted by [Graphviz shapes](https://graphviz.org/doc/info/shapes.html). Here is the PAG node type hierarchy and the corresponding shapes:
 * PAGNode, the abstract base class
-  - [ValPN](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagnode), pointer value base class, shape=box
-    * GepValPN, getelementptr node, represents an offset from a base pointer, shape=hexagon
-    * DummyValPN, used for special nodes not associated with an LLVM value, shape=diamond
-  - [ObjPN](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagnode), base class of memory objects, shape=component
-    * GepObjPN, represents memory at an offset (a field or array element), shape=doubleoctagon
-    * FIObjPN, field-insensitive object, shape=box3d
-    * DummyObjPN, special memory, shape=tab
+  - [ValVar (ValPN)](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagnode), pointer value base class, shape=box
+    * GepValVar (GepValPN), getelementptr node, represents an offset from a base pointer, shape=hexagon
+    * DummyValVar (DummyValPN), used for special nodes not associated with an LLVM value, shape=diamond
+  - [ObjVar (ObjPN)](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagnode), base class of memory objects, shape=component
+    * GepObjVar (GepObjPN), represents memory at an offset (a field or array element), shape=doubleoctagon
+    * FIObjVar (FIObjPN), field-insensitive object, shape=box3d
+    * DummyObjVar (DummyObjPN), special memory, shape=tab
   - [RetPN](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagnode), for unified function return, shape=Mrecord (box with rounded corners)
   - [VarArgPN](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagnode), represents the variable parameters in a call, shape=octagon
 
 An edge between two nodes represents a constraint: 
-* a green edge for a memory allocation ([AddrPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
-* a blue edge for a store ([StorePE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
-* a red edge for a load ([LoadPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
-* a black edge for a copy ([CopyPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
-* a purple edge for a getelementptr ([GepPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
-* a grey edge for a comparison, binary, or unary operation ([CmpPE, BinaryOPPE, UnaryOPPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a green edge for a memory allocation ([AddrStmt (AddrPE)](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a blue edge for a store ([StoreStmt (StorePE)](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a red edge for a load ([LoadStmt (LoadPE)](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a black edge for a copy ([CopyStmt (CopyPE)](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a purple edge for a getelementptr ([GepStmt (GepPE)](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
+* a grey edge for a comparison, binary, or unary operation ([CmpStmt, BinaryOPStmt, UnaryOPStmt](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
 * a turquoise edge for a thread fork or join ([TDForkPE, TDJoinPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)), 
 * a dashed black edge for parameter passing ([CallPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)).   
 * a dotted black edge for a function return value ([CallPE](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pagedge)).   
@@ -439,14 +439,14 @@ An inter-procedural sparse value-flow graph ([SVFG](https://github.com/SVF-tools
 
 A SVFG Node can be 
 
-(1) a statement ([PAGEdge](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#122-pagedge)), 
+(1) a statement ([SVFStmt](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#122-pagedge)), 
 
 (2) a parameter or 
 
 (3) a memory region (a set of abstract objects)
 
 
-A green rectangle stands for an address PAG edge (AddrPE), a red rectangle stands for a load PAG edge (LoadPE), and a blue rectangle stands for a store PAG edge (StorePE).
+A green rectangle stands for an address PAG edge (AddrStmt), a red rectangle stands for a load PAG edge (LoadStmt), and a blue rectangle stands for a store PAG edge (StoreStmt).
 
 A yellow rectangle represents a parameter (e.g., SVFG NodeID 14, which is an actual parameter corresponding to "a" PAG NodeID 21) or a memory region at the entry/exit of a function, a callsite or a load/store.
 For example, SVFG NodeID 27 represents the memory object PAG NodeID 24 that is indirectly read inside the callee function "swap" via the callsite ID 1.
