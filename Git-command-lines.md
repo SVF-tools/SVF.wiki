@@ -83,7 +83,7 @@ git push origin --delete <branch_name>
 ```
 git rebase -i commitId
 ```
-For example, there are two commits `154a03f6` and `ac9c1fd4` before a commit `e06b526` (git rebase -i e06b526).
+For example, there are two commits `154a03f6` and `ac9c1fd4` after a commit `e06b526` (git rebase -i e06b526).
 You will need to change the following two `pick` to be `s`, so that the two commits are merged to `e06b526`
 ```
 pick e06b526 dyn lib 18.04 ubuntu
