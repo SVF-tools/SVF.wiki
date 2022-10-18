@@ -78,3 +78,25 @@ git branch -d branch_name
 ```
 git push origin --delete <branch_name>
 ```
+
+## 13. Git Rebase to a certain commit
+```
+git rebase -i commitId
+```
+For example, there are two commits `154a03f6` and `ac9c1fd4` before a commit `e06b526` (git rebase -i e06b526).
+You will need to change the following two `pick` to be `s`, so that the two commits are merged to `e06b526`
+```
+pick e06b526 dyn lib 18.04 ubuntu
+pick 154a03f6 update bc files
+pick ac9c1fd4 Update build.sh
+```
+```
+pick e06b526 dyn lib 18.04 ubuntu
+s 154a03f6 update bc files
+s ac9c1fd4 Update build.sh
+```
+Finally, you will need to force git push
+```
+git push -f
+```
+
