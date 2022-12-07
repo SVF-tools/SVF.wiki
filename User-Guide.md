@@ -52,12 +52,12 @@ wpa -ander -dump-pag example.bc
 
 Dump Constraint Graph
 ```
-wpa -ander -dump-consG example.bc 
+wpa -ander -dump-constraint-graph example.bc 
 ```
 
 Dump Value-Flow Graph 
 ```
-wpa -ander -svfg -dump-svfg example.bc 
+wpa -ander -svfg -dump-vfg example.bc 
 ```
 
 Dump Memory SSA
@@ -361,7 +361,7 @@ IndEdgeSolved       0
 ````````````
 
 
-##Print Points-to Results
+## Print Points-to Results
 ```
 wpa -ander -print-pts example.bc
 ```
