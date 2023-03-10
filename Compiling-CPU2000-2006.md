@@ -51,7 +51,7 @@ runspec  --action=run --config=cpu2006-flto --tune=base --size=test --iterations
 
 1.3 How to Use WLLVM to Build CPU2017
 =====================
-1) Install [WLLVM](https://github.com/travitch/whole-program-llvm) and make sure it works as expected.
+1) Install [WLLVM](https://github.com/travitch/whole-program-llvm) and make sure it works as expected
 2) Put [cpu2017-wllvm.cfg](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/cpu2017-wllvm.cfg) file into folder $CPU2017_HOME/config
 
 3) Generate bc files for the 32 C/C++ programs (excluding the other 15 Fortran programs) in CPU2017 
