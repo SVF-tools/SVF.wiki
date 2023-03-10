@@ -48,3 +48,19 @@ cd $CPU2000_HOME
 rm -rf benchspec/CPU2006/*/exe/
 runspec  --action=run --config=cpu2006-flto --tune=base --size=test --iterations=1 --noreportable all
 ```
+
+1.3 How to Use WLLVM to Build CPU2017
+=====================
+1) Install [WLLVM](https://github.com/travitch/whole-program-llvm) and make sure it works as expected.
+2) Put [cpu2017-wllvm.cfg](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/cpu2017-wllvm.cfg) file into folder $CPU2017_HOME/config
+
+3) Generate bc files for the 32 C/C++ programs (excluding the other 15 Fortran programs) in CPU2017 
+```
+cd $CPU2017_HOME
+. ./shrc
+runcpu --action=clean --config=cpu2017-wllvm all
+rm -rf benchspec/CPU/*/exe/
+rm -rf benchspec/CPU/*/build/
+rm -rf benchspec/CPU/*/run/
+runcpu --action=build --tune=base --config=cpu2017-wllvm 500 502 505 508 510 511 519 520 523 525 526 531 538 541 544 557 600 602 605 619 620 623 625 631 638 641 644 657 996 997 998 999
+```
