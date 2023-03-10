@@ -54,7 +54,9 @@ runspec  --action=run --config=cpu2006-flto --tune=base --size=test --iterations
 1) Install [WLLVM](https://github.com/travitch/whole-program-llvm) and make sure it works as expected
 2) Put [cpu2017-wllvm.cfg](https://github.com/SVF-tools/SVF-doxygen/blob/master/wiki/cpu2017-wllvm.cfg) file into folder $CPU2017_HOME/config
 
-3) Generate bc files for the 32 C/C++ programs (excluding the other 15 Fortran programs) in CPU2017 
+3) Generate bc files for the 32 C/C++ programs (excluding the other 15 Fortran programs) in CPU2017.
+
+There are 43 or 47 benchmarks in CPU2017 (depending on whether we include 996 997 998 and 999).
 ```
 cd $CPU2017_HOME
 . ./shrc
