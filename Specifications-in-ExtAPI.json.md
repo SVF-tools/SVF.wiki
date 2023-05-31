@@ -1,5 +1,5 @@
 # Overview
-The specification language of external functions is based on the JSON format. Every external function defined by the Specification Language is an object that represents the specification rules, which reflect the side-effect of this external function. 
+The specification language of external functions is based on the JSON format. Every external function defined by the Specification Language is an object that represents the specification rules, which reflect the side-effect of this external function. The specifications of external functions are saved in [ExtAPI.json](https://github.com/SVF-tools/SVF/blob/master/svf/include/Util/ExtAPI.json).
 
 # Structure
 These Specification Language objects for functions contain four parts:
