@@ -1,9 +1,7 @@
-# Specifications in ExtAPI.json
-
-## Overview
+# Overview
 The specification language of external functions is based on the JSON format. Every external function defined by the Specification Language is an object that represents the specification rules, which reflect the side-effect of this external function. 
 
-## Structure
+# Structure
 These Specification Language objects for functions contain four parts:
 
 1. The signature of the function (`Mandatory`)
@@ -66,7 +64,7 @@ These Specification Language objects for functions contain four parts:
        - `user-defined variables`: Such as `x` and `y`, when encountering a user-defined variable, SVFIR creates an SVFInstruction for this variable and performs subsequent operations.
 
  
-## Examples
+# Examples
 
    Below, examples are provided for each operator to help better understand the specification language.
    
