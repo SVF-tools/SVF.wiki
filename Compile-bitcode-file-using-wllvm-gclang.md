@@ -33,7 +33,7 @@ Finally, run `wllvm-sanity-checker` to confirm the enviroment.
 When compiling a source code, we need to set `CC=gclang` or `CXX=gclang++`. For example, `CC=gclang make`
 For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
-## 4. RIOT example
+## 4. RIOT example https://github.com/RIOT-OS/RIOT
 
 `git clone https://github.com/RIOT-OS/RIOT`
 
@@ -48,7 +48,7 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 `llvm-dis default.elf.bc` if readable ll is needed.
 
 
-## 5. mp4v2 example version v2.1.3
+## 5. mp4v2 example version v2.1.3 https://github.com/enzo1982/mp4v2/
 
 `wget https://github.com/enzo1982/mp4v2/archive/refs/tags/v2.1.3.tar.gz`
 
@@ -64,7 +64,7 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
 `extract-bc mp4art && extract-bc mp4extract && extract-bc mp4file && extract-bc mp4subtitle && extract-bc mp4track`
 
-## 6. tmux version 3.3a
+## 6. tmux version 3.3a https://github.com/tmux/tmux
 
 `wget https://github.com/tmux/tmux/archive/refs/tags/3.3a.tar.gz`
 
@@ -78,7 +78,7 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
 `make -j12`
 
-## 7. NanoMQ version 0.16.5
+## 7. NanoMQ version 0.16.5 https://github.com/emqx/nanomq
 
 `wget https://github.com/emqx/nanomq/archive/refs/tags/0.17.2.tar.gz`
 
@@ -106,7 +106,7 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
 `extract-bc nanomq_cli/nanomq_cli`
 
-## 8. redis version 7.0.11
+## 8. redis version 7.0.11 https://github.com/redis/redis/
 
 `wget https://github.com/redis/redis/archive/refs/tags/7.0.11.tar.gz`
 
@@ -120,7 +120,7 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
 `cd src && extract-bc redis-cli`
 
-## 7. darknet
+## 7. darknet https://github.com/pjreddie/darknet
 
 `git clone https://github.com/pjreddie/darknet.git`
 
@@ -132,7 +132,7 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
 `extract-bc darknet`
 
-## 8. teeworlds 0.7.5
+## 8. teeworlds 0.7.5 https://teeworlds.com/
 
 `wget https://github.com/teeworlds/teeworlds/releases/download/0.7.5/teeworlds-0.7.5-src.tar.gz`
 
@@ -144,7 +144,7 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
 `extract-bc teeworlds`
 
-## 9. yajl 2.1.0
+## 9. yajl 2.1.0 https://github.com/lloyd/yajl
 
 `wget https://github.com/lloyd/yajl/archive/refs/tags/2.1.0.tar.gz`
 
