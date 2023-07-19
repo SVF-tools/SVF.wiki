@@ -120,7 +120,7 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
 `cd src && extract-bc redis-cli`
 
-## 7. darknet https://github.com/pjreddie/darknet
+## 9. darknet https://github.com/pjreddie/darknet
 
 `git clone https://github.com/pjreddie/darknet.git`
 
@@ -132,7 +132,7 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
 `extract-bc darknet`
 
-## 8. teeworlds 0.7.5 https://teeworlds.com/
+## 10. teeworlds 0.7.5 https://teeworlds.com/
 
 `wget https://github.com/teeworlds/teeworlds/releases/download/0.7.5/teeworlds-0.7.5-src.tar.gz`
 
@@ -144,7 +144,7 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
 `extract-bc teeworlds`
 
-## 9. yajl 2.1.0 https://github.com/lloyd/yajl
+## 11. yajl 2.1.0 https://github.com/lloyd/yajl
 
 `wget https://github.com/lloyd/yajl/archive/refs/tags/2.1.0.tar.gz`
 
