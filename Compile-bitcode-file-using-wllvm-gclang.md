@@ -78,7 +78,7 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
 `make -j12`
 
-## 7. NanoMQ version 0.16.5 https://github.com/emqx/nanomq
+## 7. NanoMQ version 0.17.2 https://github.com/emqx/nanomq
 
 `wget https://github.com/emqx/nanomq/archive/refs/tags/0.17.2.tar.gz`
 
