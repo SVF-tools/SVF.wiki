@@ -140,6 +140,8 @@ For wllvm, change to `CC=wllvm` or `CXX=wllvm++`
 
 `mkdir teeworlds-0.7.5-src/build && cd teeworlds-0.7.5-src/build`
 
+`CC="wllvm -O0 -Xclang -disable-O0-optnone -g -save-temps=obj -fno-discard-value-names -w" CXX="wllvm++ -O0 -Xclang -disable-O0-optnone -g -save-temps=obj -fno-discard-value-names -w" cmake ../`
+
 `make -j12`
 
 `extract-bc teeworlds`
