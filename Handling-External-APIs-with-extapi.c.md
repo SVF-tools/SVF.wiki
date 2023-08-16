@@ -1,3 +1,5 @@
+Prior to SVF version 2.7, the handling of External API was using [ExtAPI.json](https://github.com/SVF-tools/SVF/wiki/Specifications-in-ExtAPI.json).
+
 ## Background
 In C/C++, external APIs refer to a set of functions provided by a library or framework. These functions enable your program to interact with and utilize the functionality offered by that external entity. However, when C/C++ programs are compiled into LLVM IR, these external APIs are often only declared rather than defined. This poses challenges for static analyzers.
 
