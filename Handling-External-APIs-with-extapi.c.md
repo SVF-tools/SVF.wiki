@@ -1,17 +1,17 @@
-Prior to SVF version 2.7, the handling of External API was using [ExtAPI.json](https://github.com/SVF-tools/SVF/wiki/Specifications-in-ExtAPI.json).
-
 ## Background
 In C/C++, external APIs refer to a set of functions provided by a library or framework. These functions enable your program to interact with and utilize the functionality offered by that external entity. However, when C/C++ programs are compiled into LLVM IR, these external APIs are often only declared rather than defined. This poses challenges for static analyzers.
 
-To address the undefined external APIs, SVF introduces an "extapi.c" file that contains implementations of these external API functions. When SVF encounters external APIs during its analysis, it extracts the corresponding function bodies from the "extapi.c" file . Simultaneously, SVF allows users the flexibility to define their own function bodies for external APIs, tailored to specific requirements or scenarios. 
+To address the undefined external APIs, SVF introduces an "`extapi.c`" file that contains implementations of these external API functions. When SVF encounters external APIs during its analysis, it extracts the corresponding function bodies from the `extapi.c` file . Simultaneously, SVF allows users the flexibility to define their own function bodies for external APIs, tailored to specific requirements or scenarios. 
 
-The functions in "extapi.c" are divided into two categories: 
+The functions in `extapi.c` are divided into two categories: 
+```
 1. the functionality is implemented by the function body, 
 2. the functionality is implemented by SVF.
+```
 
 ## The functionality is implemented by the function body
 
-The function implementations in extapi.c are intended for use when constructing the Program Assignment Graph (PAG) in SVF. For example,
+The function implementations in extapi.c are intended for use when constructing the `Program Assignment Graph (PAG)` in SVF. For example,
 ```
 char *asctime_r(const void *tm, char *buf)
 {
@@ -22,7 +22,7 @@ After the execution of `asctime_r()`, the pointer to the parameter `buf` is retu
 
 ## The functionality is implemented by SVF.
 
-Intuitively, the functionality of external APIs should all be implemented within their function bodies. However, for certain specific external functions, specialized logical processing by SVF is necessary. Take the `malloc()` function for instance. It allocates an object to its return value, and achieving this functionality through conventional code methods might not be feasible. As a result, we introduce an annotation to the `malloc()` function: 
+Intuitively, the functionality of functions in extapi.c (`extapi module`) should all be implemented within their function bodies. However, for certain specific external functions, specialized logical processing by SVF is necessary. Take the `malloc()` function for instance. It allocates an object to its return value, and achieving this functionality through conventional code methods might not be feasible. As a result, we introduce an `annotation` to the `malloc()` function: 
 ```
 __attribute__((annotate("ALLOC_RET")))
 void *malloc(unsigned long size)
@@ -32,10 +32,7 @@ void *malloc(unsigned long size)
 ```
 When SVF encounters the malloc() function, it allocates an object to the return value of `malloc()` based on the `ALLOC_RET` annotation.
 
-### Annotation Explanation
-
-Functions with `__attribute__((annotate("XXX")))` will be handle by SVF specifcially.
-Their logical behaviours can't be described by C/C++ language. For example, "`malloc()`" functionality is to alloc an object to it's return value.
+### Annotations Explanation
 
     The description of methodProperties is as follows:
 
@@ -48,14 +45,110 @@ Their logical behaviours can't be described by C/C++ language. For example, "`ma
         MEMCPY,       // memset() operations
         OVERWRITE,    // svf function overwrite app function
 
+`__attribute__((annotate("SVF")))`：All functions that require specialized processing by SVF (with empty function bodies). For example,
+```
+__attribute__((annotate("ALLOC_RET")))
+__attribute__((annotate("SVF")))
+void *malloc(unsigned long size)
+{
+    return NULL;
+}
+
+__attribute__((annotate("ALLOC_ARG0")))
+__attribute__((annotate("SVF")))
+int db_create(void **dbp, void *dbenv, unsigned int flags)
+{
+    return 0;
+}
+```
+
+`__attribute__((annotate("ALLOC_RET")))`：The function's side-effect is allocating an object to its return value. For example,
+```
+__attribute__((annotate("ALLOC_RET")))
+__attribute__((annotate("SVF")))
+void *malloc(unsigned long size)
+{
+    return NULL;
+}
+```
+
+`__attribute__((annotate("ALLOC_ARGi")))`：The function's side-effect is allocating an object to its `i`-th parameter. For example,
+```
+__attribute__((annotate("ALLOC_ARG0")))
+__attribute__((annotate("SVF")))
+int db_create(void **dbp, void *dbenv, unsigned int flags)
+{
+    return 0;
+}
+```
+
+`__attribute__((annotate("REALLOC_RET")))`：The function's side-effect is reallocating an object to its return value. For example,
+```
+__attribute__((annotate("REALLOC_RET")))
+__attribute__((annotate("SVF")))
+char *getcwd(char *buf, unsigned long size)
+{
+    return NULL;
+}
+```
+
+`__attribute__((annotate("STATIC")))`：Allocating an object to its return value if this function is a static global function. For example,
+```
+__attribute__((annotate("ALLOC_RET")))
+__attribute__((annotate("SVF")))
+__attribute__((annotate("STATIC")))
+char *asctime(const void *timeptr)
+{
+    return NULL;
+}
+```
+
+`__attribute__((annotate("MEMCPY")))`：The side-effect of this function is similar to function `void *memcpy(void *dest, const void *src, size_t n)`. For example,
+```
+__attribute__((annotate("MEMCPY")))
+__attribute__((annotate("SVF")))
+void *memmove(void *str1, const void *str2, unsigned long n)
+{
+    return NULL;
+}
+```
+
+`__attribute__((annotate("MEMSET")))`：The side-effect of this function is similar to function `void *memset(void *str, int c, size_t n)`. For example,
+```
+__attribute__((annotate("MEMSET")))
+__attribute__((annotate("SVF")))
+void llvm_memset_p0i8_i64(char* dst, char elem, int sz, int flag)
+{
+}
+```
+
+`__attribute__((annotate("OVERWRITE")))`：If you intend to use a new function definition in extapi.c to overwrite the function definition (with the same function name) in the application. For example,
+```
+__attribute__((annotate("SVF")))
+__attribute__((annotate("OVERWRITE")))
+void foo(char* arg)
+{
+    ...
+    ...
+}
+```
+
 ### Function declaration and Function definition mapping relationship in SVF
 
-Due to the introduction of "extapi.c", SVF analysis will involve two modules (assuming the user has only one file to analyze): the "extapi" module and the "app" module. The corresponding "declaration" and "definition" are abbreviated as:
+Due to the introduction of `extapi.c`, SVF analysis will involve two modules (assuming the user has only one file to analyze): the `extapi module` and the `app module`. The existence of extapi.c is to map `function declarations` from the `app module` to the `function declarations` in the `extapi module`, enabling SVF to accurately handle the side-effects of functions in the `app module` that **only have declarations**. 
+
+To ensure the accurate mapping between function `declarations` and `definitions` in the `extapi module` and the `app module`, SVF maintains two maps: [`FunDeclToDefMap`](https://github.com/SVF-tools/SVF/blob/master/svf-llvm/include/SVF-LLVM/LLVMModule.h#L74-L75) and [`FunDefToDeclsMap`](https://github.com/SVF-tools/SVF/blob/master/svf-llvm/include/SVF-LLVM/LLVMModule.h#L76-L77).
+```
+FunDeclToDefMap : Function declaration --> Function definition;
+FunDefToDeclsMap: Function definition --> Function declarations;
+```
+
+The `declaration` and `definition` are abbreviated as:
 ```
 extapi moudle: ExtDecl, ExtDef;
 app module:    APPDecl, APPDef;
 ```
-The mapping table of function declarations and definitions in the "extapi" module and the "app" module is as follows:
+The mapping table of function `declaration` and `definition` in the `extapi module` and the `app module` is as follows:
                                        
     | ------- | ----------------- | --------------- | ----------------- | ----------- |
     |         |      AppDef       |     AppDecl     |      ExtDef       |   ExtDecl   |
@@ -69,87 +162,103 @@ The mapping table of function declarations and definitions in the "extapi" modul
     | ExtDecl | FunDeclToDefMap   |        X        |        X          | ExtFuncsVec |
     | ------- | ----------------- | --------------- | ----------------- | ----------- |
 
-Most of the decl->def and def->decl relationships in this table are clear. Below, we give explanations for three relationships that can be easily confused.
+The mapping code is located in `buildFunToFunMap()` function within  [`LLVMModule.cpp`](https://github.com/SVF-tools/SVF/blob/master/svf-llvm/lib/LLVMModule.cpp) file  .
 
-#### AppDef -> ExtDef (overwrite)
-When a user wants to use functions in extapi.c to overwrite the functions defined in the app code, two relationships, "AppDef -> ExtDef" and "ExtDef -> AppDef" are used.
-Use Ext function definition to override the App function definition (Ext function with "__attribute__((annotate("OVERWRITE")))" in extapi.c).
-The app function definition will be changed to an app function declaration.
-Then, put the app function declaration and its corresponding Ext function definition into FunDeclToDefMap/FunDefToDeclsMap.
+Once the accurate mapping between Function declarations and definitions is obtained, SVF will proceed to remove `functions` and `annotations` from the `extapi module` that are not used in the `app module`, based on the functions utilized in the `FunDefToDeclsMap`. In other words, `extapi definitions` in the `extapi module` that lack corresponding `app declarations`   will be removed.
 
-For example,
-App function: 
+Most of the `decl->def` and `def->decl` relationships in this table are clear. Below, we give explanations for two situations that can be easily confused.
+
+#### 1. Using self-defined function definitions in extapi module to overwrite the function definition in the app module.
+When a user wants to use their defined functions (with `"__attribute__((annotate("OVERWRITE"))`) in `extapi module` to overwrite the functions defined in the `app module`, The `app function definition (AppDef)` will be changed to an `app function declaration (AppDecl)`.
+Subsequently, place `app function declaration(AppDecl)` and `extapi function definition(ExtDef)` into the `FunDeclToDefMap` and `FunDefToDeclsMap` respectively.
+
+That is, two relationships 
 ```
-char* foo(char *a, char *b)
-{
-   return a;
-}
+AppDef -> ExtDef
+ExtDef -> AppDef
 ```
-Ext function: 
+
+in above Table become 
 ```
-__attribute__((annotate("OVERWRITE")))
-char* foo(char *a, char *b)
-{
-   return b;
-}
+AppDecl -> ExtDef
+ExtDef -> AppDecl
+```
+during actual execution.
+
+The following is a simple example to facilitate understanding:
+
+app function: 
+```
+AppDef: char* foo(char *a, char *b)
+        {
+           return a;
+        }
+```
+extapi self-defined function: 
+```
+ExtDef: __attribute__((annotate("OVERWRITE")))
+        char* foo(char *a, char *b)
+        {
+           return b;
+        }
 ```
             
-When SVF handles the `foo()` function in the App module, 
+When SVF handles the `foo()` function in the `App module`, 
 the definition of 
 ```
-char* foo(char *a, char *b)
-{
-   return a;
-}
+AppDef: char* foo(char *a, char *b)
+        {
+           return a;
+        }
 ```
 will be changed to a declaration
 ```
-foo: char* foo(char *a, char *b);
+AppDecl: char* foo(char *a, char *b);
 ```
 Then, 
 ```
-foo: char* foo(char *a, char *b); 
+AppDecl: char* foo(char *a, char *b);
 ```
 and
 ```
-__attribute__((annotate("OVERWRITE")))
-char* foo(char *a, char *b){return b;}
+ExtDef: __attribute__((annotate("OVERWRITE")))
+        char* foo(char *a, char *b)
+        {
+           return b;
+        }
 ```
-will be put into FunDeclToDefMap
-#### ExtDef -> AppDef (overwrite): 
+will be put into 
 ```
-char* foo(char *a, char *b)
-{
-   return b;
-} 
+FunDeclToDefMap: {key: AppDecl, value: ExtDef}
 ```
 and
 ```
-char* foo(char *a, char *b);
+FunDefToDeclsMap: {key: ExtDef, value: AppDecl}
 ```
-are put into FunDefToDeclsMap;
 
-#### ExtDecl -> ExtDecl:
-In principle, all functions in extapi.c have bodies (definitions), but some functions (those starting with "`sse_`") 
-have only function declarations without definitions. ExtFuncsVec is used to record function declarations starting with "`sse_`" that are used.
-    
+#### 2. Keeping function declarations in exapi module
+
+In principle, all functions in extapi.c have bodies (definitions), but some functions have `only function declarations` without `definitions` for special treatment. Usually, functions with `only declarations` in the `extapi module` may require modifications to the SVF code for processing. If the user does not have such a requirement, this section can be skipped.
+`ExtFuncsVec` vector is used to record these specialized function declarations(`ExtDecl -> ExtDecl` relationship outlined in the above table). 
+
 For example, 
-App function: 
-```
-void foo()
-{
-   call memcpy();
-}
-```
-Ext function: 
-```
-declare sse_check_overflow();
 
-void* memcpy()
-{
-   sse_check_overflow();
-}
+app function: 
 ```
-`sse_check_overflow()` used in the Ext function but not in the App function.
-`sse_check_overflow` should be kept in ExtFuncsVec.
+AppDef:  void foo()
+         {
+             call memcpy();
+          }
+```
+extapi function: 
+```
+ExtDecl: declare sse_check_overflow();
+
+ExtDef:  void* memcpy()
+         {
+             sse_check_overflow();
+         }
+```
+`sse_check_overflow()` used in the extapi function but not in the app function and it will be handled in SVF code. Then,
+`sse_check_overflow` is kept in `ExtFuncsVec` for special handling.
 
