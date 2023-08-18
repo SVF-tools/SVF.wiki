@@ -218,9 +218,7 @@ AppDecl: char* foo(char *a, char *b);
 Then, 
 ```
 AppDecl: char* foo(char *a, char *b);
-```
-and
-```
+
 ExtDef: __attribute__((annotate("OVERWRITE")))
         char* foo(char *a, char *b)
         {
@@ -230,15 +228,12 @@ ExtDef: __attribute__((annotate("OVERWRITE")))
 will be put into 
 ```
 FunDeclToDefMap: {key: AppDecl, value: ExtDef}
-```
-and
-```
 FunDefToDeclsMap: {key: ExtDef, value: AppDecl}
 ```
 
 #### 2. Keeping function declarations in exapi module
 
-In principle, all functions in extapi.c have bodies (definitions), but some functions have `only function declarations` without `definitions` for special treatment. Usually, functions with `only declarations` in the `extapi module` may require modifications to the SVF code for processing. If the user does not have such a requirement, this section can be skipped.
+In principle, all functions in extapi.c have bodies (definitions), but some functions have `only function declarations` without `definitions` for SVF special treatment and may require modifications to the SVF code for processing. Currently, functions with declarations in extapi.c are only used by certain modules of SVF (e.g., `SSE` (`SVF Symbolic Execution`) module). If the user does not have such a requirement, this section can be skipped.
 `ExtFuncsVec` vector is used to record these specialized function declarations(`ExtDecl -> ExtDecl` relationship outlined in the above table). 
 
 For example, 
