@@ -36,7 +36,6 @@ When SVF encounters the malloc() function, it allocates an object to the return 
 
     The description of methodProperties is as follows:
 
-        SVF,          // inform SVF that this function is managed by SVF and should not use its body.
         ALLOC_RET,    // returns a ptr to a newly allocated object
         ALLOC_ARGi    // stores a pointer to an allocated object in *argi
         REALLOC_RET,  // returns a ptr to another allocated object
@@ -45,27 +44,10 @@ When SVF encounters the malloc() function, it allocates an object to the return 
         MEMCPY,       // memset() operations
         OVERWRITE,    // svf function overwrite app function
 
-`__attribute__((annotate("SVF")))`：All functions that require specialized processing by SVF (with empty function bodies). For example,
-```
-__attribute__((annotate("ALLOC_RET")))
-__attribute__((annotate("SVF")))
-void *malloc(unsigned long size)
-{
-    return NULL;
-}
-
-__attribute__((annotate("ALLOC_ARG0")))
-__attribute__((annotate("SVF")))
-int db_create(void **dbp, void *dbenv, unsigned int flags)
-{
-    return 0;
-}
-```
 
 `__attribute__((annotate("ALLOC_RET")))`：The function's side-effect is allocating an object to its return value. For example,
 ```
 __attribute__((annotate("ALLOC_RET")))
-__attribute__((annotate("SVF")))
 void *malloc(unsigned long size)
 {
     return NULL;
@@ -75,7 +57,6 @@ void *malloc(unsigned long size)
 `__attribute__((annotate("ALLOC_ARGi")))`：The function's side-effect is allocating an object to its `i`-th parameter. For example,
 ```
 __attribute__((annotate("ALLOC_ARG0")))
-__attribute__((annotate("SVF")))
 int db_create(void **dbp, void *dbenv, unsigned int flags)
 {
     return 0;
@@ -85,7 +66,6 @@ int db_create(void **dbp, void *dbenv, unsigned int flags)
 `__attribute__((annotate("REALLOC_RET")))`：The function's side-effect is reallocating an object to its return value. For example,
 ```
 __attribute__((annotate("REALLOC_RET")))
-__attribute__((annotate("SVF")))
 char *getcwd(char *buf, unsigned long size)
 {
     return NULL;
@@ -95,7 +75,6 @@ char *getcwd(char *buf, unsigned long size)
 `__attribute__((annotate("STATIC")))`：Allocating an object to its return value if this function is a static global function. For example,
 ```
 __attribute__((annotate("ALLOC_RET")))
-__attribute__((annotate("SVF")))
 __attribute__((annotate("STATIC")))
 char *asctime(const void *timeptr)
 {
@@ -106,7 +85,6 @@ char *asctime(const void *timeptr)
 `__attribute__((annotate("MEMCPY")))`：The side-effect of this function is similar to function `void *memcpy(void *dest, const void *src, size_t n)`. For example,
 ```
 __attribute__((annotate("MEMCPY")))
-__attribute__((annotate("SVF")))
 void *memmove(void *str1, const void *str2, unsigned long n)
 {
     return NULL;
@@ -116,7 +94,6 @@ void *memmove(void *str1, const void *str2, unsigned long n)
 `__attribute__((annotate("MEMSET")))`：The side-effect of this function is similar to function `void *memset(void *str, int c, size_t n)`. For example,
 ```
 __attribute__((annotate("MEMSET")))
-__attribute__((annotate("SVF")))
 void llvm_memset_p0i8_i64(char* dst, char elem, int sz, int flag)
 {
 }
@@ -124,7 +101,6 @@ void llvm_memset_p0i8_i64(char* dst, char elem, int sz, int flag)
 
 `__attribute__((annotate("OVERWRITE")))`：If you intend to use a new function definition in extapi.c to overwrite the function definition (with the same function name) in the application. For example,
 ```
-__attribute__((annotate("SVF")))
 __attribute__((annotate("OVERWRITE")))
 void foo(char* arg)
 {
