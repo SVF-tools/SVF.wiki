@@ -20,7 +20,7 @@ char *asctime_r(const void *tm, char *buf)
 ```
 After the execution of `asctime_r()`, the pointer to the parameter `buf` is returned to the user's end through the `return value`. The above approach captures the side-effects of `asctime_r()`. This eliminates the need to write the complete `asctime_r()` code.
 
-## The functionality is implemented by SVF.
+## The functionality is implemented by SVF
 
 Intuitively, the functionality of functions in extapi.c (`extapi module`) should all be implemented within their function bodies. However, for certain specific external functions, specialized logical processing by SVF is necessary. Take the `malloc()` function for instance. It allocates an object to its return value, and achieving this functionality through conventional code methods might not be feasible. As a result, we introduce an `annotation` to the `malloc()` function: 
 ```
@@ -207,7 +207,7 @@ FunDeclToDefMap: {key: AppDecl, value: ExtDef}
 FunDefToDeclsMap: {key: ExtDef, value: AppDecl}
 ```
 
-#### 2. Keeping function declarations in exapi module
+#### 2. Keeping function declarations in extapi module
 
 In principle, all functions in extapi.c have bodies (definitions), but some functions have `only function declarations` without `definitions` for SVF special treatment and may require modifications to the SVF code for processing. Currently, functions with declarations in extapi.c are only used by certain modules of SVF (e.g., `SSE` (`SVF Symbolic Execution`) module). If the user does not have such a requirement, this section can be skipped.
 `ExtFuncsVec` vector is used to record these specialized function declarations(`ExtDecl -> ExtDecl` relationship outlined in the above table). 
@@ -233,3 +233,18 @@ ExtDef:  void* memcpy()
 `sse_check_overflow()` used in the extapi function but not in the app function and it will be handled in SVF code. Then,
 `sse_check_overflow` is kept in `ExtFuncsVec` for special handling.
 
+#### 3. Introducing `svf__main` to support command line input
+
+Since there are some main functions that need to accept command line parameters, pass them to `int argc` and `char*[] argv`. Therefore, the `svf__main()` function is also given in `extapi.c`, as well as the declared `extern int main(int argc, char** argv);`. The size of `argc` and `argv` can be specified in `svf__main()`, and they will participate in the subsequent function process as abstract symbols.
+```
+ExtDecl: declare main();
+
+ExtDef: void svf__main()
+          {
+              main();
+          }
+
+AppDef: int main() {
+
+         }
+```
