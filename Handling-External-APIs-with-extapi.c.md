@@ -39,7 +39,6 @@ When SVF encounters the malloc() function, it allocates an object to the return 
         ALLOC_RET,    // returns a ptr to a newly allocated object
         ALLOC_ARGi    // stores a pointer to an allocated object in *argi
         REALLOC_RET,  // returns a ptr to another allocated object
-        STATIC,       // retval points to an unknown static var X
         MEMSET,       // memcpy() operations
         MEMCPY,       // memset() operations
         OVERWRITE,    // svf function overwrite app function
@@ -67,16 +66,6 @@ int db_create(void **dbp, void *dbenv, unsigned int flags)
 ```
 __attribute__((annotate("REALLOC_RET")))
 char *getcwd(char *buf, unsigned long size)
-{
-    return NULL;
-}
-```
-
-`__attribute__((annotate("STATIC")))`：Allocating an object to its return value if this function is a static global function. For example,
-```
-__attribute__((annotate("ALLOC_RET")))
-__attribute__((annotate("STATIC")))
-char *asctime(const void *timeptr)
 {
     return NULL;
 }
