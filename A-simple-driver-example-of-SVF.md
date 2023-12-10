@@ -3,7 +3,7 @@ The simple driver program can be found at [SVF-tools/SVF-example](https://github
 We discuss the driver program in detail as follows:
 
 
-```
+```cpp
 int main(int argc, char ** argv)
 {
 
@@ -71,7 +71,7 @@ int main(int argc, char ** argv)
 
 
 
-```
+```cpp
 /*!
  * An example to query alias results of two LLVM values
  */
@@ -80,7 +80,7 @@ AliasResult aliasQuery(PointerAnalysis* pta, Value* v1, Value* v2){
 }
 ```
 
-```
+```cpp
 /*!
  * An example to print points-to set of an LLVM value
  */
@@ -105,7 +105,7 @@ std::string printPts(PointerAnalysis* pta, Value* val){
 }
 ```
 
-```
+```cpp
 /*!
  * An example to query/collect all the uses of a definition of a value along value-flow graph (VFG)
  */
