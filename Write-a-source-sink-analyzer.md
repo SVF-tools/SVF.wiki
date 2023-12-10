@@ -3,7 +3,7 @@ Writing a source-sink analyzer becomes fairly easy on top of our interprocedure 
 To compute boolean value-flow guards, we use [CUDD-2.5.0 package](http://vlsi.colorado.edu/~fabio/CUDD/) (Binary Decision Diagrams (BDDs)) to encode path conditions.
 
 1) First, we need to build SVFG using Andersen's pointer analysis
-```
+```cpp
 PAGBuilder builder;
 SaberSVFGBuilder memSSA;
 PAG* pag = builder.build(module);
@@ -12,7 +12,7 @@ SVFG* svfg =  memSSA.buildPTROnlySVFG(ander);    /// memSSA.buildFullSVFGWithout
 ```
 
 2) Then, we choose a set of candidate source and sink SVFGNodes
-```
+```cpp
 Simple code to iterate from a SVFGNode on SVFG
 for(SVFGNode::const_iterator it = node->OutEdgeBegin(), eit = node->OutEdgeEnd(); it!=eit; ++it) {
 }
