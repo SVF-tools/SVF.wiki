@@ -1,4 +1,4 @@
-Writing a source-sink analyzer becomes fairly easy on top of our interprocedure sparse value-flow graph. You may wish to refer to detailed code implementation in [LeakCheck.cpp](http://www.cse.unsw.edu.au/~corg/svf/doxygen/_leak_checker_8cpp_source.html) and [ProgSlice.cpp](http://www.cse.unsw.edu.au/~corg/svf/doxygen/_prog_slice_8cpp_source.html) as an example.
+Writing a source-sink analyzer becomes fairly easy on top of our interprocedure sparse value-flow graph. You may wish to refer to detailed code implementation in [LeakChecker.cpp](https://github.com/SVF-tools/SVF/blob/master/svf/lib/SABER/LeakChecker.cpp) and [ProgSlice.cpp](https://github.com/SVF-tools/SVF/blob/master/svf/lib/SABER/ProgSlice.cpp) as an example.
 
 To compute boolean value-flow guards, we use [CUDD-2.5.0 package](http://vlsi.colorado.edu/~fabio/CUDD/) (Binary Decision Diagrams (BDDs)) to encode path conditions.
 
