@@ -13,7 +13,7 @@ SVFG* svfg =  memSSA.buildPTROnlySVFG(ander);    /// memSSA.buildFullSVFGWithout
 
 2) Then, we choose a set of candidate source and sink SVFGNodes
 ```cpp
-Simple code to iterate from a SVFGNode on SVFG
+// Simple code to iterate from a SVFGNode on SVFG
 for(SVFGNode::const_iterator it = node->OutEdgeBegin(), eit = node->OutEdgeEnd(); it!=eit; ++it) {
 }
 ```
