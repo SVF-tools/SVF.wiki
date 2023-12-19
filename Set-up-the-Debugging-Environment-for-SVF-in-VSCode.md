@@ -55,10 +55,11 @@ Copy the following into the `c_cpp_properties.json` file:
         "name": "Linux",
         "intelliSenseMode": "clang-x64",
         "includePath": [
-            "${workspaceFolder}/llvm-13.0.0.obj/include",
-            "${workspaceFolder}/include/"
+            "${workspaceFolder}/llvm-14.0.0.obj/include",
+            "${workspaceFolder}/svf/include/",
+            "${workspaceFolder}/svf-llvm/include/"
         ],
-        "compilerPath": "${workspaceFolder}/llvm-13.0.0.obj/bin/clang",
+        "compilerPath": "${workspaceFolder}/llvm-14.0.0.obj/bin/clang",
         "cStandard": "c11",
         "cppStandard": "c++17",
         "browse": {
