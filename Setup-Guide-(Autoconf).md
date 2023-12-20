@@ -53,7 +53,7 @@ Build the release version in the source root of SVF folder:
 ```
 ./configure && make 
 ```
-Build the debug version (make sure you have also installed the debug version of LLVM)
+Build the debug version of SVF (debug version of LLVM is not required):
 ```
 ./configure && make ENABLE_OPTIMIZED=0
 ```
