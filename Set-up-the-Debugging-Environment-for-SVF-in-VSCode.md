@@ -55,9 +55,9 @@ Copy the following into the `c_cpp_properties.json` file:
         "name": "Linux",
         "intelliSenseMode": "clang-x64",
         "includePath": [
-            "${workspaceFolder}/llvm-14.0.0.obj/include",
-            "${workspaceFolder}/svf/include/",
-            "${workspaceFolder}/svf-llvm/include/"
+            "${workspaceFolder}/llvm-14.0.0.obj/include/**",
+            "${workspaceFolder}/svf/include/**",
+            "${workspaceFolder}/svf-llvm/include/**"
         ],
         "compilerPath": "${workspaceFolder}/llvm-14.0.0.obj/bin/clang",
         "cStandard": "c11",
@@ -91,9 +91,19 @@ Copy the following json into the `tasks.json` file:
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "Make (Debug)",
+            "type": "shell",
+            "command": "cd Debug-build && make -j4",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
             "label": "Build (Debug)",
             "type": "shell",
-            "command": "cd Debug-build && make -j8",
+            "command": "./build debug",
             "problemMatcher": [],
             "group": {
                 "kind": "build",
@@ -139,14 +149,15 @@ Copy the following json into the `launch.json` file:
                     "text": "-enable-pretty-printing",
                     "ignoreFailures": true
                 }
-            ]
+            ],
+            "preLaunchTask": "Make (Debug)"
         },
         {
             "name": "(gdb) Launch WPA",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/Debug-build/bin/wpa",
-            "args": ["-ander","example.bc"],
+            "args": ["-ander","example.ll"],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}/Debug-build/bin",
             "environment": [],
@@ -158,7 +169,8 @@ Copy the following json into the `launch.json` file:
                     "text": "-enable-pretty-printing",
                     "ignoreFailures": true
                 }
-            ]
+            ],
+            "preLaunchTask": "Make (Debug)"
         }
     ]
 }
