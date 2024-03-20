@@ -14,7 +14,7 @@ source ./build.sh</pre></code>
 
 <details>
 <summary>(2) Build SVF using npm (tested on both Ubuntu and MacOS)</summary>
-<pre><code>npm i svf-tools</pre></code>
+<pre><code>npm i svf-lib</pre></code>
 </details>
 
 <details>
