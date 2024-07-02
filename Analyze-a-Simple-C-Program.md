@@ -455,6 +455,7 @@ A green rectangle stands for an address PAG edge (AddrStmt), a red rectangle sta
 A yellow rectangle represents a parameter (e.g., SVFG NodeID 14, which is an actual parameter corresponding to "a" PAG NodeID 21) or a memory region at the entry/exit of a function, a callsite or a load/store.
 For example, SVFG NodeID 27 represents the memory object PAG NodeID 24 that is indirectly read inside the callee function "swap" via the callsite ID 1.
 
+Call and return value-flow edges are marked in red and blue colours. Direct and indirect value-flow edges are represented in solid and dashed arrows.
 
 ```
 wpa -ander -svfg -dump-vfg swap.ll
