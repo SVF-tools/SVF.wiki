@@ -16,8 +16,7 @@ For Fedora Users (Tested on Fedora 44 x86):
 ```bash
 sudo dnf install -y \
       cmake gcc-c++ git make unzip \
-      zlib-ng-compat-devel libzstd-devel \
-      ncurses-libs libxml2-devel curl tar gzip xz
+      zlib-ng-compat-devel libzstd-devel
 
 git clone https://github.com/SVF-tools/SVF.git
 cd SVF
