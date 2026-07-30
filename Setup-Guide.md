@@ -3,7 +3,7 @@
 We provide the following ways to build SVF from its source code:
 
 <details>
-<summary>(1) Build SVF using cmake (tested on both Ubuntu and MacOS)</summary>
+<summary>(1) Build SVF using cmake (tested on Ubuntu, Fedora and MacOS)</summary>
 <pre>
 sudo apt install cmake gcc g++ libtinfo5 libz-dev libzstd-dev zip wget libncurses5-dev ##(If running on Ubuntu 20.04)
 <code>
