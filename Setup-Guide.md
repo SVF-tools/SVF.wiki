@@ -9,7 +9,22 @@ sudo apt install cmake gcc g++ libtinfo5 libz-dev libzstd-dev zip wget libncurse
 <code>
 git clone https://github.com/SVF-tools/SVF.git</br>
 cd SVF</br>
-source ./build.sh</pre></code>
+source ./build.sh</pre>
+</code>
+
+For Fedora/Redhat Users (Tested on Fedora 44):
+```bash
+sudo dnf install -y \
+      cmake gcc-c++ git make unzip \
+      zlib-ng-compat-devel libzstd-devel \
+      ncurses-libs libxml2 curl tar gzip xz
+
+git clone https://github.com/SVF-tools/SVF.git
+cd SVF
+
+source ./build.sh
+```
+
 </details>
 
 <details>
