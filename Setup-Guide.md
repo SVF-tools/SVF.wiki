@@ -12,7 +12,7 @@ cd SVF</br>
 source ./build.sh</pre>
 </code>
 
-For Fedora Users (Tested on Fedora 44):
+For Fedora Users (Tested on Fedora 44 x86):
 ```bash
 sudo dnf install -y \
       cmake gcc-c++ git make unzip \
