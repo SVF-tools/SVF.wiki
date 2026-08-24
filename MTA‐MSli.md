@@ -1,8 +1,13 @@
-# MTA - MSli
-
-MSli provides on-demand program slicing for SVF's analysis of multithreaded
-programs. It runs the main interleaving, lock, and flow-sensitive pointer
-analyses over the retained program state.
+SVF's MTA module provides sparse flow-sensitive pointer analysis for
+multithreaded programs, as described in [*Sparse Flow-Sensitive Pointer
+Analysis for Multithreaded Programs*](https://dl.acm.org/doi/10.1145/2854038.2854043)
+by Yulei Sui, Peng Di, and Jingling Xue, published at CGO 2016. Building on
+MTA, MSli computes separate on-demand slices for interleaving/lock analysis
+(ILA) and flow-sensitive pointer analysis (FSPTA), then runs the main analysis
+over the retained program state. MSli is presented in [*Multi-Stage On-Demand
+Program Slicing for Modular Analysis of Multi-Threaded
+Programs*](https://joelyyoung.github.io/pdf/issta26.pdf) by Jiawei Yang, Xiao
+Cheng, Jiawei Wang, Xiapu Luo, and Yulei Sui, published at ISSTA 2026.
 
 ## Benchmarks
 
@@ -52,4 +57,5 @@ Release-build/bin/mta \
   ../MTA-Benchmarks/benchmarks/gvmd.bc
 ```
 
-Add `-stat` to print phase timing, slice statistics, and result digest.
+Add `-stat` to print phase timing, slice statistics, and the machine-readable
+result digest.
