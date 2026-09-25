@@ -1,6 +1,8 @@
 ## An Example
 We use an example to go through each component of SVF: (1) [Memory Model](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#memorymodel) including [PAG](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#program-assignment-graph-pag) and [Constraint Graph](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#constraint-graph), (2) [Pointer Analysis](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#pointer-analysis) including both flow-insensitive and flow-sensitive analyses, and (3) [Value-Flow Construction](https://github.com/SVF-tools/SVF/wiki/Technical-documentation#3-value-flow-construction). 
 
+To analyze a whole project rather than a single file, build it with [rllvm](https://github.com/SVF-tools/SVF/wiki/rllvm:-building-whole%E2%80%90program-LLVM-bitcode-files), or with [gllvm or wllvm](https://github.com/SVF-tools/SVF/wiki/Compile-bitcode-file-using-wllvm-gclang), to get one bitcode file for the whole program, then pass that file to SVF as below.
+
 ### 1. C Code
 ```
 void swap(char **p, char **q){
@@ -16,7 +18,7 @@ int main(){
 }
 ```
 
-### 2. LLVM IR after the _mem2Reg_ option is turned on (A project or a C file can also be compiled to generate bc using [wllvm](https://github.com/travitch/whole-program-llvm))
+### 2. LLVM IR after the _mem2Reg_ option is turned on (A project or a C file can also be compiled to generate bc using [rllvm](https://github.com/h1994st/rllvm), [gllvm](https://github.com/SRI-CSL/gllvm), or [wllvm](https://github.com/travitch/whole-program-llvm))
 ```
 clang -S -c -Xclang -disable-O0-optnone -fno-discard-value-names -emit-llvm swap.c -o swap.ll
 opt -S -p=mem2reg swap.ll -o swap.ll
